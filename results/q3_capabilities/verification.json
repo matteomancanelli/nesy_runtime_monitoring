@@ -1,0 +1,33 @@
+{
+  "schema": "q3_capability_review.v1",
+  "reviewed_at_utc": "2026-10-04T18:09:56.792482+00:00",
+  "checks": {
+    "probabilistic_dependencies_and_existing_backends": {
+      "passed": 287,
+      "command": "python -m pytest -q tests/test_probabilistic_dependencies.py tests/test_probabilistic_bounded_events.py tests/test_q3_probability_pilot.py tests/test_q3_probability_baselines.py tests/test_deep_dfa.py"
+    },
+    "capability_evidence_generation": {
+      "passed": 4,
+      "command": "python -m pytest -q tests/test_q3_capabilities.py"
+    },
+    "generated_tables_and_raw_hashes": "passed",
+    "ruff": "passed",
+    "local_documentation_links": "passed",
+    "latex": "passed in isolated build; references and citations resolved"
+  },
+  "derived_artifact_sha256": {
+    "results/q3_capabilities/figures/confidence.pdf": "98ec959120b875e937c133bc2c9783c4083a468d33d8a4bfb069ea86e5170804",
+    "results/q3_capabilities/figures/confidence.png": "f3f93a8488818df95fa742b1b3bb39f21a15baa1736b2ceea1aba005570d82fc",
+    "results/q3_capabilities/figures/learning.pdf": "b9c3f558413f3134d430b89922cee29b7469339b32b4f7510fc4af7807b3e18f",
+    "results/q3_capabilities/figures/retention.pdf": "796402dff95d515bba32265e6d43922ee0da70fb94f534eb0ce82186aece2db8",
+    "results/q3_capabilities/figures/learning.png": "4aaeb7fead74b4affb5ca792d86f21580f0d221f795d4d37eca9aa22955301fb",
+    "results/q3_capabilities/figures/retention.png": "23f2505d78381ae4a79121add3b0c64e38a4956facc92cf8e6cdcf3482a8ba8c",
+    "latex/generated/q3_learning_rows.tex": "265f61f75e6453a2d5f4f8420aaef4b7739bd0f44705028e48cbdf0d17b8eb6d",
+    "latex/generated/q3_confidence_rows.tex": "dcce134854d90ce9a858dddf92efe13711492baeb28c553bd8bb5cb9b1fd8804",
+    "latex/generated/q3_retention_rows.tex": "505d50a5b0f3dc129fc03e81f544c92f4e379dad427403a6bf3d536c24cd4ece",
+    "results/q3_capabilities/analysis_provenance/source.zip": "36e470ae8d8c2a8c7f700290aa913692af6b4dd1219ede509ed53d1f9ea237a0",
+    "results/q3_capabilities/analysis_provenance/review_sources.zip": "d62c8ee405aa4143a0f32a6a1a5e7584bd373f856f4cb6449e76909f2563cda8"
+  },
+  "interpretation": "Scoped synthetic CPU capability completion; old raw evidence preserved. Review source archive supplements the experiment source, not a rerun.",
+  "paper_pdf_sha256": "9b91d14c8cf5fc58b702ee38787fa0afcaa3cfdfe66ab2f7671eff0667f64a9f"
+}

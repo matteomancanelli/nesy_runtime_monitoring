@@ -21,8 +21,8 @@ ROOT = Path(__file__).parent.parent
 
 
 def test_legacy_experiments_and_results_are_isolated() -> None:
-    assert (ROOT / "old/experiments/exp1_single_trace.py").exists()
-    assert (ROOT / "old/results/cpu/exp1_single_trace.csv").exists()
+    assert (ROOT / "to_delete/old/experiments/exp1_single_trace.py").exists()
+    assert (ROOT / "to_delete/old/results/cpu/exp1_single_trace.csv").exists()
     assert not (ROOT / "experiments/exp1_single_trace.py").exists()
     assert not (ROOT / "results/cpu").exists()
 

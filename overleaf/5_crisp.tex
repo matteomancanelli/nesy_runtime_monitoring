@@ -1,0 +1,205 @@
+\section{Monitoring Crisp Traces}
+\label{sec:crisp}
+
+On crisp traces, the constructions can be compared in terms of their semantic guarantees and the resources required to provide them. We first summarize their applicability and structural properties, then evaluate the compiled monitors in terms of construction cost, storage, and execution time.
+
+\subsection{Theoretical Comparison}
+
+\paragraph{Structural Weaknesses.}
+The evaluated constructions have different structural costs and semantic admission conditions:
+%
+\begin{itemize}
+    \item \textbf{Symbolic DFA: state-space blow-up.} The \ltlf-to-DFA translation is doubly exponential in the worst case, so the compiled automaton (and hence the compile-time cost and memory) can explode.
+    \item \textbf{DeepDFA: explicit transition cost.} The transition tensor is indexed by the full alphabet $2^{|\calP|}$. A factored backend can replace that unconditional tensor by disjoint guard cubes, which is often compact but remains exponential in the worst case, and the evaluated dense and factored backends retain a dense $|Q|^2$ matrix update (see Section~\ref{sec:deepdfa-alphabet}).
+    \item \textbf{RuleRunner: temporal-instance conflation.} The one-register-per-subformula state can merge evaluations of the same subformula originating at different temporal offsets, so it can return wrong verdicts (Section~\ref{sec:rulerunner-arch}). Bounded-future instances admit a fixed pipeline repair (Section~\ref{sec:rulerunner-bounded}), and full \ltlf completeness is recovered through the residual vocabulary of progression (Section~\ref{sec:rulerunner-progression}).
+\end{itemize}
+%
+Note that the state-space blow-up is not exclusive to the symbolic paradigm: DeepDFA is compiled from the \emph{same} minimal DFA, so it inherits $|Q|$, and suffers the same doubly-exponential worst case.
+
+The three RuleRunner constructions should not be seen as competing alternatives; instead, they provide a routing order based on semantic admission. Try the original construction when exact certification establishes language equivalence and prefix soundness; otherwise try the bounded-event construction with a certified skeleton, and use progression for the remaining formulas. The grammars $\F_{RR}$ and $\F_{BE}$ give sufficient conditions, while certification can admit formulas outside them. Note that this order is not a monotone cost hierarchy, since each construction contributes different costs. For instance, the persistent tensor counts in Section~\ref{sec:exp-representation} include cases where progression is smaller than bounded monitoring. Figure~\ref{fig:ladder} summarizes admission routing, not an automatic selection of the fastest or smallest monitor.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=12mm and 14mm,
+                    rung/.append style={font=\scriptsize},
+                    autorung/.append style={font=\scriptsize}]
+  \node[font=\small] (phi) {$\varphi$};
+  \node[rung, right=of phi]  (rr) {Original\\RuleRunner};
+  \node[rung, right=of rr]   (be) {Bounded-event\\RuleRunner};
+  \node[rung, right=of be]   (pr) {Progression\\RuleRunner};
+  \node[right=of pr, font=\scriptsize, align=center] (out) {complete\\ \ltlf monitor};
+
+  \draw[flow] (phi) -- (rr);
+  \draw[flow] (rr) -- node[gate, above] {$\varphi\notin\F_{RR}$} (be);
+  \draw[flow] (be) -- node[gate, above] {$\varphi\notin\F_{BE}$} (pr);
+  \draw[flow] (pr) -- (out);
+
+  \node[autorung, below=8mm of be, text width=46mm]
+        (dfa) {Automata route:\\symbolic DFA, DeepDFA...};
+  \draw[flow, dashed] (phi) |- (dfa);
+  \draw[flow, dashed] (dfa) -| (out);
+\end{tikzpicture}
+\caption{The construction ladder. A formula enters at the cheapest rung; a failed admission test moves it up.}
+\label{fig:ladder}
+\end{figure}
+
+
+\paragraph{Capability Matrix.} 
+We discussed where each paradigm breaks down. Table~\ref{tab:capability} states the
+complementary question: what each construction can do. Note that on crisp traces the exactness columns are almost uniformly
+filled: the choice between these monitors is not a choice about correctness, but about the cost of obtaining them and about the
+representations they expose. The table describes the instantiated implementations, not every possible extension of their paradigms.
+%
+As monitors of crisp traces, the completeness-restored RuleRunner and fixed DeepDFA are the same semantically: the progression construction and the minimal DFA recognize the same \ltlf language (see Section~\ref{sec:rulerunner-progression}). Note that admitted soft inputs and upstream gradients are discussed in in Section~\ref{sec:q3-capabilities}; here we only consider crisp traces.
+
+The reason to keep both lineages is what each could expose beyond crisp monitoring: a learned DeepDFA would parameterize transitions between opaque automaton states, while a rule-based learner could attach parameters to syntactically-indexed rules. These are two hypotheses for the gradient-based specification adaptation, to be studied in future work (see Section~\ref{sec:conclusion}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.19\textwidth}cccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Semantics} & \multicolumn{2}{c}{Compilation}
+& \multicolumn{3}{c}{Neuro-symbolic affordances} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Construction
+ & \shortstack{\scriptsize All\\\scriptsize\ltlf}
+ & \shortstack{\scriptsize Exact\\\scriptsize final}
+ & \shortstack{\scriptsize Exact\\\scriptsize online}
+ & \shortstack{\scriptsize No DFA\\\scriptsize translation}
+ & \shortstack{\scriptsize Fixed\\\scriptsize network}
+ & \shortstack{\scriptsize Soft\\\scriptsize inputs}
+ & \shortstack{\scriptsize Differ-\\\scriptsize entiable}
+ & \shortstack{\scriptsize Syntax-\\\scriptsize indexed} \\
+\midrule
+Symbolic DFA
+ & \cmy & \cmy & \cmy & \cmn & \cmn & \cmn & \cmn & \cmn \\
+DeepDFA
+ & \cmy & \cmy & \cmy & \cmn & \cmy & \cmy & \cmy & \cmn \\
+\midrule
+RuleRunner
+ & \cmn & \cmc{a} & \cmn & \cmc{e} & \cmy & \cmn & \cmn & \cmy \\
+Bounded-event
+ & \cmn & \cmc{b} & \cmn & \cmc{e} & \cmy & \cmn & \cmn & \cmy \\
+Bounded-event, exact-online
+ & \cmn & \cmc{b} & \cmc{b} & \cmc{e} & \cmy & \cmn & \cmn & \cmy \\
+Progression, eager
+ & \cmy & \cmy & \cmy & \cmc{c} & \cmy & \cmn & \cmn & \cmc{d} \\
+Progression, lazy
+ & \cmy & \cmy & \cmn & \cmy & \cmn & \cmn & \cmn & \cmc{d} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize
+\begin{tabular}{@{}p{0.04\textwidth}p{0.92\textwidth}@{}}
+\textsuperscript{a} & With certified language equivalence and prefix soundness;
+$\F_{RR}$ is sufficient. Exact online timing is not guaranteed in general. \\
+\textsuperscript{b} & With a certified skeleton; $\F_{BE}$ is sufficient.
+Default online labels are sound but may be late. \\
+\textsuperscript{c} & No external LTLf-to-DFA translation is needed, but eager
+compilation enumerates residual roots and reachable aggregate root sets. \\
+\textsuperscript{d} & Indexed by residual formulas rather than only by
+subformulas of $\varphi$. \\
+\textsuperscript{e} & The rule recurrence does not require a DFA, but semantic
+certification against a DFA is an offline admission cost. \\
+\end{tabular}}
+
+\caption{Properties of the crisp RuleRunner implementations and automata baseline. ``Fixed network'' means the compiled monitor is a single recurrent network with weights independent of the trace, which is what makes cross-trace batching possible; ``syntax-indexed'' means a register of the recurrent state names the subformula whose obligation it carries, so a verdict exhibits a witness.}
+\label{tab:capability}
+\end{table}
+
+\subsection{Empirical Evaluation}
+
+\paragraph{Semantic validation.}
+Before addressing the experimental comparison of the compiled monitors, we start by assessing whether the implementation of the three RuleRunner constructions follows the intended behavior, and we do it by considering 17 different formulas, selected to bring to the surface the differences among the constructions. For each formula, we take the corresponding DFA and we use it to check language equivalence, prefix soundness, and agreement of the three-valued online verdicts against the symbolic DFA. The original RuleRunner construction is certified on nine formulas; the remaining eight yield counterexamples. Bounded-event preprocessing repairs six of these cases, while eager progression is correct on all 17 formulas. Every admitted configuration passes the final-language and prefix-soundness checks. The default bounded construction can nevertheless issue definite verdicts later than the reference DFA. The complete formula list, counterexamples, and online-equivalence results are reported in the appendix.
+
+\paragraph{Decision delay in bounded-event monitoring.}
+Bounded-event preprocessing preserves final correctness and prefix
+soundness, but it may postpone a verdict that the symbolic DFA can
+already issue. We examine this delay on four formulas by enumerating all traces of the lengths reported in Table~\ref{tab:rq2-delay}.
+%
+For each trace, let $d_A$ and $d_M$ be the first observation indices
+at which the reference DFA and the bounded-event monitor issue a
+definite verdict. We measure the delay as $\ell=d_M-d_A$. The measure therefore includes a separate finalization step and does not directly express elapsed time.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Formula & $H$ & $L$ & Traces & Delayed decision (\%) & Max $\ell$ \\
+\midrule
+$F(a\land Xb)$ & 1 & 4 & 256 & 0.0\% & 0 \\
+$(Xa)\land X(Xa)$ & 2 & 4 & 16 & 50.0\% & 1 \\
+$G(Xa)$ & 1 & 5 & 32 & 100.0\% & 5 \\
+$a\,U\,(b\land Xc)$ & 1 & 4 & 4\,096 & 39.2\% & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Decision delay of default bounded-event monitoring,
+exhaustively evaluated over all traces of length $L$.
+$H$ is the event horizon.}
+\label{tab:rq2-delay}
+\end{table}
+
+The results show that, for $F(a\land Xb)$, every decision matches the reference DFA on the enumerated traces, while for the other formulas some decisions are delayed.
+The largest discrepancy occurs for $G(Xa)$. As discussed in Section~\ref{sec:rulerunner-bounded}, Strong Next makes this formula undecided on every non-empty finite trace. The reference DFA rejects after the first observation, while the bounded monitor can remain undecided until the trace ends. 
+As expected, the exact-online correction eliminates delayed decisions
+on every enumerated trace.
+
+\paragraph{Representation Counts and the Price of Exact Timing.}
+RQ1 also records the minimal DFA state count $|Q|$, the progression-root
+vocabulary $|\mathcal R_\varphi|$, the reachable aggregate progression states,
+and the reachable composite states classified by the bounded exact-online
+head (Table~\ref{tab:rq1-details}). These count different objects.
+A small root vocabulary does not bound the aggregate graph, rule count,
+or allocated tensor storage. Likewise, the composite-state count is the
+graph explored for the head, not the number of hidden readout units: the
+implementation emits rules for definite labels only.
+
+For admitted formulas the bounded head graph contains between 3 and 33 states.
+For $a\,U\,(b\land Xc)$ it has 33 states, versus 5 minimal DFA states;
+for $G(Xa)$ the counts are 5 and 2. The graph includes the delayed buffer
+and skeleton state and is not minimized as a language recognizer. Its size
+is a measured cost of this construction, not evidence of an unavoidable
+lower bound for exact timing.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Bounded, flat} & Progression \\
+\cmidrule(lr){2-3}
+Formula & Default & Exact head & Flat, eager \\
+\midrule
+\inputtablerows{generated/rq2_storage_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Persistent allocated tensor bytes from RQ2. Each entry agrees across
+five compilation records. Dashes denote rejected bounded skeletons.
+The four-atom eventuality is the IJCNN control.}
+\label{tab:rq2-storage}
+\end{table}
+
+Table~\ref{tab:rq2-storage} quantifies the storage added by exact timing in
+the evaluated flat implementations. For $a\,U\,(b\land Xc)$ the count rises
+from 5\,366 to 13\,154 bytes; progression uses 1\,432 bytes. These are bytes
+of persistent tensor storage, including compiled network tensors and retained
+state/buffer tensors. They exclude Python graph objects, host process memory,
+temporary batch tensors, and compilation peaks. They therefore support a
+representation comparison, not a total-memory claim. In particular, a more
+general semantic construction need not have larger tensors on each formula:
+the proposed routing order is not a measured cost hierarchy.
+
+As an automata reference, the existing RQ3 family $F(a\land X^k b)$ has
+$|Q|=2^k+1$ at $k=2,4,6,8,10$. Its two atoms keep the alphabet fixed, exposing
+state growth rather than alphabet growth. The dense float32 transition tensor
+uses $4\cdot 2^2\cdot |Q|^2$ bytes, reaching 16\,810\,000 bytes at $k=10$;
+the stored factored cube tensors use 61\,464 bytes at that point
+(Table~\ref{tab:rq3-states}). The evaluated factored backend still constructs
+dense $|Q|\times|Q|$ transition matrices during execution. These persistent
+counts neither establish its peak execution memory nor compare RuleRunner on
+this family: that RQ3 panel contains symbolic DFA and DeepDFA only.

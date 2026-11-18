@@ -1,0 +1,45 @@
+{
+  "family": "delayed",
+  "delay": 2,
+  "length": 8,
+  "name": "delayed_k2_l8",
+  "formula": "F(a & X X b)",
+  "atoms": [
+    "a",
+    "b"
+  ],
+  "max_probability_error": 1.1102230246251565e-16,
+  "max_input_gradient_error": 2.498001805406602e-16,
+  "naive_max_probability_error": 1.1102230246251565e-16,
+  "naive_max_gradient_error": 1.1102230246251565e-16,
+  "sparse_artifact": {
+    "n_states": 5,
+    "n_cubes": 11,
+    "tensor_bytes": 225
+  },
+  "bdd_artifact": {
+    "decision_nodes": 38,
+    "construction_nodes": 56,
+    "order": "time",
+    "trace_length": 8,
+    "node_triples_int64_bytes": 912
+  },
+  "no_grad_storage": [
+    {
+      "length": 8,
+      "live_state_bytes": 640
+    },
+    {
+      "length": 16,
+      "live_state_bytes": 640
+    },
+    {
+      "length": 128,
+      "live_state_bytes": 640
+    },
+    {
+      "length": 2048,
+      "live_state_bytes": 640
+    }
+  ]
+}

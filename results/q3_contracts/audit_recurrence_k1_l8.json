@@ -1,0 +1,44 @@
+{
+  "family": "recurrence",
+  "delay": 1,
+  "length": 8,
+  "name": "recurrence_k1_l8",
+  "formula": "F(a & X a)",
+  "atoms": [
+    "a"
+  ],
+  "max_probability_error": 1.5959455978986625e-16,
+  "max_input_gradient_error": 2.220446049250313e-16,
+  "naive_max_probability_error": 0.11256107594547726,
+  "naive_max_gradient_error": 0.814974776143242,
+  "sparse_artifact": {
+    "n_states": 3,
+    "n_cubes": 5,
+    "tensor_bytes": 93
+  },
+  "bdd_artifact": {
+    "decision_nodes": 14,
+    "construction_nodes": 26,
+    "order": "time",
+    "trace_length": 8,
+    "node_triples_int64_bytes": 336
+  },
+  "no_grad_storage": [
+    {
+      "length": 8,
+      "live_state_bytes": 256
+    },
+    {
+      "length": 16,
+      "live_state_bytes": 256
+    },
+    {
+      "length": 128,
+      "live_state_bytes": 256
+    },
+    {
+      "length": 2048,
+      "live_state_bytes": 256
+    }
+  ]
+}

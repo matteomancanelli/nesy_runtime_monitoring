@@ -260,7 +260,9 @@ def _pareto(summary: list[dict[str, Any]]) -> list[dict[str, Any]]:
             metrics = (
                 float(row["latency_s_per_trace_median"]),
                 float(row["compile_s_median"]),
-                float(row["persistent_host_rss_delta_bytes_median"] or math.inf),
+                float(row["persistent_host_rss_delta_bytes_median"])
+                if row["persistent_host_rss_delta_bytes_median"] not in (None, "")
+                else math.inf,
             )
             dominated_by = []
             for other in rows:
@@ -269,7 +271,9 @@ def _pareto(summary: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 candidate = (
                     float(other["latency_s_per_trace_median"]),
                     float(other["compile_s_median"]),
-                    float(other["persistent_host_rss_delta_bytes_median"] or math.inf),
+                    float(other["persistent_host_rss_delta_bytes_median"])
+                    if other["persistent_host_rss_delta_bytes_median"] not in (None, "")
+                    else math.inf,
                 )
                 weakly_better = all(
                     left <= right for left, right in zip(candidate, metrics)

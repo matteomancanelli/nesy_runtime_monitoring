@@ -1,0 +1,72 @@
+{
+  "checked_at_utc": "2026-10-04T21:27:35.044729+00:00",
+  "source_archive_entries_verified": 80,
+  "new_experiment_and_summary_sources_match_frozen_archive": true,
+  "probability_and_capability_tests": {
+    "passed": 171,
+    "duration_seconds": 178.59
+  },
+  "existing_deepdfa_and_scan_tests": {
+    "passed": 165,
+    "duration_seconds": 5.06
+  },
+  "new_test_subset_passed": 24,
+  "ruff": "passed",
+  "documentation_links": {
+    "checked": 254,
+    "documents": 48
+  },
+  "git_diff_check": "passed",
+  "raw_artifact_hashes_and_grid_checks": "passed",
+  "review_archive": "review_sources.zip",
+  "review_archive_sha256": "cf5a91e3f93d39484ed57a1f32c1536f21a117a5896669ecb4037f1125dd0a30",
+  "review_file_sha256": {
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_benchmark_schema.py": "390ecb5d58ad8a889fad7b5a4d1cd3a1d06d7f290b79eaa0cc759994322da37e",
+    "tests/test_compiler.py": "4d9b231dc1379495563e1c693e9757eef7ce05af0e532035b956a5fe34182dd4",
+    "tests/test_deep_dfa.py": "c4eb628afc3068838d13140e643c4d8612ea3621dcadcb1165bb550643168de2",
+    "tests/test_deep_dfa_scan.py": "b618ffaf3a54e7e24c363802029f29d2548de969092ba69930101319e90536be",
+    "tests/test_e2_instrumentation.py": "0b17bd22f4442928c74fd2ff92bc30da4a84bf490ba25f17ba9d3955a56d4216",
+    "tests/test_early_termination.py": "ebfeccb3ba8defef0652273f35e5005b84a38710caf3874e37dd2025ec7a393a",
+    "tests/test_probabilistic_bounded_events.py": "edc45fa00c7b47d79fb3590cdd49389d24900cb82483cffc00927661607eed31",
+    "tests/test_probabilistic_dependencies.py": "bfc9502a42ae10c2601d546377a8c9647775707125b43300c6b6009509b6aa8a",
+    "tests/test_progression.py": "eb12a48a3f3ae62f557e87754184927c05607a8f1d60105a350906b03fef6519",
+    "tests/test_progression_eager.py": "b10fb1508a3abef405ccc4a45d7f2deae1c4cfeb833bce4c94ebcc3151a08124",
+    "tests/test_progression_flat.py": "ca37ad0717f1e7b58bc9d32dbb31362b0836bd11426549fcb3d122643df010db",
+    "tests/test_progression_structured.py": "0ae35d7edb134fa9d7e9027e160717e57252e7874e8e88ffbf721331b92cb115",
+    "tests/test_q1_followup.py": "345e6dfe5f4153475a16ebaeded3da27a82ab3b8571d73ca02c84e639506ad0e",
+    "tests/test_q3_capabilities.py": "aac8464713b1c7d7b073e0e3ef11e5221264f123a641e0a2b7da0b866f0f47f2",
+    "tests/test_q3_contracts.py": "7f94fb04b427cacc2e56ba4ed79972fc7a96e563a13fc1c91b1ebc8ce2cb45e9",
+    "tests/test_q3_probability_baselines.py": "cddb394180f0c8230d157dd60156d85dbb97ff1d8309e87066e711b23f176d1d",
+    "tests/test_q3_probability_pilot.py": "df12edd0ff6997f1670dce42732af1f9e5fc1dba5c431b8ac90340bc9fedc13f",
+    "tests/test_richer_formulas.py": "6d08066a4087ae4bbc8af76a41cc730f1e1618c7ee6618046ddf8acfd0952462",
+    "tests/test_rq1_characterization.py": "345bb882b3769b84e614b912f68d0d3c2eab3a2438a2fc8db6cfe4a1eb5ee5a3",
+    "tests/test_rq2_cost_of_correctness.py": "416f18a0c287691e8f0cb95dd6eee5febd7aa45b5ae423d951a4cdf4caed9fe3",
+    "tests/test_rq3_structural_scaling.py": "b6e562cc698108bba7e80a5432dc3a20783c7a4c09ad51ec7aa4594bc416e6f8",
+    "tests/test_rq4_cross_architecture.py": "dddd6428e0c00d765831070cff0b616b53194ec6e5a812254be81b19dc6f9d10",
+    "tests/test_rulerunner_batch.py": "f22c7d7044a17d40a5fc3c2d725d68fa7a22337fcb89ac4413bd1d5f10c47ad0",
+    "tests/test_rulerunner_bounded.py": "2bd71bb2e6877d9ec7a9011e174f65adef9d9002c54d86095639808b6b43b8b7",
+    "tests/test_rulerunner_bounded_cilp.py": "e67e10a03eaff58ad17e38ae8649e4e70ebe3691df3228e0e813735e529f4d74",
+    "tests/test_rulerunner_certificates.py": "afcba78839a01cab0da7607ba3b7e3377d40055568d59ab6b49fae0385f33090",
+    "tests/test_rulerunner_cilp.py": "e5b985922ecd9d41825da29e6b9410a138f60ac9fc76b00ff01a8f189f476d24",
+    "tests/test_rulerunner_engine.py": "4297cd4777c9154f9c0071b53a53524149348e0854b71e01a907798e85f7e5f2",
+    "tests/test_rulerunner_equivalence.py": "ce9266cecc9d26e89d82a0cf77dda65ff8bdc034b8c214fb7ae9d87f6918e3f6",
+    "tests/test_rulerunner_monitor.py": "a17d5580b89a68c9afc1a772149e254b5ed8cdd81a659b6048c267424178d620",
+    "tests/test_rulerunner_parse_tree.py": "b1da8489b7dc38a8f7c62c13be65b5baaca1e6180713c3c4768be6351deaf947",
+    "tests/test_rulerunner_rules.py": "26bc810c9ba1fb7c9f211da87e1f9263b227078d7bd336d6b8abe8b4e0326307",
+    "tests/test_rulerunner_structured_batch.py": "bdba03aed63dff397feef2a6478b9ada4dcdca8b5242631814d2b09d6a4c2331",
+    "tests/test_semantic_oracle.py": "22d74bc472093951f5a5d114c2fa848793fcebb82b4f599c25faf39ac622532c",
+    "tests/test_symbolic_dfa.py": "187e8782bf56041749bbea64ca2599e2284d6e8160a713553fec76e368a52074",
+    "docs/q3/Q3_CONTRACT_EXTENSION.md": "58ae06dd56843a1838d3c855ef74e3adfbf0867698a3feae5dd21919ccf1a2ee",
+    "docs/q3/Q3_CAPABILITY_SEMANTICS.md": "7d960160d8e46ac9ddf331b0c25b10e3bda66a476b258aaacde8d496c75bf5bd",
+    "docs/paper/CONTRIBUTION_POSITIONING.md": "2e776576a090e679a2bc376217118ee9652e47582aff833611c953c18ffdda80",
+    "docs/README.md": "6104ebbf68dd5df2ca38b40b64ca033da31ea9f6caed932dff12a4dc4529efb9",
+    "results/README.md": "550cc1038b88a865a9568ab6249ff671aa2d1b5c4a49aa861eb386b9dc12db90"
+  },
+  "limitations": [
+    "focused verification; full historical suite not rerun",
+    "tests and report archived after experiment; raw run and source.zip unchanged",
+    "conference rewrite deferred; LaTeX/PDF not changed in this follow-up",
+    "independent scientific review not performed"
+  ]
+}

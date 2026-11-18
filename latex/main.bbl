@@ -5,6 +5,12 @@ Oliver Arafat, Andreas Bauer, Martin Leucker, and Christian Schallhart.
 \newblock Runtime verification revisited.
 \newblock 2005.
 
+\bibitem{bacchus&kabanza98}
+Fahiem Bacchus and Froduald Kabanza.
+\newblock Planning for temporally extended goals.
+\newblock {\em Annals of Mathematics and Artificial Intelligence},
+  22(1--2):5--27, 1998.
+
 \bibitem{bauer2006monitoring}
 Andreas Bauer, Martin Leucker, and Christian Schallhart.
 \newblock Monitoring of real-time properties.
@@ -20,6 +26,17 @@ Andreas Bauer, Martin Leucker, and Christian Schallhart.
 Alberto Camacho, Meghyn Bienvenu, and Sheila~A. McIlraith.
 \newblock Towards a unified view of {AI} planning and reactive synthesis.
 \newblock In {\em {ICAPS}}, pages 58--67. {AAAI} Press, 2019.
+
+\bibitem{choi2020circuits}
+YooJung Choi, Antonio Vergari, and Guy~Van den Broeck.
+\newblock Probabilistic circuits: A unifying framework for tractable
+  probabilistic models.
+\newblock Unpublished manuscript, 2020.
+
+\bibitem{garcez1999cilp}
+Artur~S. d'Avila Garcez and Gerson Zaverucha.
+\newblock The connectionist inductive learning and logic programming system.
+\newblock {\em Applied Intelligence}, 11(1):59--77, 1999.
 
 \bibitem{de2020pure}
 Giuseppe De~Giacomo, Antonio Di~Stasio, Francesco Fuggitti, Sasha Rubin, et~al.
@@ -43,12 +60,31 @@ Giuseppe De~Giacomo and Moshe~Y Vardi.
 \newblock Synthesis for {LTL} and {LDL} on finite traces.
 \newblock In {\em {IJCAI}}, pages 1558--1564. {AAAI} Press, 2015.
 
+\bibitem{declare_handbook_2022}
+Claudio {Di Ciccio} and Marco Montali.
+\newblock Declarative process specifications: Reasoning, discovery, monitoring.
+\newblock In Wil M.~P. van~der Aalst and Josep Carmona, editors, {\em Process
+  Mining Handbook}, volume 448 of {\em Lecture Notes in Business Information
+  Processing}, pages 108--152. Springer, 2022.
+
 \bibitem{eisner2003reasoning}
 Cindy Eisner, Dana Fisman, John Havlicek, Yoad Lustig, Anthony McIsaac, and
   David Van~Campenhout.
 \newblock Reasoning with temporal logic on truncated paths.
 \newblock In {\em International conference on computer aided verification},
   pages 27--39. Springer, 2003.
+
+\bibitem{emerson90}
+E.~Allen Emerson.
+\newblock Temporal and modal logic.
+\newblock In {\em Handbook of Theoretical Computer Science, Volume B}, pages
+  995--1072. Elsevier, 1990.
+
+\bibitem{finkbeiner2009monitor}
+Bernd Finkbeiner and Lars Kuhtz.
+\newblock Monitor circuits for {LTL} with bounded and unbounded future.
+\newblock In {\em Runtime Verification}, volume 5779 of {\em Lecture Notes in
+  Computer Science}, pages 60--75. Springer, 2009.
 
 \bibitem{fischer1979propositional}
 Michael~J Fischer and Richard~E Ladner.
@@ -96,6 +132,13 @@ Chris~J. Maddison, Andriy Mnih, and Yee~Whye Teh.
 \newblock In {\em 5th International Conference on Learning Representations,
   {ICLR} 2017, Toulon, France, April 24-26, 2017, Conference Track
   Proceedings}. OpenReview.net, 2017.
+
+\bibitem{NesyA}
+Nikolaos Manginas, George Paliouras, and Luc~De Raedt.
+\newblock Nesya: Neurosymbolic automata.
+\newblock In {\em Proceedings of the Thirty-Fourth International Joint
+  Conference on Artificial Intelligence, {IJCAI} 2025, Montreal, Canada, August
+  16-22, 2025}, pages 5950--5958. ijcai.org, 2025.
 
 \bibitem{manna1995temporal}
 Zohar Manna and Amir Pnueli.

@@ -1,0 +1,57 @@
+{
+  "method": "bounded_event_stream",
+  "delay": 1,
+  "batch": 16,
+  "length": 24,
+  "repetition": 2,
+  "cpu": 0,
+  "status": "ok",
+  "pid": 99,
+  "device": "cpu",
+  "dtype": "float64",
+  "seed": 3401,
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "compile_duration_s": 0.04685653199999251,
+  "artifact": {
+    "horizon": 1,
+    "n_atoms": 2
+  },
+  "max_probability_error": 1.1102230246251565e-16,
+  "max_gradient_error": 9.020562075079397e-17,
+  "forward_samples_s": [
+    0.0005706920624959366,
+    0.0006054746875037154,
+    0.0005612981562492791,
+    0.0005700534062498264,
+    0.0005839012187465187
+  ],
+  "forward_inner": 32,
+  "forward_backward_samples_s": [
+    0.0018705052499967678,
+    0.0019459905000189792,
+    0.0021374191250060903,
+    0.0019828906250154432,
+    0.0018790772500096864
+  ],
+  "forward_backward_inner": 8,
+  "compile_tree_rss_before_bytes": 459390976,
+  "compile_tree_rss_after_bytes": 461127680,
+  "sampled_phase_tree_rss_bytes": {
+    "setup": 460316672,
+    "compile": 461393920,
+    "audit": 470200320,
+    "forward": 472784896,
+    "forward_backward": 472784896,
+    "saved_storage": 472784896
+  },
+  "worker_lifetime_peak_self_rss_bytes": 473006080,
+  "autograd_saved_storage_bytes": 18432,
+  "input_tensor_bytes": 6144,
+  "stream_forward_state_tensor_bytes_upper_bound": 384,
+  "dfa_distribution_tensor_bytes": null,
+  "supervisor_sampled_peak_tree_rss_bytes": 500781056,
+  "wall_time_limit_s": 90,
+  "rss_limit_bytes": 1500000000,
+  "worker_wall_duration_s": 1.5893151289999423
+}

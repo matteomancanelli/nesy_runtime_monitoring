@@ -1,0 +1,115 @@
+{
+  "schema": "q3_nesya.integration_verification.v1",
+  "verified_at_utc": "2026-10-04T22:46:05.943194+00:00",
+  "upstream_commit": "aa5830e12b81b9a618e52739de6de629afebd10e",
+  "upstream_clean": true,
+  "upstream_archive_matches_checkout": true,
+  "compiler_binary_matches_record": true,
+  "frozen_run_archives": {
+    "q3_nesya": {
+      "manifest_sha256": "a16a75d2da3c8f1a8f0bf1b760671991dc6b5f2fad21c7712733b870022bfb6f",
+      "source_archive_sha256": "20406b4b9f6580d769a33cdec2708feecb6181453797da154d3f599a52f44ab9",
+      "source_files_verified": 85
+    },
+    "nesya_dtype_sensitivity": {
+      "manifest_sha256": "54f6f04b1e21a43cbd9e47a604265bf65dbd32d24ea637d5dd020cc919dbeee2",
+      "source_archive_sha256": "af9f4458f741e2a5c0168db2ff136b10890461d932df982279db92392a721c8f",
+      "source_files_verified": 87
+    },
+    "nesya_semantic_corpus": {
+      "manifest_sha256": "0f0a8f48e1fffa67d334d22f77eeb2e970bc85003721c78b05eec0e256e3b64c",
+      "source_archive_sha256": "fbe05abcf08677d9309b6b0d176d88e8cb7263ee818e8b8586b52eff23627ce7",
+      "source_files_verified": 86
+    }
+  },
+  "tests": {
+    "passed": 354,
+    "duration_s": 195.57,
+    "warnings": 3,
+    "scope": "official NeSyA, contracts, probabilistic events/dependencies/capabilities/baselines/pilot, DeepDFA and scan; not the full historical suite"
+  },
+  "checks": {
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "documentation_links": {
+      "passed": true,
+      "links": 280,
+      "documents": 50
+    },
+    "main_frozen_tables": "passed",
+    "float32_frozen_tables": "passed",
+    "earlier_q3_frozen_tables": "passed"
+  },
+  "semantic_corpus": {
+    "formula_count": 17,
+    "final_language_equivalent_count": 17,
+    "guard_valuations_verified": 220
+  },
+  "experiment_counts": {
+    "successful_probability_gradient_audits": 35,
+    "literal_constant_parser_omissions": 2,
+    "confidence_traces": 40960,
+    "learning_fits": 40,
+    "float64_cost_workers": 135,
+    "float32_cost_workers": 45
+  },
+  "pdf": {
+    "path": "latex/main.pdf",
+    "sha256": "b6683cb02a7e0b8bb31612b824166ac901ebf46cf1f7ce10dbf2a6fb7ec21f8c",
+    "pages": 66,
+    "resolved_references_and_citations": true,
+    "new_tables_and_figures_visually_checked": true
+  },
+  "integration_archive": {
+    "path": "integration_sources.zip",
+    "sha256": "3aa80a171a01cf265649c74f9beda55b3fe5218c22412b907ab969fd81c2cd96",
+    "files_sha256": {
+      ".gitmodules": "dc1dd64d3bd9ec7a53cc3c215864d9c9f721a79b0192fa230b2f57291c8e7216",
+      ".gitignore": "10dd8454f2f8838f51c34e87c28945f08abd130bda80b2d546ece813314ada2a",
+      "requirements-nesya.txt": "92d9aefd262313956e8b58eddb74f5f99f5d32927519435a21ab83e0d73a2cbd",
+      "third_party/README.md": "8f1909de3c54259339ddd10b23b02eda2fda7042eae4421f1c5dbb8b97c642d8",
+      "README.md": "578a7db981ec043407f8bcff9f469fa8a56a336889cfea7c32b52d990f2615ac",
+      "CLAUDE.md": "4b6eeb902718d83a8b4142b57e3199f6ddc10887ac4deeab3500ae2d15aac6aa",
+      "CHATGPT.md": "4427b328fad556597f6743d62c4b31b063fc49d2137f67deee3b564884feb9c1",
+      "results/README.md": "76217a01c5929d6a8a54db544aa1320f4d92a55d5761bbfe1d8100421d8cb7c6",
+      "docs/README.md": "c1b1a7f5a4bf06c39bc91e55b46263605e5e55667d74e91714c97a59b38c1235",
+      "docs/q3/Q3_NESYA_COMPARISON.md": "4e56895234cc7860f633a4cfc8d398c66b97fe890280b2eb312ad3b74cf1bb96",
+      "docs/q3/Q3_PROBABILISTIC_PLAN.md": "ba405527bc942da082f340edf3b281d5481889f66bded012ce104912138f162e",
+      "docs/q3/Q3_CAPABILITIES.md": "14b68212ce981be6eee5f21500456288e82ae3c205c005d7b3f7a8d7d6b5122d",
+      "docs/q3/Q3_CONTRACT_EXTENSION.md": "5eef8cdf0a5e3d1d6f14647d3d5bdc3a5776e11fea68d5a8caac976414f79390",
+      "docs/paper/CONTRIBUTION_POSITIONING.md": "9052edb050dc47ae87d2d4bce22f30f8a7ccc872765606386b9cfedb885c1d7b",
+      "docs/paper/PAPER_FOLLOWUP.md": "a774611f6b9ec0337c620f41cffe8fb1839d4594eb169e1732f32af27e20e827",
+      "docs/automata/deepdfa_status_and_future_work.md": "f9b148989dec47199da69b436524cfefab121ff15f3e3758d905c7809bfbcfcb",
+      "docs/experiments/EXPERIMENTAL_EVALUATION_PLAN.md": "17c360439b0bfe734aec6260cd65448552d826e04d81de8855ecccb14999b830",
+      "src/monitors/nesya.py": "00b8b5b9631934971a1c7ee0d769fa5db43267cc88c0be4fc4e477237bebf29a",
+      "src/benchmarks/q3_nesya.py": "4647a9f5893c22286094df94aee2f0a23666829bf41e8cf9ee9b7be44503972f",
+      "src/benchmarks/q3_contracts.py": "dfbef97079f8af3712a61e1039b202e7f83f6c955d096e6cd15e35e3df07f056",
+      "experiments/q3_nesya.py": "5cffd570db6ad889069e7aa9507c69741387c73325e5881ca31730750ea0bfd6",
+      "experiments/nesya_semantic_corpus.py": "fa9cf7e05ff8492f73feeed3c8a8dc97b833ba4117f1f3e86e17bf0d0a605c04",
+      "experiments/nesya_dtype_sensitivity.py": "229807e0f24478c11a49bbe546c4e73d9257475f3cf379065bd54c6550cad91c",
+      "scripts/setup_nesya.py": "dce795603889489c388001115d2efb91e4b1f637f5227df8dcc1bcb4539203d8",
+      "scripts/summarize_q3_nesya.py": "5997ab6ec75ced8ac870078d22fdb7f0329b61d30c713ceeb869e376adfddeae",
+      "scripts/summarize_nesya_dtype.py": "ed717d3c2db0741eee089e4d0ac2bbf62be8f76ff8d864cfd0fe0613e0cb06b9",
+      "scripts/check_documentation_links.py": "2c823b1469d8890069c88228f8e069aba87d2c5f9efb22e74056a1000dacdf56",
+      "tests/test_nesya.py": "c2a3f9b59806da1f462b8991fb1f09e75991cf0a142665c68bcb718e6cb375b3",
+      "latex/main.tex": "11471ce38a6496e2c60702fd4c93e7c2689851b21a7866ee9818d35a8f511b5f",
+      "latex/1_introduction.tex": "5a4c2bcfc053cb3b4ea177ce50e4d0e8a7c900bac87d0bff14c9e741d31a4bcf",
+      "latex/5_theory_cmp.tex": "2164b016140f621ca66e277914cb5c76927c51e0c99f8d01fd62397077644001",
+      "latex/7_conclusion.tex": "80f9709942818c7bc12ceebc1fd7076fd11855a195cdaab544e55e71338b8b24",
+      "latex/q3_capabilities.tex": "eabbb9dc60d6967a08b20fb6de2f8415ee6684d1da2f87faae5293615a2b5b6f",
+      "latex/q3_capability_details.tex": "c326f387e991f5d7a14771c2e332619a6bd7243d1bf34b53546a5733205c7924",
+      "latex/q3_nesya_comparison.tex": "4a0776f75542be51356c57ceddfc0856faa52d7cb1f42fd5568260b872887568",
+      "latex/q3_nesya_details.tex": "2ccdada5fc5a76c86af738915f9dca1fa15eac84fe250fedd92667c76edeb015",
+      "latex/generated/q3_nesya_cost_rows.tex": "d2fb7b10efcc3588f4f84e128a4ec3647825e2cdcca3db38c7c5c4a567ff0079",
+      "latex/generated/q3_nesya_float32_rows.tex": "a0b76908a76f370ff184bcbbcbf03df758ae34b3283285fa2c205bb2062a6973",
+      "latex/generated/q3_nesya_full_cost_rows.tex": "b143f55ee359e29f80c421b2e9847438c6aa56688cb019dafe0dd30e6ffa066c",
+      "latex/generated/q3_nesya_learning_rows.tex": "9cf718ad8e5ef05c9883e181092c01b4dc776043664fac7c9e85b197e11b72ff"
+    }
+  },
+  "limitations": [
+    "CPU only; CUDA and real-data perception unmeasured",
+    "matched synthetic tasks, not full upstream driving/CAVIAR training grid",
+    "dense implementation costs do not establish a method-wide NeSyA lower bound",
+    "later analysis/pinning checks are archived separately from original timed source snapshots"
+  ]
+}

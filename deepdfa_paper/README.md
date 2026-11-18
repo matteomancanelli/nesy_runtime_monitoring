@@ -1,5 +1,10 @@
 # Paper B — Tensorized automaton representations
 
+Current allocation (2026-10-04): [thesis narrative](../docs/thesis/THESIS_RESEARCH_NARRATIVE.md).
+The scope ladder below is a September proposal; Golog/DeepDFA execution,
+generation and control are companion-paper candidates, not implemented results.
+[Local documentation index](docs/README.md).
+
 **Status:** staged inside `nesy_runtime_monitoring`, extraction-ready. Not started as a
 paper. Created 2026-09-13 by the split described in `NOTES.md`.
 

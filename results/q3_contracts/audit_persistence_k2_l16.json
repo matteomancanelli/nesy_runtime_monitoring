@@ -1,0 +1,44 @@
+{
+  "family": "persistence",
+  "delay": 2,
+  "length": 16,
+  "name": "persistence_k2_l16",
+  "formula": "G(a -> WX WX a)",
+  "atoms": [
+    "a"
+  ],
+  "max_probability_error": 2.220446049250313e-16,
+  "max_input_gradient_error": 5.551115123125783e-16,
+  "naive_max_probability_error": 0.033284596482883955,
+  "naive_max_gradient_error": 0.33049580690393143,
+  "sparse_artifact": {
+    "n_states": 5,
+    "n_cubes": 9,
+    "tensor_bytes": 167
+  },
+  "bdd_artifact": {
+    "decision_nodes": 54,
+    "construction_nodes": 97,
+    "order": "time",
+    "trace_length": 16,
+    "node_triples_int64_bytes": 1296
+  },
+  "no_grad_storage": [
+    {
+      "length": 8,
+      "live_state_bytes": 512
+    },
+    {
+      "length": 16,
+      "live_state_bytes": 512
+    },
+    {
+      "length": 128,
+      "live_state_bytes": 512
+    },
+    {
+      "length": 2048,
+      "live_state_bytes": 512
+    }
+  ]
+}

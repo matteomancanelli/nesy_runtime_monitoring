@@ -1,0 +1,46 @@
+{
+  "family": "composed",
+  "delay": 2,
+  "length": 8,
+  "name": "composed_k2_l8",
+  "formula": "F(a & X X b) & G(c -> WX WX c)",
+  "atoms": [
+    "a",
+    "b",
+    "c"
+  ],
+  "max_probability_error": 4.440892098500626e-16,
+  "max_input_gradient_error": 3.3306690738754696e-16,
+  "naive_max_probability_error": 0.03180861209404817,
+  "naive_max_gradient_error": 0.17627654935953546,
+  "sparse_artifact": {
+    "n_states": 21,
+    "n_cubes": 77,
+    "tensor_bytes": 1715
+  },
+  "bdd_artifact": {
+    "decision_nodes": 234,
+    "construction_nodes": 309,
+    "order": "time",
+    "trace_length": 8,
+    "node_triples_int64_bytes": 5616
+  },
+  "no_grad_storage": [
+    {
+      "length": 8,
+      "live_state_bytes": 1152
+    },
+    {
+      "length": 16,
+      "live_state_bytes": 1152
+    },
+    {
+      "length": 128,
+      "live_state_bytes": 1152
+    },
+    {
+      "length": 2048,
+      "live_state_bytes": 1152
+    }
+  ]
+}

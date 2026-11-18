@@ -1,0 +1,63 @@
+{
+  "family": "delayed",
+  "delay": 2,
+  "length": 24,
+  "name": "delayed_k2_l24",
+  "formula": "F(a & X X b)",
+  "atoms": [
+    "a",
+    "b"
+  ],
+  "method": "sparse_dfa",
+  "batch": 16,
+  "repetition": 3,
+  "cpu": 0,
+  "status": "ok",
+  "pid": 4558,
+  "device": "cpu",
+  "dtype": "float64",
+  "compile_duration_s": 0.0491876990054152,
+  "artifact": {
+    "n_states": 5,
+    "n_cubes": 11,
+    "tensor_bytes": 225
+  },
+  "forward_samples_s": [
+    0.0010593296874503721,
+    0.0010804333123815013,
+    0.000982810624918784,
+    0.0010694107500057726,
+    0.0010198143127126968
+  ],
+  "forward_inner": 16,
+  "forward_backward_samples_s": [
+    0.004309884499889449,
+    0.004258894499798771,
+    0.004649369000617298,
+    0.004131664749365882,
+    0.004181997499472345
+  ],
+  "forward_backward_inner": 4,
+  "max_probability_error": 1.1102230246251565e-16,
+  "max_input_gradient_error": 1.6132928326584306e-16,
+  "numerical_audit_batch": 1,
+  "autograd_saved_storage_bytes": 176056,
+  "live_stream_storage_bytes": null,
+  "explicit_state_distribution_bytes": 640,
+  "native_transition_tensor_bytes": null,
+  "compile_tree_rss_before_bytes": 460054528,
+  "compile_tree_rss_after_bytes": 463106048,
+  "sampled_phase_tree_rss_bytes": {
+    "setup": 460980224,
+    "compile": 741212160,
+    "audit": 475275264,
+    "saved_storage": 475602944,
+    "forward": 476147712,
+    "forward_backward": 476356608
+  },
+  "worker_lifetime_peak_self_rss_bytes": 943296512,
+  "supervisor_sampled_peak_tree_rss_bytes": 741212160,
+  "wall_time_limit_s": 180,
+  "rss_limit_bytes": 2000000000,
+  "worker_wall_duration_s": 1.7589433399989503
+}

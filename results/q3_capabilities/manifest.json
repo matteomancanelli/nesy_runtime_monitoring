@@ -1,0 +1,24 @@
+{
+  "schema": "q3_capabilities.v1",
+  "generated_at_utc": "2026-10-04T17:50:51.271363+00:00",
+  "kind": "synthetic_cpu_capability_evidence",
+  "device": "cpu",
+  "dtype": "float64",
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "cuda_available": false,
+  "artifact_sha256": {
+    "dependency_audit.json": "277d128b1e84288fc1608e84ded7b43d63a33039381cf689e1e3a52df68d95ea",
+    "confidence.json": "92c6ea4b1909f7e32d3919f9eb307c439722653c932c1c82398732f6b877b059",
+    "learning.json": "3d5d0eff22f26c84d1281462ab9d0afa1f2899ec9d620d96dd8d44fe814579bc",
+    "retention.json": "d18956b4ffbe7b9254bf72c251d4bff339e95ff5e15424a518b52865af631172"
+  },
+  "limitations": [
+    "independent Bernoulli atom/time law required; mismatch stress is labelled",
+    "restricted event/contract fragment, not general probabilistic LTLf",
+    "sequence-only synthetic sensor learning, no real-data application",
+    "local sparse DFA and ROBDD correctness controls, original NeSyA not run",
+    "forward state and saved graph storage are separate from peak RAM",
+    "no CUDA or broad circuit speed comparison"
+  ]
+}

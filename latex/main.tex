@@ -9,6 +9,7 @@
 
 
 \input{preamble}
+\input{generated/cost_examples}
 
 
 \begin{document}
@@ -16,7 +17,36 @@
 \maketitle
 
 \begin{abstract}
-\textcolor{red}{TODO}
+Compiling temporal specifications into recurrent neural networks does not
+by itself preserve monitoring semantics. We revisit RuleRunner and identify
+a shared-register conflation of overlapping temporal obligations. We prove a
+safe fragment and study two repairs: bounded-event preprocessing, with an
+optional exact-online extrapolation head, and progression-based reactivation
+for arbitrary linear temporal logic over finite traces. Exact certification
+separates final-language equivalence, prefix soundness, and online-label
+equivalence. On a targeted 17-formula corpus, original RuleRunner is certified
+on nine cases, bounded monitoring admits fifteen, and eager progression is
+exact on all seventeen. The default bounded readout is sound but late on
+three admitted cases; the exact head removes this delay. CPU experiments
+separate compilation, offline certification, persistent tensors, final-verdict
+batching, and streaming execution. Symbolic DFA has the lowest median
+steady-state latency on all 24 matched cross-architecture workloads.
+Estimated native total costs can favor RuleRunner when cheaper construction
+dominates a short lifetime. Neural
+representations are additionally compared with symbolic factored controls on
+an exponential explicit-state family: compactness is shared by both, while
+symbolic execution remains faster. Neural
+representations nevertheless expose conditional setup and decision-cost
+tradeoffs: earlier exact streaming decisions can save work, while current
+tensor batch paths process every offered cell. The results establish repaired
+semantic guarantees and measured implementation tradeoffs without inferring
+a general neural speed advantage.
+An arithmetic bounded-event extension additionally supplies exact admitted
+marginals, confidence-based decisions and gradients into upstream perception.
+Synthetic learning and streaming evidence separate these shared probabilistic
+capabilities from claims of exclusive neural compactness or speed.
+Matched experiments with official NeSyA confirm shared inference and learning
+outcomes, broader automaton support, and representation-dependent CPU costs.
 \end{abstract}
 
 
@@ -26,13 +56,26 @@
 \input{4_rulerunner}
 \input{5_theory_cmp}
 \input{6_experiments}
+\FloatBarrier
+\input{q3_capabilities}
+\FloatBarrier
+\input{q3_nesya_comparison}
+\FloatBarrier
 \input{7_conclusion}
 
-\bibliographystyle{plain} 
+\bibliographystyle{plain}
 \bibliography{citations}
 
 \clearpage
 \appendix
 \input{proofs}
+\input{cilp_encoding}
+\input{experiment_details}
+\FloatBarrier
+\input{q1_followup}
+\FloatBarrier
+\input{q3_capability_details}
+\FloatBarrier
+\input{q3_nesya_details}
 
 \end{document}

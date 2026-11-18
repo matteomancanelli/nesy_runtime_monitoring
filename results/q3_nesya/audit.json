@@ -1,0 +1,739 @@
+[
+  {
+    "formula": "F(a & X b)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 12,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_input_gradient_error": 1.6653345369377348e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X X b)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 20,
+    "native_artifact": {
+      "n_states": 5,
+      "guarded_edges": 11,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X X X X b)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 68,
+    "native_artifact": {
+      "n_states": 17,
+      "guarded_edges": 41,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 3.3306690738754696e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X X b)",
+    "length": 16,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 20,
+    "native_artifact": {
+      "n_states": 5,
+      "guarded_edges": 11,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 3.0531133177191805e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X a)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 6,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X X a)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 10,
+    "native_artifact": {
+      "n_states": 5,
+      "guarded_edges": 9,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 3.3306690738754696e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X X X X a)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 34,
+    "native_artifact": {
+      "n_states": 17,
+      "guarded_edges": 33,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 1.942890293094024e-16,
+    "max_boundary_probability_error": 2.220446049250313e-16
+  },
+  {
+    "formula": "F(a & X X a)",
+    "length": 16,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 10,
+    "native_artifact": {
+      "n_states": 5,
+      "guarded_edges": 9,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 4.440892098500626e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 4.440892098500626e-16
+  },
+  {
+    "formula": "G(a -> WX a)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 6,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 6.938893903907228e-18,
+    "max_input_gradient_error": 2.7755575615628914e-17,
+    "max_boundary_probability_error": 1.734723475976807e-18
+  },
+  {
+    "formula": "G(a -> WX WX a)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 10,
+    "native_artifact": {
+      "n_states": 5,
+      "guarded_edges": 9,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 2.7755575615628914e-17,
+    "max_input_gradient_error": 8.326672684688674e-17,
+    "max_boundary_probability_error": 1.3877787807814457e-17
+  },
+  {
+    "formula": "G(a -> WX WX WX WX a)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 34,
+    "native_artifact": {
+      "n_states": 17,
+      "guarded_edges": 33,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 5.551115123125783e-17,
+    "max_input_gradient_error": 1.3877787807814457e-16,
+    "max_boundary_probability_error": 0.0
+  },
+  {
+    "formula": "G(a -> WX WX a)",
+    "length": 16,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 10,
+    "native_artifact": {
+      "n_states": 5,
+      "guarded_edges": 9,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 4.336808689942018e-19,
+    "max_input_gradient_error": 1.734723475976807e-18,
+    "max_boundary_probability_error": 1.3877787807814457e-17
+  },
+  {
+    "formula": "F(a & X b) & G(c -> WX c)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 56,
+    "native_artifact": {
+      "n_states": 7,
+      "guarded_edges": 22,
+      "compiled_nnf_nodes": 43
+    },
+    "max_probability_error": 1.3877787807814457e-17,
+    "max_input_gradient_error": 8.326672684688674e-17,
+    "max_boundary_probability_error": 6.938893903907228e-18
+  },
+  {
+    "formula": "F(a & X X b) & G(c -> WX WX c)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 168,
+    "native_artifact": {
+      "n_states": 21,
+      "guarded_edges": 77,
+      "compiled_nnf_nodes": 43
+    },
+    "max_probability_error": 2.7755575615628914e-17,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "F(a & X X X X b) & G(c -> WX WX WX WX c)",
+    "length": 8,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 2184,
+    "native_artifact": {
+      "n_states": 273,
+      "guarded_edges": 1121,
+      "compiled_nnf_nodes": 48
+    },
+    "max_probability_error": 5.551115123125783e-17,
+    "max_input_gradient_error": 2.7755575615628914e-16,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "F(a & X X b) & G(c -> WX WX c)",
+    "length": 16,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 168,
+    "native_artifact": {
+      "n_states": 21,
+      "guarded_edges": 77,
+      "compiled_nnf_nodes": 48
+    },
+    "max_probability_error": 4.336808689942018e-19,
+    "max_input_gradient_error": 3.469446951953614e-18,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "G(a -> X b)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 12,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 2.7755575615628914e-17,
+    "max_input_gradient_error": 5.551115123125783e-17,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "G(a -> WX b)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 12,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 5.551115123125783e-17,
+    "max_input_gradient_error": 1.1102230246251565e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X(b | !c))",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 24,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 27
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(!(X a) & b)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 12,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 2.220446049250313e-16,
+    "max_boundary_probability_error": 2.220446049250313e-16
+  },
+  {
+    "formula": "F(a & !(X a))",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 4,
+    "native_artifact": {
+      "n_states": 2,
+      "guarded_edges": 3,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 6.938893903907228e-17,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X(!a))",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 6,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_input_gradient_error": 1.249000902703301e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "G(a -> WX X a)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 8,
+    "native_artifact": {
+      "n_states": 4,
+      "guarded_edges": 7,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 1.3877787807814457e-17,
+    "max_input_gradient_error": 5.551115123125783e-17,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "G(a -> X WX a)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 8,
+    "native_artifact": {
+      "n_states": 4,
+      "guarded_edges": 7,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 6.938893903907228e-18,
+    "max_input_gradient_error": 5.551115123125783e-17,
+    "max_boundary_probability_error": 2.7755575615628914e-17
+  },
+  {
+    "formula": "F(a & X a & X X a)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "requires two occurrences of one atom at offsets 0 and k>=1, with horizon k",
+    "verified_guard_valuations": 8,
+    "native_artifact": {
+      "n_states": 4,
+      "guarded_edges": 7,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 8.326672684688674e-17,
+    "max_input_gradient_error": 1.1102230246251565e-16,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "F(a & X a) & G a",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "composed clauses must have disjoint atom scopes",
+    "verified_guard_valuations": 8,
+    "native_artifact": {
+      "n_states": 4,
+      "guarded_edges": 7,
+      "compiled_nnf_nodes": 8
+    },
+    "max_probability_error": 2.6020852139652106e-18,
+    "max_input_gradient_error": 1.0408340855860843e-17,
+    "max_boundary_probability_error": 1.3877787807814457e-17
+  },
+  {
+    "formula": "G(a -> F b)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "event must use only Boolean operators and X/WX",
+    "verified_guard_valuations": 8,
+    "native_artifact": {
+      "n_states": 2,
+      "guarded_edges": 4,
+      "compiled_nnf_nodes": 16
+    },
+    "max_probability_error": 2.220446049250313e-16,
+    "max_input_gradient_error": 2.498001805406602e-16,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "a U b",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "requires admitted F/G clauses and disjoint Boolean composition",
+    "verified_guard_valuations": 12,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 15
+    },
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_input_gradient_error": 5.551115123125783e-17,
+    "max_boundary_probability_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "a R b",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "requires admitted F/G clauses and disjoint Boolean composition",
+    "verified_guard_valuations": 12,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 15
+    },
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_input_gradient_error": 5.551115123125783e-17,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "F G a",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "event must use only Boolean operators and X/WX",
+    "verified_guard_valuations": 4,
+    "native_artifact": {
+      "n_states": 2,
+      "guarded_edges": 4,
+      "compiled_nnf_nodes": 5
+    },
+    "max_probability_error": 5.551115123125783e-17,
+    "max_input_gradient_error": 1.1102230246251565e-16,
+    "max_boundary_probability_error": 0.0
+  },
+  {
+    "formula": "F(a | !a)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "requires two occurrences of one atom at offsets 0 and k>=1, with horizon k",
+    "verified_guard_valuations": 2,
+    "native_artifact": {
+      "n_states": 2,
+      "guarded_edges": 2,
+      "compiled_nnf_nodes": 2
+    },
+    "max_probability_error": 0.0,
+    "max_input_gradient_error": 0.0,
+    "max_boundary_probability_error": 0.0
+  },
+  {
+    "formula": "G(a | !a)",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": false,
+    "event_stream_rejection": "requires two occurrences of one atom at offsets 0 and k>=1, with horizon k",
+    "verified_guard_valuations": 1,
+    "native_artifact": {
+      "n_states": 1,
+      "guarded_edges": 1,
+      "compiled_nnf_nodes": 2
+    },
+    "max_probability_error": 0.0,
+    "max_input_gradient_error": 0.0,
+    "max_boundary_probability_error": 0.0
+  },
+  {
+    "formula": "G((tired | blocked) -> WX(!fast))",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd",
+      "event_stream"
+    ],
+    "published_pattern": true,
+    "event_stream_rejection": null,
+    "verified_guard_valuations": 24,
+    "native_artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 28
+    },
+    "max_probability_error": 5.551115123125783e-17,
+    "max_input_gradient_error": 8.326672684688674e-17,
+    "max_boundary_probability_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "G((!(fast) | !(gesture_ok)) -> WX((blocked | tired) U (fast | gesture_ok)))",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": true,
+    "event_stream_rejection": "event must use only Boolean operators and X/WX",
+    "verified_guard_valuations": 64,
+    "native_artifact": {
+      "n_states": 4,
+      "guarded_edges": 11,
+      "compiled_nnf_nodes": 32
+    },
+    "max_probability_error": 5.551115123125783e-16,
+    "max_input_gradient_error": 2.636779683484747e-16,
+    "max_boundary_probability_error": 2.220446049250313e-16
+  },
+  {
+    "formula": "G((battery_low | night | blocked | tired) -> WX(!fast)) & G(fast & WX(fast) -> WX(WX(battery_low)))",
+    "length": 6,
+    "methods": [
+      "official_nesya",
+      "sparse_dfa",
+      "trace_bdd"
+    ],
+    "published_pattern": true,
+    "event_stream_rejection": "requires two occurrences of one atom at offsets 0 and k>=1, with horizon k",
+    "verified_guard_valuations": 192,
+    "native_artifact": {
+      "n_states": 6,
+      "guarded_edges": 16,
+      "compiled_nnf_nodes": 71
+    },
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_input_gradient_error": 1.1102230246251565e-16,
+    "max_boundary_probability_error": 2.220446049250313e-16
+  },
+  {
+    "formula": "true",
+    "status": "upstream_parser_rejection",
+    "error": "unreachable",
+    "interpretation": "snapshot parser limitation; not expressivity"
+  },
+  {
+    "formula": "false",
+    "status": "upstream_parser_rejection",
+    "error": "unreachable",
+    "interpretation": "snapshot parser limitation; not expressivity"
+  }
+]

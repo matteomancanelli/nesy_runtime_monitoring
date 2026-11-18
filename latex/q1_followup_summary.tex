@@ -1,0 +1,61 @@
+\input{generated/followup_counts}
+\subsection{Workflow Compositions, Compactness, and Event Time}
+\label{sec:exp-followup}
+
+Three additional crisp experiments test the practical interpretation of the
+construction results (Appendix~\ref{app:q1-followup}). An exact check of 63
+declared workflow compositions and one published university-admission model
+excerpt finds \FollowupMultiFailures{} final-language counterexamples for
+original RuleRunner on arbitrary proposition sets and \FollowupSingleFailures{}
+on single-event observations. Every product resolves; every specification
+has a nonempty satisfying trace. These are corpus counts, not estimates of
+prevalence in deployed workflows.
+Bounded preprocessing admits \FollowupBoundedAdmitted{} specifications,
+including \FollowupBoundedNewFailuresCovered{} with original-monitor
+counterexamples, all replayed correctly after repair. The published excerpt
+requires progression: its skeleton fails bounded admission, while progression
+returns the correct verdict on the two-event witness.
+
+For $F(a\land X^k b)$, the minimal explicit DFA has $2^k+1$ states, whereas a
+symbolic circular buffer stores $k$ trigger observations and a sticky
+acceptance bit. The matched grid compares explicit DFA, two symbolic factored
+controls, bounded CILP, and progression, including native compilation,
+accounted persistent storage, process-tree peak memory, and capacity streaming.
+At $k=12$, bounded default CILP has \FollowupStorageRatio{} times less accounted
+storage and \FollowupCompileRatio{} times lower native compilation time than
+the explicit DFA, but \FollowupRuntimeRatio{} times higher streaming latency.
+The symbolic controls also achieve compact storage with faster execution:
+factorization explains the storage advantage, rather than neural computation.
+Figure~\ref{fig:followup-compact} makes the construction/execution distinction
+explicit. For one measured workload call of four length-32 traces at $k=12$,
+the estimated construction-inclusive native cost is
+\CostDelayDfaOneBatchS{}\,s for DFA and \CostDelayBoundedOneBatchS{}\,s for
+bounded default RuleRunner, with offline admission excluded. The lifetime
+curves retain the symbolic factored controls: the reversal relative to an
+explicit DFA is not an advantage over every symbolic representation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/rulerunner_delay_costs.pdf}
+\caption{Matched CPU delayed-pair family $F(a\land X^k b)$, length 32,
+four predecoded traces per call. (a) Accounted storage; (b) native construction;
+(c) execution only after construction; (d) estimated construction plus lifetime
+execution at $k=12$, restricted to complete four-trace calls. Shading gives
+worker-bootstrap intervals. Total costs are models using measured component
+medians, not new lifetime runs. Bounded construction uses cached admission;
+offline certificate production and service startup are excluded. Curves end
+at recorded grid caps: exact-head $k\le4$, eager progression $k\le6$. Original
+RuleRunner is excluded because it is incorrect on this family. Symbolic
+factored controls expose the benefit of representation without neural execution.}
+\label{fig:followup-compact}
+\end{figure}
+
+Explicit event-arrival clocks separate waiting for data from monitor
+computation. With immediate END, a one-index delay at the finite boundary
+can represent zero waiting. Conversely, on the directed, satisfiable
+$G(a\to Xa)$ workload, default readout waits until END on an all-$a$ trace,
+while the exact head rejects after its first cell. At length 128 and one-minute
+spacing, the event-time delay is 127 minutes. Matched streaming measurements
+record construction and storage costs as well as the computation saved by an
+earlier decision. These clocks are acquisition scenarios, not measured
+deployment logs.

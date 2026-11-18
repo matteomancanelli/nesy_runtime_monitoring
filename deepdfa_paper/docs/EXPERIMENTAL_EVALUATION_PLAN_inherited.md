@@ -11,10 +11,10 @@ experimental design, tracks progress, and prevents stale measurements or old
 assumptions from silently returning to the paper.
 
 For implementation status, consult
-[`rulerunner_status.md`](rulerunner_status.md) and
+[`rulerunner_status.md`](../../docs/rulerunner/rulerunner_status.md) and
 [`deepdfa_status_and_future_work.md`](deepdfa_status_and_future_work.md).
-The older [`EXPERIMENT_MAP.md`](../old/docs/EXPERIMENT_MAP.md) and its associated
-scripts/results are archived under `old/` for archaeology. The research
+The older [`EXPERIMENT_MAP.md`](../../to_delete/old/docs/EXPERIMENT_MAP.md) and its associated
+scripts/results are archived under `to_delete/old/` for archaeology. The research
 questions and validity requirements in this document govern the final
 evaluation.
 
@@ -66,7 +66,7 @@ under `artur_future_work/`.
 
 ### 2.2 Result status
 
-The CSVs now archived under `old/results/cpu/` and `old/results/gpu/` were
+The CSVs now archived under `to_delete/old/results/cpu/` and `to_delete/old/results/gpu/` were
 generated on 2026-07-09 and 2026-07-10. They predate the August RuleRunner
 repairs and the current DeepDFA implementation. They are historical diagnostics,
 not submission evidence, and must not be quoted as final results.
@@ -561,7 +561,7 @@ RuleRunner admits all 6 finite-horizon repair targets and explicitly rejects
 the 2 unsafe unbounded skeletons; its default is exact-online on 12 of 15
 admitted formulas and sound but late on 3. Its exact head is exact-online on all
 15 admitted formulas. Progression agrees with the canonical DFA on all 17.
-See [`RQ1_SEMANTIC_CHARACTERIZATION.md`](RQ1_SEMANTIC_CHARACTERIZATION.md).
+See [`RQ1_SEMANTIC_CHARACTERIZATION.md`](../../docs/experiments/RQ1_SEMANTIC_CHARACTERIZATION.md).
 
 ### Phase E2 — Instrument compilation, representation, and memory
 
@@ -600,7 +600,7 @@ timed as baselines. The exact-online head has zero lag on all 4,400 enumerated
 traces; bounded default exposes the three predicted late-label regimes. The
 current absolute timings are a controlled local-CPU candidate and require a
 final-machine rerun before paper integration. See
-[`RQ2_COST_OF_CORRECTNESS.md`](RQ2_COST_OF_CORRECTNESS.md).
+[`RQ2_COST_OF_CORRECTNESS.md`](../../docs/experiments/RQ2_COST_OF_CORRECTNESS.md).
 
 ### Phase E4 — RQ3 structural scaling
 
@@ -641,7 +641,7 @@ vectorized tensor paths process the full rectangular batch. Absolute summaries,
 symbolic-relative break-even rows, and three-dimensional Pareto rows are
 checked in. The requested-CUDA audit produced explicit unsupported rows because
 this host has no CUDA device, so the combined CPU/GPU item remains incomplete.
-See [`RQ4_CROSS_ARCHITECTURE.md`](RQ4_CROSS_ARCHITECTURE.md).
+See [`RQ4_CROSS_ARCHITECTURE.md`](../../docs/experiments/RQ4_CROSS_ARCHITECTURE.md).
 
 ### Phase E6 — RQ5 external validity
 
@@ -710,7 +710,7 @@ RQ1 remains the semantic gate.
 - Treat the twelve-cell E2 CPU artifact only as instrumentation validation;
   generate repeated, controlled CPU and GPU measurements for paper claims.
 - Archive the superseded numbered experiment suite and July CPU/GPU results
-  under `old/`; active artifacts begin at E0 and remain under top-level
+  under `to_delete/old/`; active artifacts begin at E0 and remain under top-level
   `results/`.
 - Stratify RQ2 by semantic applicability: compare all three constructions only
   on safe formulas, bounded versus progression on bounded repairs, and only

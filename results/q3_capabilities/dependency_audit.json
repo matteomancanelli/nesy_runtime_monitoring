@@ -1,0 +1,51 @@
+[
+  {
+    "formula": "F(a & X a)",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 1.1102230246251565e-16,
+    "dfa_states": 3,
+    "bdd_nodes": 10
+  },
+  {
+    "formula": "F(a & X X a)",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 2.220446049250313e-16,
+    "dfa_states": 5,
+    "bdd_nodes": 14
+  },
+  {
+    "formula": "G(a -> WX X a)",
+    "max_probability_error": 1.3877787807814457e-17,
+    "max_gradient_error": 1.3877787807814457e-17,
+    "dfa_states": 4,
+    "bdd_nodes": 9
+  },
+  {
+    "formula": "F(a & !(X a))",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 8.066464163292153e-17,
+    "dfa_states": 2,
+    "bdd_nodes": 6
+  },
+  {
+    "formula": "F(a & X(!a))",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 1.1102230246251565e-16,
+    "dfa_states": 3,
+    "bdd_nodes": 10
+  },
+  {
+    "formula": "F(a & X b) & G(c -> WX d)",
+    "max_probability_error": 8.326672684688674e-17,
+    "max_gradient_error": 1.1102230246251565e-16,
+    "dfa_states": 7,
+    "bdd_nodes": 82
+  },
+  {
+    "formula": "F(a & X a) | G(b -> WX b)",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 2.220446049250313e-16,
+    "dfa_states": 7,
+    "bdd_nodes": 44
+  }
+]

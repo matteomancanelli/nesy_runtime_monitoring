@@ -1,0 +1,120 @@
+\section{Comparison with Official NeSyA}
+\label{sec:q3-nesya}
+
+We add the implementation linked by the NeSyA paper~\cite{NesyA} as a pinned
+Git submodule and invoke its bundled DeepFA compiler and inference engine.
+MONA constructs the symbolic automaton; DSHARP compiles its guards into
+deterministic decomposable circuits. The upstream inference code is unchanged.
+An adapter aligns its default-allocated tensors to our float64 inputs and
+isolates compiler scratch files. This comparison uses our matched sensor
+tasks, rather than reporting the upstream repository's archived results as
+new measurements. Appendix~\ref{app:nesya} states the adaptation and protocols.
+
+\paragraph{Capability and semantic scope.}
+NeSyA and the arithmetic event extension compute the same acceptance marginal
+under the matched independent-Bernoulli input law. Across 35 formula/length
+cases, NeSyA agrees with exact sparse flow and finite-trace weighted counting
+within $10^{-12}$ in probabilities and input gradients; the event extension
+agrees on every case it admits. Cases include all
+16 cells of the four-family sensor-contract grid, repeated atoms, mixed
+Strong/Weak Next boundaries and unsupported event-extension formulas.
+NeSyA also handles all three driving patterns declared in its published
+implementation; the event extension admits only the first.
+The two others contain an unbounded event or dependencies outside its
+admission rule. This is a genuine difference in supported scope.
+Separately, exhaustive transition correspondence establishes final-language
+equivalence for all 17 formulas of the paper's crisp semantic corpus; this
+does not assert that the upstream interface implements our online labels.
+
+The confidence experiment gives identical mean Brier $0.12903$ and the same
+10,945 first-crossing alarms at threshold $0.9$. We read canonical trap mass
+from NeSyA's accumulated state output, keeping permanent-prefix alarms separate
+from terminal satisfaction probabilities. Exact arithmetic does not confer a
+confidence or predictive advantage on either backend when its inputs agree.
+
+\paragraph{Matched upstream learning.}
+We extend the sensor task to delayed events $F(a\land X^k b)$, recurrence
+$F(a\land X^k a)$, persistence $G(a\to WX^k a)$, and their disjoint composition
+$F(a\land X^k b)\land G(c\to WX^k c)$.
+Family-specific sensor priors are calibrated once at $k=2,L=8$ and held fixed
+while varying delay and trace length; no generated traces or failed seeds are
+discarded. These priors differ from the earlier two-channel experiment.
+The full event-extension grid has $(k,L)=(1,8),(2,8),(4,8),(2,16)$.
+Its 16 configuration means improve on a training-prevalence constant predictor,
+with 78 of 80 individual fits improving. NeSyA is trained on the four reference
+contracts at $k=2,L=8$, using the same data, initialization, minibatches,
+perceptor architecture and 240 Adam steps. Forty fits form twenty paired runs.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Contract & Event stream & NeSyA & Constant & Known posterior \\
+\midrule
+\inputtablerows{generated/q3_nesya_learning_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Held-out trace BCE, mean over five seeds at $k=2,L=8$.
+The constant uses training-label prevalence; the known posterior is an
+evaluation control. Equal exact objectives yield matched predictions.}
+\label{tab:nesya-learning}
+\end{table}
+
+Learned parameters agree within $10^{-12}$ across the two backends.
+The persistence task nevertheless exposes a shared limitation: its mean
+atom balanced accuracy is $0.515$ despite improved trace BCE; four seeds
+predict warnings at almost every position when true warnings occur at about
+$11\%$. One seed finds a substantially better interpretation. These outcomes
+do not establish a formal non-identifiability theorem. They show that exact
+temporal gradients alone do not guarantee recovery of intended atom meanings.
+
+\paragraph{Representation and measured cost.}
+For the delayed-event family, the event recurrence uses a bounded input buffer
+and accumulator instead of an explicit automaton distribution. NeSyA's compiled
+guards are compact, but its evaluated upstream batch path allocates a dense
+$B\times L\times Q\times Q$ transition tensor and propagates explicit state
+mass. The sparse flow control preserves that state mass while avoiding the
+dense transition tensor. Table~\ref{tab:nesya-cost} reports matched CPU paths;
+Figure~\ref{fig:nesya-cost} separates their time and saved graph storage.
+The complete nine-workload grid also covers repeated/composed contracts and
+lengths 128/512. Results are medians over five fresh single-core workers per
+cell. Large delay-eight workloads use one timed call per metric after an audit,
+with the same sampling policy across methods.
+A separate float32 audit of delays 1, 4 and 8 completes all 45 workers and
+retains the same qualitative ordering (Appendix~\ref{app:nesya}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Event stream} & \multicolumn{2}{c}{NeSyA}
+ & \multicolumn{2}{c}{Sparse DFA} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$k$ & Forward & F+B & Forward & F+B & Forward & F+B \\
+\midrule
+\inputtablerows{generated/q3_nesya_cost_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Milliseconds for $F(a\land X^k b)$, float64 CPU, batch 16, length 24.
+F+B is forward plus input-gradient computation, excluding perception and
+optimizer updates. These are implementation measurements, not complexity
+lower bounds for the NeSyA approach.}
+\label{tab:nesya-cost}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/q3_nesya/figures/nesya_costs.pdf}
+\caption{Matched delayed-event CPU inference, input backward and distinct saved
+autograd backing storage. The event stream retains growing full-trace graphs
+during training despite its bounded gradient-free live state.}
+\label{fig:nesya-cost}
+\end{figure}
+
+The useful regime for the event extension is therefore a certified dependency
+pattern where formula structure permits compact recurrence. NeSyA offers
+broader logical support; it already supplies the probability and learning
+capabilities. The measured dense-batch overhead is specific to the pinned
+implementation and can be reduced by different execution representations.
+Factorized circuits share compactness, and the earlier circuit controls remain
+competitive. No general RuleRunner superiority over NeSyA or circuits follows.

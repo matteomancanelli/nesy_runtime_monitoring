@@ -1,0 +1,223 @@
+[
+  {
+    "formula_id": "atomic_control",
+    "formula": "a",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 6,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 4,
+      "compiled_nnf_nodes": 8
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "nested_next_control",
+    "formula": "X X a",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 10,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 5,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 8
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "nested_eventually_control",
+    "formula": "F F a",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 4,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 2,
+      "guarded_edges": 3,
+      "compiled_nnf_nodes": 8
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "immediate_response_control",
+    "formula": "G (a -> b)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 8,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 2,
+      "guarded_edges": 3,
+      "compiled_nnf_nodes": 15
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "flat_until_control",
+    "formula": "a U b",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 15
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "ijcnn_balanced_n4",
+    "formula": "F(((a & b) | ((a & c) | (a & d))))",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 32,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 2,
+      "guarded_edges": 3,
+      "compiled_nnf_nodes": 26
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "next_offset_alias",
+    "formula": "(X a) & X (X a)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 10,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 5,
+      "guarded_edges": 7,
+      "compiled_nnf_nodes": 8
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "globally_next_alias",
+    "formula": "G X a",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 2,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 2,
+      "guarded_edges": 2,
+      "compiled_nnf_nodes": 2
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "eventual_next_alias",
+    "formula": "F (a & X b)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "until_next_alias",
+    "formula": "a U (b & X c)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 40,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 5,
+      "guarded_edges": 13,
+      "compiled_nnf_nodes": 37
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "response",
+    "formula": "G(a -> F b)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 8,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 2,
+      "guarded_edges": 4,
+      "compiled_nnf_nodes": 16
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "chain_response",
+    "formula": "G(a -> X(b))",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "precedence",
+    "formula": "(!b) U a | G(!b)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 5,
+      "compiled_nnf_nodes": 15
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "alt_response",
+    "formula": "G(a -> X(!a U b))",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 20
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "resp_existence",
+    "formula": "F(a) -> F(b)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "not_coexistence",
+    "formula": "!(F(a) & F(b))",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 16,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 4,
+      "guarded_edges": 9,
+      "compiled_nnf_nodes": 23
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  },
+  {
+    "formula_id": "chain_precedence",
+    "formula": "G(X(b) -> a)",
+    "final_language_equivalent": true,
+    "verified_guard_valuations": 12,
+    "method": "official_nesya",
+    "artifact": {
+      "n_states": 3,
+      "guarded_edges": 6,
+      "compiled_nnf_nodes": 18
+    },
+    "proof_method": "identity state map; exhaustive guard correspondence; same initial and accepting states"
+  }
+]

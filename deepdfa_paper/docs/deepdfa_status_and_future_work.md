@@ -268,7 +268,7 @@ an interchangeable DeepDFA baseline.
 ## 7. Immediate next phase: experiments and results
 
 Experiment integration was deliberately deferred. The next session should
-start from [EXPERIMENTAL_EVALUATION_PLAN.md](EXPERIMENTAL_EVALUATION_PLAN.md) and should not reopen the
+start from [EXPERIMENTAL_EVALUATION_PLAN.md](EXPERIMENTAL_EVALUATION_PLAN_inherited.md) and should not reopen the
 settled DeepDFA semantics unless a measurement or test reveals a real defect.
 
 The immediate goals are:
@@ -436,19 +436,19 @@ Otherwise, treat the section as frozen and focus on measuring it fairly.
 
 ## 12. Main pointers
 
-- Paper theory: [`latex/5_deepdfa.tex`](../latex/5_deepdfa.tex)
-- Cross-paradigm comparison: [`latex/6_theory_cmp.tex`](../latex/6_theory_cmp.tex)
-- Related work: [`latex/3_related_work.tex`](../latex/3_related_work.tex)
+- Paper theory: [`latex/5_deepdfa.tex`](../../latex/3_deepdfa.tex)
+- Cross-paradigm comparison: [`latex/6_theory_cmp.tex`](../../latex/5_theory_cmp.tex)
+- Related work: [`latex/3_related_work.tex`](../../latex/related_work.tex)
 - Implementation: [`src/monitors/deep_dfa.py`](../src/monitors/deep_dfa.py)
 - Tests: [`tests/test_deep_dfa.py`](../tests/test_deep_dfa.py),
   [`tests/test_deep_dfa_scan.py`](../tests/test_deep_dfa_scan.py)
 - Artifact/API guide: [deepdfa_artifact.md](deepdfa_artifact.md)
-- Current evaluation plan: [EXPERIMENTAL_EVALUATION_PLAN.md](EXPERIMENTAL_EVALUATION_PLAN.md)
-- Archived experiment map: [EXPERIMENT_MAP.md](../old/docs/EXPERIMENT_MAP.md)
+- Current evaluation plan: [EXPERIMENTAL_EVALUATION_PLAN.md](EXPERIMENTAL_EVALUATION_PLAN_inherited.md)
+- Archived experiment map: [EXPERIMENT_MAP.md](../../to_delete/old/docs/EXPERIMENT_MAP.md)
 - Decision-diagram analysis:
   [decision_diagram_transition_representation.md](decision_diagram_transition_representation.md)
-- RuleRunner authoritative handoff: [rulerunner_status.md](rulerunner_status.md)
-- Deferred probabilistic/adaptation project: [`artur_future_work/`](../artur_future_work/)
+- RuleRunner authoritative handoff: [rulerunner_status.md](../../docs/rulerunner/rulerunner_status.md)
+- Deferred probabilistic/adaptation project: [`artur_future_work/`](../../artur_future_work)
 
 Suggested opening instruction for the next session:
 

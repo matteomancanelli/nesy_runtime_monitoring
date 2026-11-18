@@ -1,0 +1,133 @@
+{
+  "formula": "F(a & X X b)",
+  "seed": 2401,
+  "traces": 4096,
+  "length": 8,
+  "input_model": "independent atom-time Bernoulli; posterior p uniform(.05,.60)",
+  "proper_scores": [
+    {
+      "method": "exact_marginal",
+      "sample_brier": 0.23849005098325338,
+      "expected_brier": 0.23768983806940325,
+      "sample_accuracy": 0.58642578125
+    },
+    {
+      "method": "threshold_then_monitor",
+      "sample_brier": 0.4599609375,
+      "expected_brier": 0.45314497274284304,
+      "sample_accuracy": 0.5400390625
+    }
+  ],
+  "calibration": [
+    {
+      "bin": 1,
+      "count": 15,
+      "mean_probability": 0.17045337598197094,
+      "observed_frequency": 0.26666666666666666
+    },
+    {
+      "bin": 2,
+      "count": 194,
+      "mean_probability": 0.2674691080128037,
+      "observed_frequency": 0.26804123711340205
+    },
+    {
+      "bin": 3,
+      "count": 712,
+      "mean_probability": 0.35923398107568993,
+      "observed_frequency": 0.3862359550561798
+    },
+    {
+      "bin": 4,
+      "count": 1262,
+      "mean_probability": 0.452226615339016,
+      "observed_frequency": 0.45641838351822506
+    },
+    {
+      "bin": 5,
+      "count": 1248,
+      "mean_probability": 0.5467385144589239,
+      "observed_frequency": 0.5432692307692307
+    },
+    {
+      "bin": 6,
+      "count": 588,
+      "mean_probability": 0.6392562513155357,
+      "observed_frequency": 0.6615646258503401
+    },
+    {
+      "bin": 7,
+      "count": 77,
+      "mean_probability": 0.7290514527468362,
+      "observed_frequency": 0.7662337662337663
+    }
+  ],
+  "abstention": [
+    {
+      "confidence_threshold": 0.5,
+      "selected": 4096,
+      "coverage": 1.0,
+      "sample_error": 0.41357421875,
+      "expected_error": 0.41005397631791124
+    },
+    {
+      "confidence_threshold": 0.6,
+      "selected": 1586,
+      "coverage": 0.38720703125,
+      "sample_error": 0.3455233291298865,
+      "expected_error": 0.34249732943572714
+    },
+    {
+      "confidence_threshold": 0.7,
+      "selected": 286,
+      "coverage": 0.06982421875,
+      "sample_error": 0.25874125874125875,
+      "expected_error": 0.26331764242205274
+    },
+    {
+      "confidence_threshold": 0.8,
+      "selected": 15,
+      "coverage": 0.003662109375,
+      "sample_error": 0.26666666666666666,
+      "expected_error": 0.17045337598197094
+    },
+    {
+      "confidence_threshold": 0.9,
+      "selected": 0,
+      "coverage": 0.0,
+      "sample_error": null,
+      "expected_error": null
+    }
+  ],
+  "online_alarm_formula": "G(a -> X X b)",
+  "online_alarms": [
+    {
+      "violation_threshold": 0.5,
+      "alarms": 4076,
+      "sample_false_declaration_rate": 0.42566241413150147,
+      "expected_false_declaration_rate": 0.42181508099913695,
+      "mean_first_cell_index": 4.3282630029440625
+    },
+    {
+      "violation_threshold": 0.7,
+      "alarms": 3275,
+      "sample_false_declaration_rate": 0.2564885496183206,
+      "expected_false_declaration_rate": 0.2547839604612042,
+      "mean_first_cell_index": 5.786259541984733
+    },
+    {
+      "violation_threshold": 0.9,
+      "alarms": 166,
+      "sample_false_declaration_rate": 0.0963855421686747,
+      "expected_false_declaration_rate": 0.08719363826764602,
+      "mean_first_cell_index": 6.759036144578313
+    },
+    {
+      "violation_threshold": 0.95,
+      "alarms": 8,
+      "sample_false_declaration_rate": 0.125,
+      "expected_false_declaration_rate": 0.04337200759259717,
+      "mean_first_cell_index": 6.875
+    }
+  ]
+}

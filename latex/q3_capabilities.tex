@@ -1,0 +1,127 @@
+\section{A Scoped Probabilistic Bounded-Event Extension}
+\label{sec:q3-capabilities}
+
+The crisp repairs do not automatically justify fractional truth values or
+gradients through sign activations. We therefore define a separate arithmetic
+extension of the bounded-event organization: a dependency-certified event
+evaluator followed by the atomic $F/G$ recurrence. The specification remains
+fixed. We ask whether this interface supplies confidence, perceptor gradients
+and compact streaming, rather than whether neural inference beats symbolic
+or circuit inference. Exact probabilistic automaton inference and perceptor
+training are established capabilities of NeSyA~\cite{NesyA}; probability
+factorization is also central to probabilistic circuits~\cite{choi2020circuits}.
+
+\paragraph{Input semantics and admission.}
+Conditioned on observations, atom/time variables $Z_{a,t}$ are mutually
+independent Bernoulli variables with parameters $p_{a,t}$. We admit $F\beta$
+and $G\beta$ whose events use Boolean operators and Strong/Weak Next in two cases:
+(i) every nonconstant atom occurs once in $\beta$; or
+(ii) exactly two occurrences of the same atom have offsets $0,k$, $k\geq1$,
+and the event's syntactic horizon is $k$.
+Boolean compositions of admitted clauses additionally require disjoint atom
+scopes at each binary composition. Other dependency patterns are rejected.
+
+\begin{proposition}[Exact admitted marginals]
+\label{prop:q3-exact}
+Under the product input law, the arithmetic extension computes the exact
+finite-trace acceptance marginal on this admitted class, including empty
+traces and Strong/Weak Next boundaries. Its arithmetic evaluation preserves
+input gradients. For a fixed formula and batch, live forward tensor storage
+under gradient-free streaming is bounded independently of trace length.
+\end{proposition}
+
+In case (i), each atom has a fixed offset $d_a$, so event instances at different
+starts use disjoint variables $Z_{a,t+d_a}$. With event marginal $e_t$,
+$P(F\beta)=1-\prod_t(1-e_t)$ and $P(G\beta)=\prod_t e_t$.
+Mature windows enter an accumulator; a bounded buffer resolves the remaining
+tails when queried with END. In case (ii), event instances overlap.
+Two-component messages on $k$ residue chains preserve that dependence using
+at most $2k$ scalars per batch member. Disjoint clause scopes then license
+independent Boolean composition. Appendix~\ref{app:q3-details} derives the
+chain update and finite-tail masks. At three fair cells, $F(a\land Xa)$ has
+marginal $3/8$, whereas independent multiplication of witness complements
+incorrectly gives $7/16$.
+
+\paragraph{Confidence and alarms.}
+The exact stop-now marginal concerns satisfaction if the observed prefix ends
+now; it is not a forecast of its unobserved continuation. Mature witnesses give
+lower bounds on permanent satisfaction for $F$ and permanent violation for
+$G$. These can be late and are not the canonical earliest three-valued mass.
+Under the correct conditional input model, an alarm at violation bound
+$v\geq\tau$ has false permanent-declaration probability at most $1-\tau$.
+This interpretation also applies to a first crossing chosen from the observed
+probabilities, but is not a distribution-free repeated-testing guarantee.
+
+Five synthetic seeds each supply 8,192 length-eight traces. For
+$F(a\land X^2b)$, exact marginals improve proper scores over rounding atoms
+before monitoring (Table~\ref{tab:q3-confidence}). Confidence at least $0.9$
+retains $39.66\%$ of traces with $3.51\%$ observed error, versus $3.50\%$
+conditional-model expectation. For $G(a\to X^2b)$, a $0.9$ first-crossing
+threshold produces 10,945 alarms among 40,960 traces, with mean false
+declaration rate $6.75\%$ versus $7.00\%$ expected; only mature violations
+count at the alarm cell. Exact terminal violation marginals also support
+cost-sensitive decisions: with missed-violation cost four and false-alarm
+cost one, the Bayes threshold $1/5$ gives mean observed cost $0.1108$, versus
+$0.4682$ for rounding. This terminal target includes END obligations and
+differs from the permanent-prefix alarm target.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Brier & ECE (10 bins) & Accuracy (\%) \\
+\midrule
+\inputtablerows{generated/q3_confidence_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Synthetic satisfaction prediction: mean over five seeds. The
+miscalibrated control sharpens atom logits while retaining the true labels.
+Exact inference does not calibrate its input model.}
+\label{tab:q3-confidence}
+\end{table}
+
+\paragraph{Upstream perception gradients.}
+Two independent nonlinear three-feature sensor channels feed a
+122-parameter MLP perceptor. Training sees only whole-sequence satisfaction
+labels for $F(a\land X^2b)$, with 2,048 training and 4,096 held-out traces per
+seed. Five paired seeds use identical initialization, minibatches and 240
+Adam steps. Mean test BCE decreases from $0.9099$ to $0.5655$; the known
+posterior control obtains $0.5426$. Sequence accuracy is $70.42\%$.
+The streaming extension, exact sparse DFA flow and finite-trace ROBDD control
+learn matched parameters within $4.43\times10^{-14}$. This demonstrates usable
+gradients; equal exact reasoning objectives do not confer a predictive
+advantage on one representation. Atomic labels are evaluation diagnostics,
+not training inputs, and sequence supervision does not guarantee uniquely
+identified or calibrated atomic semantics.
+
+\paragraph{Compact streaming and its limits.}
+At batch 16 and float64, measured live tensor storage remains 1,152 bytes for
+$F(a\land X^4b)$, 1,024 for $F(a\land X^4a)$, and 1,792 for
+$F(a\land X^4b)\land G(c\to WX^2d)$, from 16 through 16,384 cells.
+Cells are views into a large input tensor, so the measurement detects accidental
+retention of its backing storage. Ordinary full-trace autograd retains past
+computation: at batch four, saved backing storage for the first formula grows
+from 3,168 bytes at length 16 to 98,400 at length 512. Neither measure is
+whole-process peak memory.
+
+On the earlier $F(a\land X^8b)$ control workload (batch 16, length 24), the
+stream stores 2,176 live-state bytes while sparse flow keeps an explicit
+257-state distribution. An event-ordered ROBDD is also compact, with 32
+decision nodes, and both offline circuit controls evaluate the batch faster
+than this streaming implementation. Compactness is a factorization result,
+not an exclusive neural advantage. The local ROBDD implements standard weighted
+counting and serves as a correctness/factorization control; it is not a
+state-of-the-art circuit benchmark or an execution of original NeSyA.
+The separate follow-up in Section~\ref{sec:q3-nesya} evaluates the official
+NeSyA implementation directly on matched capability tasks.
+
+The new dependency audit agrees with sparse DFA flow and ROBDD counting to
+$1.11\times10^{-16}$ in probabilities and $2.22\times10^{-16}$ in gradients.
+Independent tests additionally cover direct truth enumeration, padding,
+bound directions and retained storage. All capability experiments are
+synthetic CPU results. A temporal-correlation stress test retains atom
+marginals at $0.5$ but violates independence: for length-eight
+$F(a\land Xa)$ the independent prediction is $0.7852$ while the exact
+correlated value is $0.6068$. Neither exact arithmetic nor overlapping-witness
+tracking repairs an incorrect observation law. Protocols, control definitions
+and source provenance are in Appendix~\ref{app:q3-details}.

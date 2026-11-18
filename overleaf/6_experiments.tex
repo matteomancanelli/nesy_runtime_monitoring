@@ -1,0 +1,55 @@
+\section{Crisp Monitoring Comparison}
+\label{sec:experiments}
+
+\subsection{RQ1: Which Formulas Can Each Construction Monitor?}
+\label{sec:exp-rq1}
+
+The semantic corpus contains 17 formulas: safe controls, shared-register
+counterexamples, bounded-repair targets, and seven process-constraint formulas.
+These categories overlap and were chosen to expose construction boundaries;
+the admission fractions are not estimates of coverage on an application
+distribution. We check the original construction, the bounded construction
+with each of its two readouts, and eager progression, giving 68 records.
+For each applicable construction, exact exploration of its product with the
+canonical DFA distinguishes three questions: equivalence of the final language,
+soundness of every definite prefix label, and equivalence of every online label.
+An undecided label can be sound while failing the third check.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Construction & Admitted & Exact final & Prefix-sound & Exact online \\
+\midrule
+Original & 9/17 & 9/9 & 9/9 & 9/9 \\
+Bounded, default & 15/17 & 15/15 & 15/15 & 12/15 \\
+Bounded, exact-online & 15/17 & 15/15 & 15/15 & 15/15 \\
+Progression, eager & 17/17 & 17/17 & 17/17 & 17/17 \\
+\bottomrule
+\end{tabular}
+\caption{Exact semantic characterization. Admission is out of all 17 formulas;
+the other columns count successes among admitted formulas. Original failures
+are excluded by the semantic gate, rather than treated as valid monitors in
+subsequent comparisons.}
+\label{tab:rq1-summary}
+\end{table}
+
+Table~\ref{tab:rq1-summary} shows nine certified original cases and eight
+failures, each with a shortest final-language counterexample of length two.
+For example, on $(\emptyset,\{a,b\})$ the original construction satisfies
+$F(a\land Xb)$ although no $a$ is followed by $b$ in the next cell.
+The complete formula list and witnesses appear in
+Tables~\ref{tab:rq1-details} and~\ref{tab:rq1-witnesses}.
+Nested temporal syntax alone does not predict failure: $X(Xa)$ and $F(Fa)$
+are certified, whereas $(Xa)\land X(Xa)$ fails.
+
+Bounded-event monitoring admits 15 formulas and repairs six of the eight
+original failures. Its certificate rejects $G(a\to Fb)$ and
+$G(a\to X((\neg a)\,U\,b))$, whose extracted skeletons remain unsafe.
+The default readout is exact online on 12 of the 15 admitted formulas;
+the exceptions are $(Xa)\land X(Xa)$, $G(Xa)$, and $a\,U\,(b\land Xc)$.
+Adding the exact-online head makes all 15 exact online.
+Eager progression passes all three semantic checks on all 17 formulas.
+This finite corpus corroborates the constructions; completeness for arbitrary
+formulas is the claim of Theorem~\ref{thm:rulerunner-progression-correct},
+not an inference from the admission fraction.

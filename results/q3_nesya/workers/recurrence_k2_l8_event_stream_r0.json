@@ -1,0 +1,61 @@
+{
+  "family": "recurrence",
+  "delay": 2,
+  "length": 8,
+  "name": "recurrence_k2_l8",
+  "formula": "F(a & X X a)",
+  "atoms": [
+    "a"
+  ],
+  "method": "event_stream",
+  "batch": 16,
+  "repetition": 0,
+  "cpu": 0,
+  "status": "ok",
+  "pid": 2571,
+  "device": "cpu",
+  "dtype": "float64",
+  "compile_duration_s": 0.06837372799782315,
+  "artifact": {
+    "n_atoms": 1
+  },
+  "forward_samples_s": [
+    0.00031378378116642125,
+    0.0003120124843007943,
+    0.0003249049686928629,
+    0.0003062455625695293,
+    0.00031659295302688406
+  ],
+  "forward_inner": 64,
+  "forward_backward_samples_s": [
+    0.0010554494997450092,
+    0.001098386937428586,
+    0.0011357343123563624,
+    0.0011516671875142492,
+    0.0011217392498110712
+  ],
+  "forward_backward_inner": 16,
+  "max_probability_error": 0.0,
+  "max_input_gradient_error": 0.0,
+  "numerical_audit_batch": 1,
+  "autograd_saved_storage_bytes": 3712,
+  "live_stream_storage_bytes": 512,
+  "explicit_state_distribution_bytes": null,
+  "native_transition_tensor_bytes": null,
+  "compile_tree_rss_before_bytes": 460095488,
+  "compile_tree_rss_after_bytes": 462102528,
+  "sampled_phase_tree_rss_bytes": {
+    "setup": 461021184,
+    "compile": 462102528,
+    "audit": 470077440,
+    "saved_storage": 471445504,
+    "forward": 471445504,
+    "forward_backward": 471445504,
+    "stream_storage": 471445504
+  },
+  "worker_lifetime_peak_self_rss_bytes": 943296512,
+  "supervisor_sampled_peak_tree_rss_bytes": 493522944,
+  "wall_time_limit_s": 180,
+  "rss_limit_bytes": 2000000000,
+  "worker_wall_duration_s": 1.8768468849957571
+}

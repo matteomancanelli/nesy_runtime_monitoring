@@ -13,9 +13,9 @@ Both public monitors implement the semantics in :mod:`.bounded`:
 
 The extrapolation head is opt-in because it is not free: it enumerates the
 reachable composite graph over ``2^|P|`` and compiles one hidden unit per
-reachable state, which on the bounded-response family is already larger than
-the canonical DFA it avoids constructing (see
-``docs/bounded_event_rulerunner.md``).  The default configuration is the
+definitely labelled state. The graph is not minimized and can exceed the
+canonical DFA's state count (see
+``docs/rulerunner/bounded_event_rulerunner.md``).  The default configuration is the
 construction the theorem describes: online verdicts come from the certified
 skeleton alone and are sound, but their lag relative to the exact label is
 unbounded even for a fixed ``H``.
@@ -576,7 +576,13 @@ class _BoundedEventCILPMonitor(Monitor):
         traces: Iterable[Iterable[Observation]],
         early_termination: bool = True,
     ) -> list[Verdict]:
-        """Fuse event windows, then use the skeleton's batched CILP runner."""
+        """Return final verdicts via event windows and the batched skeleton.
+
+        This final-only API bypasses the optional exact-online head. Per-prefix
+        readout and its potential streaming work savings belong to ``step``.
+        ``early_termination`` controls the skeleton's verdict handling; window
+        evaluation still covers every offered observation.
+        """
         trace_list = [list(trace) for trace in traces]
         if not trace_list:
             return []

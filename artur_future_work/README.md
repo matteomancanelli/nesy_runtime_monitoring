@@ -1,5 +1,10 @@
 # NeSy LTLf Monitoring — Future Work
 
+Historical independent fork. The parent now has an active arithmetic
+RuleRunner capability extension: [current docs](../docs/q3/Q3_PROBABILISTIC_PLAN.md).
+Keep fork results and code provenance separate. Adaptation and unused ideas
+remain useful future material. [Local documentation index](docs/README.md).
+
 Self-contained fork of the `nesy_runtime_monitoring` project (fork point:
 parent commit `57d74e3`, 2026-07-13) holding the research threads deferred from
 the ICLR foundation paper:

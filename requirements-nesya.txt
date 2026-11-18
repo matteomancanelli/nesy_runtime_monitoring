@@ -1,0 +1,5 @@
+# Minimal dependencies for the unmodified official NeSyA/DeepFA inference path.
+# Inherits torch/ltlf2dfa/MONA from the existing nesy-monitoring environment.
+nnf==0.4.1
+graphviz==0.20.3
+more-itertools==10.6.0

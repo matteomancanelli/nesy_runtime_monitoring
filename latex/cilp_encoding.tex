@@ -1,0 +1,38 @@
+\section{CILP Encoding and a Numerical Counterexample}
+\label{app:cilp-encoding}
+
+We spell out the discrete CILP-style translation used in the experiments
+\cite{garcez1999cilp}. Each named literal has a bipolar coordinate
+$x_i\in\{-1,+1\}$; presence is $+1$. In particular, the three truth labels
+$[\psi]T$, $[\psi]F$, and $[\psi]?$ are distinct literal units, not one scalar
+restricted to three values. A conflicting register means simultaneous
+activation of incompatible literal units addressed to the same formula.
+
+For a rule body of $m$ distinct signed literals, one hidden unit computes
+\[
+ h_r=\operatorname{sgn}_+\!\left(
+       \sum_{i\in\mathrm{body}(r)} s_i x_i-(m-\tfrac12)\right),
+ \qquad \operatorname{sgn}_+(z)=
+ \begin{cases}+1&z>0,\\-1&z\leq0,\end{cases}
+\]
+where $s_i=+1$ for a positive body literal and $-1$ for a negative test.
+If every test is satisfied, the argument is $1/2$; one failed test lowers
+it by two, making the hidden unit false. An empty body is true. For an output
+literal targeted by $k\geq1$ rule units, the output is
+\[
+ y_j=\operatorname{sgn}_+\!\left(\sum_{r:\,\mathrm{head}(r)=j}h_r+k-1\right).
+\]
+All false inputs yield $-1$, while at least one true input yields a positive
+argument. Outputs with no incoming rule receive negative bias and remain
+false. Thus the two layers realize body conjunction followed by disjunction
+of rules with the same head, exactly on the bipolar domain.
+
+During original RuleRunner evaluation, observations and active rule names
+are clamped, and $x\leftarrow\max(x,y)$ accumulates consequences to the
+fixpoint. Positive evaluation dependencies propagate bottom-up through the
+formula DAG. Reactivation
+is a separate forward pass and replaces the carried activation coordinates,
+flushing temporary truth values. Grouping these clauses by node gives the
+structured bottom-up sweep and the union of reactivation outputs, with the
+same discrete consequences. 
+%For bounded events, offset-indexed literals prevent different window positions from sharing a register. For progression, body units test root/observation guards and emit the compiled next roots; aggregate-state clauses and root-local clauses are different implementations of the residual transition proved above. Exact-label heads classify fixed states without altering those transitions.

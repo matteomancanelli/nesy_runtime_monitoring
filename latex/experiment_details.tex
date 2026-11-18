@@ -1,0 +1,288 @@
+\section{Semantic and Structural Artifacts}
+\label{app:experiment-artifacts}
+
+The tables in Section~\ref{sec:experiments} use the following source artifacts:
+\begin{itemize}
+\item \path{results/rq1/rq1_characterization.csv}: semantic checks and state counts;
+\item \path{results/rq2/rq2_decision_lag.csv}: exhaustive delay enumeration;
+\item \path{results/rq2/rq2_compilation.csv}: persistent tensor storage;
+\item \path{results/rq3/rq3_compilation.csv}: automata representation counts;
+\item \path{results/rq4/rq4_runtime.csv}: processed-cell accounting.
+\end{itemize}
+% Your old text (preserved before block replacement):
+% The semantic artifact has schema \texttt{rq1.v1}; RQ2--RQ4 include separate
+% manifests for their execution settings. The paper uses their structural and
+% work-accounting fields, without importing timing estimates from these runs.
+% The original monitors are checked as implemented here against canonical
+% \ltlf semantics; experimental evidence is not a claim about every historical
+% implementation of RuleRunner.
+%
+% From the repository root, \path{python scripts/generate_paper_tables.py}
+% regenerates the seven table bodies without running experiments or changing
+% the source artifacts. The same command with \texttt{--check} verifies their
+% consistency. The generator checks semantic admission counts, paired exhaustive
+% trace spaces, zero exact-head delay, stable representation counts across five
+% repetitions, cross-artifact head counts, and deployment cell accounting.
+% The semantic characterization itself can be reproduced with
+% \path{python experiments/rq1_semantic_characterization.py --check},
+% which recomputes the exact checks and compares the semantic records with the
+% frozen artifact.
+%
+% End of your old text.
+
+The semantic artifact has schema \texttt{rq1.v1}. Timing sources add
+\path{rq2_runtime.csv}, \path{rq2_certificate_generation.csv},
+\path{rq3_runtime.csv}, and \path{rq4_compilation.csv}; the online
+follow-up is \path{results/rq2_streaming/streaming.csv}.
+All intervals in the existing absolute summaries are recomputed from five
+worker medians, using the recorded 5\,000-sample bootstrap seeds.
+New paired ratios, streaming intervals, and lifetime estimates use 10\,000
+resamples with seed 20261003. Inner timing samples are retained but are not
+counted as additional independent workers. RQ2/RQ3 calibrate to at least
+50\,ms; RQ4 uses seven blocks calibrated to at least 30\,ms.
+
+\paragraph{Reproduction and validation.}
+From the repository root, the supported environment is the Python~3.11
+\texttt{nesy-monitoring} environment in \texttt{environment.yml}.
+The recorded RQ4 Python~3.10 run predates the current package's $\geq3.11$
+requirement; it is reported as a historical execution environment rather than
+presented as compatible with the current installation specification.
+Torch and \texttt{ltlf2dfa} versions are recovered from worker provenance even
+where a top-level manifest omits them. RQ4's worker memory limit was about
+6.5\,GB; none of the reported CPU cells failed or used fallback execution.
+The following commands validate or reproduce the artifact boundaries:
+\begin{verbatim}
+python experiments/rq1_semantic_characterization.py --check
+python scripts/validate_paper_cpu_results.py
+python scripts/generate_paper_tables.py --check
+python scripts/plot_paper_cpu.py
+python experiments/rq2_streaming_head.py
+\end{verbatim}
+The first command recomputes exact semantic checks. The validator recomputes
+historical summaries in memory, verifies pairing, success/device accounting,
+and new streaming decisions, and writes \path{results/paper_cpu/validation.json}.
+It records artifact hashes and compares monitor methods with the recorded
+source commit. The table generator without \texttt{--check} regenerates all
+19 table bodies; plotting regenerates the CPU state-scaling figure. Derived
+lifetime and corrected Pareto CSVs are produced by
+\path{python scripts/derive_paper_cpu.py}.
+Full CPU grids can be rerun with the RQ2, RQ3, and RQ4 experiment drivers;
+RQ4 must be invoked with \texttt{--devices cpu}. These commands overwrite
+those drivers' output directories, so validation is the appropriate operation
+for the retained historical records.
+
+The recorded source commit is \texttt{f073479}; uncommitted source was not
+archived, and RQ4's status hash does not recover it. Comparison with that
+commit finds no changed monitoring recurrence methods; bounded constructor
+changes add compilation instrumentation. This supports interpreting the
+records but does not recover their exact dirty source snapshot or guarantee
+identical timings on the current source. The new streaming run instead retains
+\path{source.zip}, source hashes, versions, and thread settings in its
+artifact directory. It uses the current Python~3.11 environment and is analyzed
+separately from historical absolute timings. The original RuleRunner semantic
+checks concern the construction implemented here, not every historical
+implementation.
+
+\begin{table}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrlrrrr@{}}
+\toprule
+& Original & \multicolumn{3}{c}{Bounded} & DFA & Head & \multicolumn{2}{c}{Progression} \\
+\cmidrule(lr){3-5}\cmidrule(lr){8-9}
+Formula & Admission & Admission & $H$ & Default online & $|Q|$ & States & Roots & States \\
+\midrule
+\inputtablerows{generated/rq1_details_rows.tex}
+\bottomrule
+\end{tabular}}
+\caption{Full RQ1 corpus and representation counts. ``Safe'' requires final
+language equivalence and prefix soundness. ``Fail (2)'' denotes a shortest
+final-language witness of length two. ``Exact'' and ``late'' refer to exact
+online-label equivalence over all prefixes, not only the fixed-length RQ2
+trace spaces. Head states count reachable composite states of the admitted
+bounded pipeline. All admitted exact heads and all eager progression cases
+are exact online. Progression states are aggregate root sets, not minimal
+DFA states.}
+\label{tab:rq1-details}
+\end{table}
+
+\begin{table}[p]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $|Q|$ & Dense transition bytes & Factored cube bytes \\
+\midrule
+\inputtablerows{generated/rq3_state_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Existing RQ3 state-growth panel for $F(a\land X^k b)$. Counts agree
+across five compilation repetitions. Columns measure the named persistent
+transition representations, excluding other retained tensors and transient
+matrices. No RuleRunner result is present in this panel.}
+\label{tab:rq3-states}
+\end{table}
+
+\subsection{Full CPU Costs and Encoding Ablations}
+
+Monitor codes use O (original), B (bounded default), B+ (bounded with exact
+head), P (eager progression), F/S (flat/structured), DFA (symbolic), and D-D/D-C
+(dense/cube-factored DeepDFA). All absolute entries are median [95\% bootstrap
+interval]; encoding ratios resample matched worker repetitions.
+
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrr@{}}
+\caption{Complete RQ2 CPU grid at $L=32$. Native compilation uses cached
+bounded certificates. Batch execution returns final verdicts and bypasses
+the optional online head.}\label{tab:rq2-full-cost}\\
+\toprule
+Formula & Monitor & Compile (ms) & $B=1$ (ms/trace) & $B=64$ ($\mu$s/trace) \\
+\midrule\endfirsthead
+\toprule
+Formula & Monitor & Compile (ms) & $B=1$ (ms/trace) & $B=64$ ($\mu$s/trace) \\
+\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows{generated/rq2_full_cost_rows.tex}
+\end{longtable}
+
+\begin{longtable}{@{}llcc@{}}
+\caption{RQ2 structured/flat latency ratios, median ratio [paired 95\%
+bootstrap interval]. Constructions and encodings are distinct comparison
+axes.}\label{tab:rq2-encodings}\\
+\toprule
+Formula & Construction & $B=1$ & $B=64$ \\
+\midrule\endfirsthead
+\toprule
+Formula & Construction & $B=1$ & $B=64$ \\
+\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows{generated/rq2_encoding_rows.tex}
+\end{longtable}
+\normalsize
+
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Formula & Eventization (ms) & Certificate (ms) & Total (ms) \\
+\midrule
+\inputtablerows{generated/rq2_certificate_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ2 offline bounded-skeleton certificate generation, measured
+separately from native cached compilation. Each component has five worker
+records; medians of components need not sum to the median total.}
+\label{tab:rq2-certificates}
+\end{table}
+
+\begin{table}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrccc@{}}
+\toprule
+Family & $k$ & $|Q|$ & DFA & DeepDFA dense & DeepDFA cubes \\
+\midrule
+\inputtablerows{generated/rq3_runtime_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ3 CPU state-growth latencies in $\mu$s/trace. Linear family:
+bounded response, $L=32$, $B=32$. Exponential family: $F(a\land X^k b)$,
+$L=16$, $B=8$. These are automata-backend comparisons, without RuleRunner.}
+\label{tab:rq3-runtime}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{generated/rq3_cpu_scaling.pdf}
+\caption{Contextual RQ3 automata-backend CPU state-growth panels, without
+RuleRunner. Values are execution only, after construction: worker medians
+with 95\% bootstrap intervals. Each panel uses a fixed alphabet and workload;
+absolute latencies across panels are not matched-workload comparisons.
+Main-text Figures~\ref{fig:rulerunner-cpu-costs} and~\ref{fig:followup-compact}
+present RuleRunner costs and construction-inclusive models.}
+\label{fig:rq3-runtime}
+\end{figure}
+
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}llrlrrrc@{}}
+\caption{Full RQ4 CPU grid, $L=64$. CE: capacity end-to-end; CN: capacity
+predecoded observations (internal tensorization remains timed); DE: deployment
+end-to-end with early termination enabled. $C$: native compile in ms;
+$t$: ms/trace; RSS: persistent process-RSS delta in MiB; front: corrected
+median Pareto membership for $(t,C,\mathrm{RSS})$. Zero RSS delta is retained
+as measured and is not a zero-storage claim.}\label{tab:rq4-full-cpu}\\
+\toprule
+Formula & Mode & $B$ & Monitor & $C$ & $t$ & RSS & Front \\
+\midrule\endfirsthead
+\toprule
+Formula & Mode & $B$ & Monitor & $C$ & $t$ & RSS & Front \\
+\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows{generated/rq4_full_cpu_rows.tex}
+\end{longtable}
+
+\begin{longtable}{@{}llrlrrr@{}}
+\caption{Conditional native-cost crossovers for original and progression
+RuleRunner versus symbolic DFA in RQ4 capacity end-to-end mode. ``Before''
+means the monitor's median estimated cost is lower before $N^*$ traces;
+``DFA throughout'' means no crossover in the median model. Intervals are
+conditional on the indicated regime. The last column gives that regime's
+bootstrap frequency; whole-batch counts use median estimates and are not
+confidence guarantees. Offline admission certification is excluded.}
+\label{tab:rq4-cold-start}\\
+\toprule
+Formula & Monitor & $B$ & Cheaper & $N^*$ [95\% interval] & Last full $N$ & Regime \\
+\midrule\endfirsthead
+\toprule
+Formula & Monitor & $B$ & Cheaper & $N^*$ [95\% interval] & Last full $N$ & Regime \\
+\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows{generated/rq4_cold_start_rows.tex}
+\end{longtable}
+\normalsize
+
+The $X(Xa)$ progression crossover at $B=128$ retains its median regime in
+94.2\% of bootstrap samples; its interval is consequently conditional, and
+its wide range is not a reliable universal threshold. All lifetime estimates
+assume reuse of the compiled monitor over the stated workload and no additional
+setup or cache invalidation. The obsolete \path{rq4_pareto.csv} is retained under
+\path{to_delete/results/rq4/};
+the paper uses \path{results/paper_cpu/pareto.csv}, which fixes zero-RSS
+handling and changes 16 CPU membership flags.
+
+\begin{table}[p]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Monitor & Capacity $B=1$ & Capacity $B=128$ & Deployment $B=64$ \\
+\midrule
+\inputtablerows{generated/rq4_relative_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ4 IJCNN-4 latency relative to symbolic DFA at the same end-to-end
+boundary. Values are ratios of worker medians [paired 95\% bootstrap interval].
+The derived artifact supplies ratios for all CPU workloads.}
+\label{tab:rq4-relative}
+\end{table}
+
+Full CPU ratios are stored in \path{results/paper_cpu/relative_latency.csv}.
+
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{longtable}{@{}rlrlrrr@{}}
+\caption{RQ3 full tree-shape CPU ablation, $L=32$. Compilation is in ms;
+latencies are ms/trace at $B=1$ and $\mu$s/trace at $B=64$. Values are worker
+medians [95\% bootstrap intervals].}\label{tab:rq3-tree-full}\\
+\toprule
+Atoms & Shape & Depth & Monitor & Compile & $B=1$ & $B=64$ \\
+\midrule\endfirsthead
+\toprule
+Atoms & Shape & Depth & Monitor & Compile & $B=1$ & $B=64$ \\
+\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows{generated/rq3_tree_full_rows.tex}
+\end{longtable}
+\normalsize

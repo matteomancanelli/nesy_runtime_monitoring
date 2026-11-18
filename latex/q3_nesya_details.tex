@@ -1,0 +1,154 @@
+\section{Official NeSyA: Source, Adaptation and Matched Protocol}
+\label{app:nesya}
+
+\paragraph{Implementation and dependency pinning.}
+The official repository is \url{https://github.com/nmanginas/nesya}, added as
+\path{third_party/nesya/} at commit
+\path{aa5830e12b81b9a618e52739de6de629afebd10e}.
+The source tree remains unmodified. Its bundled
+\path{deepfa/automaton.py} and \path{deepfa/utils.py} perform inference and
+formula compilation. Dependencies are nnf 0.4.1, graphviz 0.20.3 and
+more-itertools 10.6.0 in an isolated environment inheriting this project's
+Torch 2.6.0+cu124 and ltlf2dfa 1.0.2. DSHARP is built with its no-GMP Makefile
+from commit \path{dacd791f11071d0e8fd02103c84a45c455aced9f}.
+The compiler build record, binary, upstream Git source archive and parent source
+archive are preserved with the raw run under \path{results/q3_nesya/}.
+
+\paragraph{Adapter boundaries.}
+We call upstream \texttt{parse\_sapienza\_to\_fa}, preserving guard compilation,
+smoothing and its determinism check, with rejecting states retained.
+The ltlf2dfa scratch directory is isolated because it otherwise writes beside
+its installed package. Upstream \texttt{DeepFA.forward} allocates tensors with
+the Torch default dtype; a temporary context matches that dtype to the input
+and restores it after the call. Thus float64 comparisons do not silently
+round through float32. This context is process-global; experiments use serial
+calls and isolated workers. Neither guard evaluation nor state propagation is
+rewritten or replaced by our sparse control.
+
+Empty sequences return the initial-state acceptance with zero input gradients.
+Ragged lengths group native calls by length rather than inventing a padding
+symbol. If compilation eliminates every atom, a shim follows the constant
+guards, preserving distinctions such as empty versus nonempty $F\top$.
+The upstream literal-constant parser rejects \texttt{true}/\texttt{false} in
+this snapshot; both omissions are retained and are not a logical expressivity
+claim about NeSyA. Timed cases are nonempty fixed-length formulas with atoms,
+so these shims are outside their native inference path.
+
+\paragraph{Semantic audit and confidence.}
+Thirty-five successful cases cover the 16 sensor-grid cells and 19 additional
+cases, including the three formulas declared by upstream driving training.
+For every case we exhaust all guard valuations against the canonical automaton,
+checking state correspondence, unique/exhaustive outgoing guards, initial state
+and accepting states. Probabilities and input gradients are checked against
+exact sparse flow and a finite-trace ROBDD. Strong/Weak Next boundaries, all
+prefix lengths and ragged/empty inputs are checked. Syntactic atoms retained
+by the ROBDD but eliminated by MONA are aligned to a common input basis.
+Compiled guard correspondence is distinct from sampled output agreement.
+An additional audit of the frozen 17-formula crisp corpus proves final-language
+correspondence by the same exhaustive transition and acceptance checks.
+Its source archive and records are in \path{results/nesya_semantic_corpus/}.
+This is not an online-interface or decision-latency experiment.
+
+Confidence reproduces seeds 6201--6205 and the original 8,192 traces per seed
+for $F(a\land X^2b)$ and $G(a\to X^2b)$. Native accumulated output supplies
+state distributions; canonical trap classification supplies permanent violation
+mass. This classification is an adapter readout, not a claim that the upstream
+training harness exposes our runtime-monitor interface. First-crossing targets
+exclude END-only violations. Terminal risk decisions include END and use the
+same false-alarm/missed-violation costs as the earlier experiment.
+
+\paragraph{Sensor extension and training.}
+The four reference families use five seeds 6501--6505, 2,048 training and
+4,096 separate test traces, batch 512 and 240 Adam steps at learning rate 0.015.
+There are 61 parameters per independent $3\to12\to1$ perceptor head, giving
+61, 122 or 183 parameters. True atom posteriors are
+$\operatorname{sigmoid}(2.4x_1x_2+1.5x_3+b_a)$ with iid Gaussian features;
+hidden bits are conditionally independent. An independent 65,536-feature
+sample, seed 6599, calibrates family biases once at $k=2,L=8$. The delayed,
+recurrence and persistence targets are about $0.5$; composed clause targets
+are $0.70$ and $0.72$. Biases stay fixed across the 16-cell delay/length grid.
+Training sees only trace labels. Atomic labels, posterior MSE and balanced
+accuracy are evaluation diagnostics. No label filtering, best-seed reporting
+or per-cell prior adjustment is performed.
+
+This is a matched reasoning-engine comparison on our synthetic task, not a
+reproduction of the upstream driving/CAVIAR training grids. Its perceptor,
+data and optimizer are deliberately shared with the event extension.
+The upstream driving snapshot creates its test loader from the training
+dataset; our independent held-out data avoid inheriting that harness issue.
+That source observation does not establish how the published paper's archived
+results were produced. NeSyA's original CNN, real-data task and competing
+DeepStochlog/DeepProbLog experiments are not rerun here.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.85\textwidth]{../results/q3_nesya/figures/nesya_learning.pdf}
+\caption{Matched learning on four sensor contracts. Bars show mean and one
+seed standard deviation; failures of atomic grounding are reported separately
+from trace classification.}
+\end{figure}
+
+\paragraph{CPU cost protocol.}
+Nine workloads, three methods and five repetitions give 135 fresh worker
+processes on an Intel Core i7-12700H, pinned to logical CPU 0,
+each using one intra/inter-op thread, batch 16
+and float64 inputs. Every worker numerically audits probabilities and input
+gradients at batch one before measurement. Timed paths use batch 16.
+Smaller workloads use a warm call, adaptive inner repetition and five samples;
+delay eight uses one timed call per metric per fresh worker after the audit
+and graph-storage pass. All methods share this workload-based policy.
+Parent supervision applies a 180-second wall budget and 2,000,000,000-byte
+sampled process-tree RSS budget. Failed workers and completed phase checkpoints
+are retained; successful medians do not replace omitted measurements.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrlrrrrr@{}}
+\toprule
+Family & $k$ & $L$ & Method & OK & Compile & Forward & F+B & Saved \\
+\midrule
+\inputtablerows{generated/q3_nesya_full_cost_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Full CPU grid. Time columns are milliseconds, saved autograd backing
+storage is MiB, and OK counts completed workers out of five. All entries are
+medians of successful workers; raw records preserve failures.}
+\end{table}
+
+Saved graph storage counts distinct backing allocations reachable through
+saved tensors, including input when saved; it is not peak memory. Sampled RSS
+includes the runtime, compiler children and allocator effects. Native dense
+transition allocation is $BLQ^2$ scalars. NeSyA could execute compiled guards
+incrementally or propagate sparse flow; the measured path does not establish
+a method-wide space or time lower bound. The earlier explicit sparse flow and
+whole-trace circuit controls prevent that interpretation.
+
+\paragraph{Float32 sensitivity.}
+Forty-five additional fresh workers repeat delayed events at $k=1,4,8$,
+$L=24$, batch 16 with every method using float32, the native allocation dtype.
+The source snapshot is separate from the float64 run. All workers complete;
+maximum audited probability and input-gradient errors are $1.20\cdot10^{-7}$
+and $1.12\cdot10^{-7}$. The workload-based sampling, CPU affinity and budgets
+are unchanged. Table~\ref{tab:nesya-float32} shows that the large dense-path
+backward cost remains, while halving scalar storage reduces saved bytes.
+These runs are a dtype sensitivity check, not an additional accuracy claim.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+$k$ & Method & Forward (ms) & F+B (ms) & Saved (MiB) \\
+\midrule
+\inputtablerows{generated/q3_nesya_float32_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Float32 sensitivity; medians over five fresh workers per cell.}
+\label{tab:nesya-float32}
+\end{table}
+
+Reproduce with \texttt{python} \path{experiments/q3_nesya.py} in the isolated
+environment and an empty \texttt{--output} path. Validate frozen hashes and
+regenerate tables/plots with \texttt{python}
+\path{scripts/summarize_q3_nesya.py}; \texttt{--check} performs read-only checks.
+All results are CPU-only; no GPU claim is supported by this comparison.

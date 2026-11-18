@@ -1,0 +1,31 @@
+{
+  "schema": "q3_probabilistic_pilot.v1",
+  "artifact_kind": "synthetic_cpu_pilot",
+  "generated_at_utc": "2026-10-04T00:10:41.906382+00:00",
+  "panels": [
+    "audit",
+    "confidence",
+    "scaling",
+    "learning"
+  ],
+  "device": "cpu",
+  "cuda_available": false,
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "artifact_sha256": {
+    "audit.json": "de8beee8b32c89f0d9025dc2eca01b72eb8849bcfd3af9f67f9d8bfefabee1e9",
+    "confidence.json": "70335c8e63e16f62245b9f946e62ff37896b838782c7a8fde30f51a8695ff5ff",
+    "scaling.json": "3940f784715bd698eb59821b0029b8630a668519a5c2ae3e1a317c2f0bea708e",
+    "learning.json": "3a9bac13dc1cbcff89f0bb1fe57b6c9cd23109605ce067e4af2bcc8c404dacff"
+  },
+  "limitations": [
+    "independent Bernoulli atom-time model",
+    "conservative F/G read-once event fragment",
+    "within-process timings; not final performance evidence",
+    "saved autograd storage is not total or peak training memory",
+    "offline circuit control is not a general PC package",
+    "local DeepDFA implementation; not NeSyA",
+    "synthetic logistic channels; no real-data perception",
+    "no CUDA experiment"
+  ]
+}

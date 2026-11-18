@@ -1,0 +1,239 @@
+{
+  "schema": "q3_contracts.v1",
+  "generated_at_utc": "2026-10-04T21:21:29.785558+00:00",
+  "device": "cpu",
+  "dtype": "float64",
+  "seeds": [
+    6501,
+    6502,
+    6503,
+    6504,
+    6505
+  ],
+  "grid": [
+    {
+      "family": "delayed",
+      "delay": 1,
+      "length": 8,
+      "name": "delayed_k1_l8",
+      "formula": "F(a & X b)",
+      "atoms": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "family": "delayed",
+      "delay": 2,
+      "length": 8,
+      "name": "delayed_k2_l8",
+      "formula": "F(a & X X b)",
+      "atoms": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "family": "delayed",
+      "delay": 4,
+      "length": 8,
+      "name": "delayed_k4_l8",
+      "formula": "F(a & X X X X b)",
+      "atoms": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "family": "delayed",
+      "delay": 2,
+      "length": 16,
+      "name": "delayed_k2_l16",
+      "formula": "F(a & X X b)",
+      "atoms": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "family": "recurrence",
+      "delay": 1,
+      "length": 8,
+      "name": "recurrence_k1_l8",
+      "formula": "F(a & X a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "recurrence",
+      "delay": 2,
+      "length": 8,
+      "name": "recurrence_k2_l8",
+      "formula": "F(a & X X a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "recurrence",
+      "delay": 4,
+      "length": 8,
+      "name": "recurrence_k4_l8",
+      "formula": "F(a & X X X X a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "recurrence",
+      "delay": 2,
+      "length": 16,
+      "name": "recurrence_k2_l16",
+      "formula": "F(a & X X a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "persistence",
+      "delay": 1,
+      "length": 8,
+      "name": "persistence_k1_l8",
+      "formula": "G(a -> WX a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "persistence",
+      "delay": 2,
+      "length": 8,
+      "name": "persistence_k2_l8",
+      "formula": "G(a -> WX WX a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "persistence",
+      "delay": 4,
+      "length": 8,
+      "name": "persistence_k4_l8",
+      "formula": "G(a -> WX WX WX WX a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "persistence",
+      "delay": 2,
+      "length": 16,
+      "name": "persistence_k2_l16",
+      "formula": "G(a -> WX WX a)",
+      "atoms": [
+        "a"
+      ]
+    },
+    {
+      "family": "composed",
+      "delay": 1,
+      "length": 8,
+      "name": "composed_k1_l8",
+      "formula": "F(a & X b) & G(c -> WX c)",
+      "atoms": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "family": "composed",
+      "delay": 2,
+      "length": 8,
+      "name": "composed_k2_l8",
+      "formula": "F(a & X X b) & G(c -> WX WX c)",
+      "atoms": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "family": "composed",
+      "delay": 4,
+      "length": 8,
+      "name": "composed_k4_l8",
+      "formula": "F(a & X X X X b) & G(c -> WX WX WX WX c)",
+      "atoms": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "family": "composed",
+      "delay": 2,
+      "length": 16,
+      "name": "composed_k2_l16",
+      "formula": "F(a & X X b) & G(c -> WX WX c)",
+      "atoms": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "steps": 240,
+  "train_traces": 2048,
+  "test_traces": 4096,
+  "optimizer": "Adam",
+  "learning_rate": 0.015,
+  "batch_size": 512,
+  "torch_threads": 1,
+  "cuda_available": false,
+  "artifact_sha256": {
+    "teacher.json": "faf874cf3126dd02fba44a59e5be78f2b2557087907e5f7a89af525b1bdb565f",
+    "admission.json": "fe060475d38ee17610bb0ed18d355d644bc6389b1d153073e8678cc7e6232979",
+    "audit_delayed_k1_l8.json": "dd76c5cc49411cbcbcca3d013d207e3aa775d63b8f1a2fd888714f95b7642f23",
+    "learning_delayed_k1_l8.json": "f966f68c87d0f377b38e1d6c62fb1bbd7cdd8808aaf040b553019aedddd61aab",
+    "audit_delayed_k2_l8.json": "18b00bf43f085e73675ecc0dd82830280282fd226371eb497520ed02a650fb84",
+    "learning_delayed_k2_l8.json": "31136121d0156827c45c4826444caaa0971f7e6688caa878e64f208271892950",
+    "audit_delayed_k4_l8.json": "6b714adf028b0b128e9cc0f8d31e112129fe358cbe7200c053e484418c07c8be",
+    "learning_delayed_k4_l8.json": "aed792b1dd21191c819cfce67cc40e0096b2bf80bb19f02e1070eda6b5737c67",
+    "audit_delayed_k2_l16.json": "cc4bb469d292ecaae3b9179cd27a9c20257c4670c5ad80647cb6e69506c0014a",
+    "learning_delayed_k2_l16.json": "db57a092d9f10db7f9c4fed330e5ad8d351a7f020089675cfd026fb085c9264f",
+    "audit_recurrence_k1_l8.json": "44e23469ff3ab9142bf2113e5f74dacbab17daff6b1cf66e0952d81aa0160661",
+    "learning_recurrence_k1_l8.json": "efd674f4ddc508bedd9573b1dba981097d4579385f09aee8ac88b6a5c881a3d1",
+    "audit_recurrence_k2_l8.json": "8b8d46b90a870c6e48f071becbae9acf6a304e5fab054f81581de35cf21dff44",
+    "learning_recurrence_k2_l8.json": "a7785c62db3bd6521a73a7793a040e27b246696ae60333b0660341e1f1b433d5",
+    "audit_recurrence_k4_l8.json": "11f5361750ecd57db5680ed0d80a201fcf71c4c63a74ce6342ba89edb2b72472",
+    "learning_recurrence_k4_l8.json": "18550521ee071004c3794de2cc168e3312708d89b3d6cf53635531402c82d419",
+    "audit_recurrence_k2_l16.json": "5fc741954458487c251163c2b3b97f2b8a87d90d6020df0a1daae91715d781bc",
+    "learning_recurrence_k2_l16.json": "998e4ee8b2fc0391ed120dd08954974a546e2e315aa50914b0dc11e3ffd8f031",
+    "audit_persistence_k1_l8.json": "4e65c3ac377d2a8493c768eecd15c94d3c362d2f812fce6269f734960731c3e9",
+    "learning_persistence_k1_l8.json": "d2d35dec1377e056463405b6ca761be54595cb13cf23b56a8f0598c7205b96d0",
+    "audit_persistence_k2_l8.json": "210a8b99004e6f0ae2e0705e0ff67c05a5bb3471f15fe87afa0f7c0a994d70a0",
+    "learning_persistence_k2_l8.json": "b1607c74f7eefcf24d44165e5d41a6036f95f9f1fbc1f3fd71e6c07041c1d70a",
+    "audit_persistence_k4_l8.json": "a12f1ef3836ef268de82965ef01daddc4ecc7c17a7eb5b05b82003ce4756eab1",
+    "learning_persistence_k4_l8.json": "9fd7923e7e477a139fe036162b28e85ad3fde808e15df22806b60bad0997c84c",
+    "audit_persistence_k2_l16.json": "d78397ca3b75ec23c175e0d354882ebb17b5fc6629d94caecf43a4b0c6e30c99",
+    "learning_persistence_k2_l16.json": "fe5b703b3107051189bcd5cba326dbd4d2ec974007b8153a341c77e59b9ed814",
+    "audit_composed_k1_l8.json": "38ecb1bc24839137ab8f12bef668b037615d578a886d526151360c4d7aa627d7",
+    "learning_composed_k1_l8.json": "4c0d7abbb11592cc18b28a1802db074c8b4becb389e4bb8b3700d1b7751f5bb3",
+    "audit_composed_k2_l8.json": "cd04fa951bd1612e0d4a8b1ebc6c5d32fa6bedd4d03c5520aaaeba48bb2d060b",
+    "learning_composed_k2_l8.json": "8140886b2e7c133239bb15ef24491bc258b7a76fba712a69de8cfc663673fb6b",
+    "audit_composed_k4_l8.json": "096728acd22a571502cae203992cabd1f9ef5531955040e56fdae8262f8998d6",
+    "learning_composed_k4_l8.json": "f30a23de6f53a39c6f1802bbae9fe721282dd575a3de95971e6fc00e87150353",
+    "audit_composed_k2_l16.json": "df6ce8cd68012018ad6777fa8f39d0019beaf135e56546814907d6453cce537b",
+    "learning_composed_k2_l16.json": "e12141f9ddacc85c85bb72a136999a56767b6b8e0fd55b3656b040f9edf30e09"
+  },
+  "limitations": [
+    "synthetic conditional-independent input law, not real sensors",
+    "restricted contracts, no specification learning",
+    "all grid cells audited against sparse DFA and time-order ROBDD",
+    "training parity checked only at delay 2 / length 8 per family",
+    "no NeSyA or CUDA execution; no circuit performance ranking",
+    "forward storage excludes full autograd, static artifacts and input"
+  ]
+}

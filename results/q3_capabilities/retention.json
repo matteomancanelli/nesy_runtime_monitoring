@@ -1,0 +1,153 @@
+{
+  "no_grad_inference": [
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 16,
+      "batch": 16,
+      "live_state_storage_bytes": 1152,
+      "whole_input_storage_bytes": 4194304
+    },
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 128,
+      "batch": 16,
+      "live_state_storage_bytes": 1152,
+      "whole_input_storage_bytes": 4194304
+    },
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 2048,
+      "batch": 16,
+      "live_state_storage_bytes": 1152,
+      "whole_input_storage_bytes": 4194304
+    },
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 16384,
+      "batch": 16,
+      "live_state_storage_bytes": 1152,
+      "whole_input_storage_bytes": 4194304
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 16,
+      "batch": 16,
+      "live_state_storage_bytes": 1024,
+      "whole_input_storage_bytes": 2097152
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 128,
+      "batch": 16,
+      "live_state_storage_bytes": 1024,
+      "whole_input_storage_bytes": 2097152
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 2048,
+      "batch": 16,
+      "live_state_storage_bytes": 1024,
+      "whole_input_storage_bytes": 2097152
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 16384,
+      "batch": 16,
+      "live_state_storage_bytes": 1024,
+      "whole_input_storage_bytes": 2097152
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 16,
+      "batch": 16,
+      "live_state_storage_bytes": 1792,
+      "whole_input_storage_bytes": 8388608
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 128,
+      "batch": 16,
+      "live_state_storage_bytes": 1792,
+      "whole_input_storage_bytes": 8388608
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 2048,
+      "batch": 16,
+      "live_state_storage_bytes": 1792,
+      "whole_input_storage_bytes": 8388608
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 16384,
+      "batch": 16,
+      "live_state_storage_bytes": 1792,
+      "whole_input_storage_bytes": 8388608
+    }
+  ],
+  "full_autograd": [
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 16,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 3168,
+      "input_storage_bytes": 1024
+    },
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 128,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 24672,
+      "input_storage_bytes": 8192
+    },
+    {
+      "formula": "F(a & X X X X b)",
+      "length": 512,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 98400,
+      "input_storage_bytes": 32768
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 16,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 1888,
+      "input_storage_bytes": 512
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 128,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 16224,
+      "input_storage_bytes": 4096
+    },
+    {
+      "formula": "F(a & X X X X a)",
+      "length": 512,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 65376,
+      "input_storage_bytes": 16384
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 16,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 8736,
+      "input_storage_bytes": 2048
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 128,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 69664,
+      "input_storage_bytes": 16384
+    },
+    {
+      "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+      "length": 512,
+      "batch": 4,
+      "saved_autograd_storage_bytes": 245792,
+      "input_storage_bytes": 65536
+    }
+  ]
+}

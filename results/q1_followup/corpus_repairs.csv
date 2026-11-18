@@ -1,0 +1,65 @@
+formula_id,category,formula,skeleton,status,horizon,skeleton_product_states,language_equivalent,prefix_sound,abstract_online_equivalent,original_witnesses_replayed,progression_excerpt_replay,failure_reason,supervisor_peak_tree_rss_bytes
+response,single_template,(G(a -> F b)),G ((a -> F (b))),rejected,0,2,False,True,True,0,not_run,,482402304
+chain_response,single_template,(G(a -> X(b))),G (rr_bounded_event_0),admitted,1,2,True,True,True,2,not_run,,484884480
+precedence,single_template,((!b) U a | G(!b)),((rr_bounded_event_0 U a) | G (rr_bounded_event_0)),admitted,0,3,True,True,True,0,not_run,,479191040
+alt_response,single_template,(G(a -> X(!a U b))),G ((a -> X ((rr_bounded_event_0 U b)))),rejected,0,10,False,False,False,0,not_run,,476852224
+resp_existence,single_template,(F(a) -> F(b)),(F (a) -> F (b)),admitted,0,4,True,True,True,0,not_run,,479358976
+not_coexistence,single_template,(!(F(a) & F(b))),!((F (a) & F (b))),admitted,0,6,True,True,True,0,not_run,,479502336
+chain_precedence,single_template,(!b & G(X(b) -> a)),(rr_bounded_event_0 & G (rr_bounded_event_1)),admitted,1,4,True,True,True,2,not_run,,487235584
+same_response_chain_response,same_pair,(G(a -> F b)) & (G(a -> X(b))),(G ((a -> F (b))) & G (rr_bounded_event_0)),rejected,1,4,False,True,True,0,not_run,,474841088
+same_response_precedence,same_pair,(G(a -> F b)) & ((!b) U a | G(!b)),(G ((a -> F (b))) & ((rr_bounded_event_0 U a) | G (rr_bounded_event_0))),rejected,0,6,False,True,True,0,not_run,,479105024
+same_response_alt_response,same_pair,(G(a -> F b)) & (G(a -> X(!a U b))),(G ((a -> F (b))) & G ((a -> X ((rr_bounded_event_0 U b))))),rejected,0,12,False,False,False,0,not_run,,476520448
+same_response_resp_existence,same_pair,(G(a -> F b)) & (F(a) -> F(b)),(G ((a -> F (b))) & (F (a) -> F (b))),rejected,0,5,False,True,True,0,not_run,,485588992
+same_response_not_coexistence,same_pair,(G(a -> F b)) & (!(F(a) & F(b))),(G ((a -> F (b))) & !((F (a) & F (b)))),rejected,0,6,False,True,False,0,not_run,,474738688
+same_response_chain_precedence,same_pair,(G(a -> F b)) & (!b & G(X(b) -> a)),(G ((a -> F (b))) & (rr_bounded_event_0 & G (rr_bounded_event_1))),rejected,1,6,False,True,True,0,not_run,,476749824
+same_chain_response_precedence,same_pair,(G(a -> X(b))) & ((!b) U a | G(!b)),(G (rr_bounded_event_0) & ((rr_bounded_event_1 U a) | G (rr_bounded_event_1))),admitted,1,6,True,True,True,2,not_run,,486936576
+same_chain_response_alt_response,same_pair,(G(a -> X(b))) & (G(a -> X(!a U b))),(G (rr_bounded_event_0) & G ((a -> X ((rr_bounded_event_1 U b))))),rejected,1,11,False,False,False,0,not_run,,477007872
+same_chain_response_resp_existence,same_pair,(G(a -> X(b))) & (F(a) -> F(b)),(G (rr_bounded_event_0) & (F (a) -> F (b))),admitted,1,8,True,True,True,2,not_run,,485060608
+same_chain_response_not_coexistence,same_pair,(G(a -> X(b))) & (!(F(a) & F(b))),(G (rr_bounded_event_0) & !((F (a) & F (b)))),admitted,1,6,True,True,True,0,not_run,,481222656
+same_chain_response_chain_precedence,same_pair,(G(a -> X(b))) & (!b & G(X(b) -> a)),(G (rr_bounded_event_0) & (rr_bounded_event_1 & G (rr_bounded_event_2))),admitted,1,4,True,True,True,2,not_run,,486895616
+same_precedence_alt_response,same_pair,((!b) U a | G(!b)) & (G(a -> X(!a U b))),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & G ((a -> X ((rr_bounded_event_1 U b))))),rejected,0,16,False,False,False,0,not_run,,497393664
+same_precedence_resp_existence,same_pair,((!b) U a | G(!b)) & (F(a) -> F(b)),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & (F (a) -> F (b))),admitted,0,10,True,True,True,0,not_run,,479223808
+same_precedence_not_coexistence,same_pair,((!b) U a | G(!b)) & (!(F(a) & F(b))),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & !((F (a) & F (b)))),admitted,0,8,True,True,True,0,not_run,,492179456
+same_precedence_chain_precedence,same_pair,((!b) U a | G(!b)) & (!b & G(X(b) -> a)),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & (rr_bounded_event_0 & G (rr_bounded_event_1))),admitted,1,8,True,True,True,2,not_run,,486481920
+same_alt_response_resp_existence,same_pair,(G(a -> X(!a U b))) & (F(a) -> F(b)),(G ((a -> X ((rr_bounded_event_0 U b)))) & (F (a) -> F (b))),rejected,0,16,False,False,False,0,not_run,,499691520
+same_alt_response_not_coexistence,same_pair,(G(a -> X(!a U b))) & (!(F(a) & F(b))),(G ((a -> X ((rr_bounded_event_0 U b)))) & !((F (a) & F (b)))),rejected,0,8,False,True,False,0,not_run,,497987584
+same_alt_response_chain_precedence,same_pair,(G(a -> X(!a U b))) & (!b & G(X(b) -> a)),(G ((a -> X ((rr_bounded_event_0 U b)))) & (rr_bounded_event_1 & G (rr_bounded_event_2))),rejected,1,11,False,False,False,0,not_run,,488112128
+same_resp_existence_not_coexistence,same_pair,(F(a) -> F(b)) & (!(F(a) & F(b))),((F (a) -> F (b)) & !((F (a) & F (b)))),admitted,0,6,True,True,False,0,not_run,,479158272
+same_resp_existence_chain_precedence,same_pair,(F(a) -> F(b)) & (!b & G(X(b) -> a)),((F (a) -> F (b)) & (rr_bounded_event_0 & G (rr_bounded_event_1))),admitted,1,10,True,True,True,2,not_run,,486776832
+same_not_coexistence_chain_precedence,same_pair,(!(F(a) & F(b))) & (!b & G(X(b) -> a)),(!((F (a) & F (b))) & (rr_bounded_event_0 & G (rr_bounded_event_1))),admitted,1,8,True,True,True,0,not_run,,504242176
+serial_response,serial,(G(a -> F b)) & (G(b -> F c)),(G ((a -> F (b))) & G ((b -> F (c)))),rejected,0,4,False,True,True,0,not_run,,476962816
+fork_response,fork,(G(a -> F b)) & (G(a -> F c)),(G ((a -> F (b))) & G ((a -> F (c)))),rejected,0,4,False,True,True,0,not_run,,481181696
+mixed_serial_response_chain_response,mixed_serial,(G(a -> F b)) & (G(b -> X(c))),(G ((a -> F (b))) & G (rr_bounded_event_0)),rejected,1,4,False,True,True,0,not_run,,475000832
+mixed_reverse_response_chain_response,mixed_reverse,(G(a -> F b)) & (G(b -> X(a))),(G ((a -> F (b))) & G (rr_bounded_event_0)),rejected,1,4,False,True,True,0,not_run,,474910720
+triangle_response,triangle,(G(a -> F b)) & (G(b -> F c)) & (G(a -> F c)),((G ((a -> F (b))) & G ((b -> F (c)))) & G ((a -> F (c)))),rejected,0,6,False,True,True,0,not_run,,741462016
+serial_chain_response,serial,(G(a -> X(b))) & (G(b -> X(c))),(G (rr_bounded_event_0) & G (rr_bounded_event_1)),admitted,1,2,True,True,True,2,not_run,,743772160
+fork_chain_response,fork,(G(a -> X(b))) & (G(a -> X(c))),(G (rr_bounded_event_0) & G (rr_bounded_event_1)),admitted,1,2,True,True,True,1,not_run,,487124992
+mixed_serial_chain_response_precedence,mixed_serial,(G(a -> X(b))) & ((!c) U b | G(!c)),(G (rr_bounded_event_0) & ((rr_bounded_event_1 U b) | G (rr_bounded_event_1))),admitted,1,6,True,True,True,2,not_run,,486645760
+mixed_reverse_chain_response_precedence,mixed_reverse,(G(a -> X(b))) & ((!a) U b | G(!a)),(G (rr_bounded_event_0) & ((rr_bounded_event_1 U b) | G (rr_bounded_event_1))),admitted,1,6,True,True,True,2,not_run,,486526976
+triangle_chain_response,triangle,(G(a -> X(b))) & (G(b -> X(c))) & (G(a -> X(c))),((G (rr_bounded_event_0) & G (rr_bounded_event_1)) & G (rr_bounded_event_2)),admitted,1,2,True,True,True,2,not_run,,742510592
+serial_precedence,serial,((!b) U a | G(!b)) & ((!c) U b | G(!c)),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & ((rr_bounded_event_1 U b) | G (rr_bounded_event_1))),admitted,0,15,True,True,True,0,not_run,,479191040
+fork_precedence,fork,((!b) U a | G(!b)) & ((!c) U a | G(!c)),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & ((rr_bounded_event_1 U a) | G (rr_bounded_event_1))),admitted,0,3,True,True,True,0,not_run,,479117312
+mixed_serial_precedence_alt_response,mixed_serial,((!b) U a | G(!b)) & (G(b -> X(!b U c))),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & G ((b -> X ((rr_bounded_event_0 U c))))),rejected,0,29,False,False,False,0,not_run,,476925952
+mixed_reverse_precedence_alt_response,mixed_reverse,((!b) U a | G(!b)) & (G(b -> X(!b U a))),(((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & G ((b -> X ((rr_bounded_event_0 U a))))),rejected,0,24,False,False,False,0,not_run,,476323840
+triangle_precedence,triangle,((!b) U a | G(!b)) & ((!c) U b | G(!c)) & ((!c) U a | G(!c)),((((rr_bounded_event_0 U a) | G (rr_bounded_event_0)) & ((rr_bounded_event_1 U b) | G (rr_bounded_event_1))) & ((rr_bounded_event_1 U a) | G (rr_bounded_event_1))),admitted,0,12,True,True,True,0,not_run,,484528128
+serial_alt_response,serial,(G(a -> X(!a U b))) & (G(b -> X(!b U c))),(G ((a -> X ((rr_bounded_event_0 U b)))) & G ((b -> X ((rr_bounded_event_1 U c))))),rejected,0,29,False,False,False,0,not_run,,475176960
+fork_alt_response,fork,(G(a -> X(!a U b))) & (G(a -> X(!a U c))),(G ((a -> X ((rr_bounded_event_0 U b)))) & G ((a -> X ((rr_bounded_event_0 U c))))),rejected,0,16,False,False,False,0,not_run,,743784448
+mixed_serial_alt_response_resp_existence,mixed_serial,(G(a -> X(!a U b))) & (F(b) -> F(c)),(G ((a -> X ((rr_bounded_event_0 U b)))) & (F (b) -> F (c))),rejected,0,37,False,False,False,0,not_run,,489877504
+mixed_reverse_alt_response_resp_existence,mixed_reverse,(G(a -> X(!a U b))) & (F(b) -> F(a)),(G ((a -> X ((rr_bounded_event_0 U b)))) & (F (b) -> F (a))),rejected,0,16,False,False,False,0,not_run,,476622848
+triangle_alt_response,triangle,(G(a -> X(!a U b))) & (G(b -> X(!b U c))) & (G(a -> X(!a U c))),((G ((a -> X ((rr_bounded_event_0 U b)))) & G ((b -> X ((rr_bounded_event_1 U c))))) & G ((a -> X ((rr_bounded_event_0 U c))))),rejected,0,40,False,False,False,0,not_run,,500097024
+serial_resp_existence,serial,(F(a) -> F(b)) & (F(b) -> F(c)),((F (a) -> F (b)) & (F (b) -> F (c))),admitted,0,12,True,True,True,0,not_run,,479109120
+fork_resp_existence,fork,(F(a) -> F(b)) & (F(a) -> F(c)),((F (a) -> F (b)) & (F (a) -> F (c))),admitted,0,12,True,True,True,0,not_run,,479326208
+mixed_serial_resp_existence_not_coexistence,mixed_serial,(F(a) -> F(b)) & (!(F(b) & F(c))),((F (a) -> F (b)) & !((F (b) & F (c)))),admitted,0,12,True,True,False,0,not_run,,485638144
+mixed_reverse_resp_existence_not_coexistence,mixed_reverse,(F(a) -> F(b)) & (!(F(b) & F(a))),((F (a) -> F (b)) & !((F (b) & F (a)))),admitted,0,6,True,True,False,0,not_run,,479195136
+triangle_resp_existence,triangle,(F(a) -> F(b)) & (F(b) -> F(c)) & (F(a) -> F(c)),(((F (a) -> F (b)) & (F (b) -> F (c))) & (F (a) -> F (c))),admitted,0,12,True,True,True,0,not_run,,479428608
+serial_not_coexistence,serial,(!(F(a) & F(b))) & (!(F(b) & F(c))),(!((F (a) & F (b))) & !((F (b) & F (c)))),admitted,0,10,True,True,True,0,not_run,,481034240
+fork_not_coexistence,fork,(!(F(a) & F(b))) & (!(F(a) & F(c))),(!((F (a) & F (b))) & !((F (a) & F (c)))),admitted,0,10,True,True,True,0,not_run,,481120256
+mixed_serial_not_coexistence_chain_precedence,mixed_serial,(!(F(a) & F(b))) & (!c & G(X(c) -> b)),(!((F (a) & F (b))) & (rr_bounded_event_0 & G (rr_bounded_event_1))),admitted,1,8,True,True,True,2,not_run,,486825984
+mixed_reverse_not_coexistence_chain_precedence,mixed_reverse,(!(F(a) & F(b))) & (!a & G(X(a) -> b)),(!((F (a) & F (b))) & (rr_bounded_event_0 & G (rr_bounded_event_1))),admitted,1,8,True,True,True,0,not_run,,481304576
+triangle_not_coexistence,triangle,(!(F(a) & F(b))) & (!(F(b) & F(c))) & (!(F(a) & F(c))),((!((F (a) & F (b))) & !((F (b) & F (c)))) & !((F (a) & F (c)))),admitted,0,8,True,True,True,0,not_run,,480976896
+serial_chain_precedence,serial,(!b & G(X(b) -> a)) & (!c & G(X(c) -> b)),((rr_bounded_event_0 & G (rr_bounded_event_1)) & (rr_bounded_event_2 & G (rr_bounded_event_3))),admitted,1,4,True,True,True,2,not_run,,486920192
+fork_chain_precedence,fork,(!b & G(X(b) -> a)) & (!c & G(X(c) -> a)),((rr_bounded_event_0 & G (rr_bounded_event_1)) & (rr_bounded_event_2 & G (rr_bounded_event_3))),admitted,1,4,True,True,True,2,not_run,,486547456
+mixed_serial_chain_precedence_response,mixed_serial,(!b & G(X(b) -> a)) & (G(b -> F c)),((rr_bounded_event_0 & G (rr_bounded_event_1)) & G ((b -> F (c)))),rejected,1,6,False,True,True,0,not_run,,476827648
+mixed_reverse_chain_precedence_response,mixed_reverse,(!b & G(X(b) -> a)) & (G(b -> F a)),((rr_bounded_event_0 & G (rr_bounded_event_1)) & G ((b -> F (a)))),rejected,1,6,False,True,True,0,not_run,,485498880
+triangle_chain_precedence,triangle,(!b & G(X(b) -> a)) & (!c & G(X(c) -> b)) & (!c & G(X(c) -> a)),(((rr_bounded_event_0 & G (rr_bounded_event_1)) & (rr_bounded_event_2 & G (rr_bounded_event_3))) & (rr_bounded_event_2 & G (rr_bounded_event_4))),admitted,1,4,True,True,True,2,not_run,,486797312
+university_enrolment_excerpt,published_excerpt,(G(pay -> X pre)) & ((!pre) U pay | G(!pre)) & ((!enrol) U pre | G(!enrol)) & ((!enrol) U upload | G(!enrol)) & (G(pre -> !X F pre)),((((G (rr_bounded_event_0) & ((rr_bounded_event_1 U pay) | G (rr_bounded_event_1))) & ((rr_bounded_event_2 U pre) | G (rr_bounded_event_2))) & ((rr_bounded_event_2 U upload) | G (rr_bounded_event_2))) & G ((pre -> !(X (F (pre)))))),rejected,1,44,False,False,False,0,SATISFY,,486137856

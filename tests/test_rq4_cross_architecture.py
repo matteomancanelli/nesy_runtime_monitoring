@@ -93,3 +93,37 @@ def test_checked_rq4_artifact_is_explicit_about_accelerator_status() -> None:
     assert manifest["cpu_block"]["runtime_rows"] == 840
     assert manifest["cuda_block"]["status"] == "unsupported"
     assert manifest["cuda_block"]["effective_cuda_success_rows"] == 0
+
+
+def test_pareto_treats_zero_rss_as_measured_and_missing_as_unknown() -> None:
+    from experiments.rq4_cross_architecture import _pareto
+
+    base = {
+        "formula_id": "a",
+        "workload_mode": "capacity",
+        "timing_boundary": "end_to_end",
+        "requested_device": "cpu",
+        "effective_device": "cpu",
+        "trace_length": 8,
+        "batch_size": 1,
+        "latency_s_per_trace_median": 1.0,
+        "compile_s_median": 1.0,
+    }
+    rows = [
+        {**base, "monitor_id": "zero", "persistent_host_rss_delta_bytes_median": 0.0},
+        {
+            **base,
+            "monitor_id": "positive",
+            "persistent_host_rss_delta_bytes_median": 32.0,
+        },
+        {
+            **base,
+            "monitor_id": "missing",
+            "persistent_host_rss_delta_bytes_median": None,
+        },
+    ]
+    summary = {r["monitor_id"]: r for r in _pareto(rows)}
+    assert summary["zero"]["pareto_optimal"]
+    assert not summary["positive"]["pareto_optimal"]
+    assert not summary["missing"]["pareto_optimal"]
+    assert "zero" in json.loads(summary["positive"]["dominated_by_json"])

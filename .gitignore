@@ -10,3 +10,7 @@
 
 # Windows "downloaded-from-internet" metadata (from Colab CSV downloads)
 *Zone.Identifier
+
+# Isolated official-NeSyA dependencies and locally built compiler.
+/.venv-nesya/
+/third_party/bin/

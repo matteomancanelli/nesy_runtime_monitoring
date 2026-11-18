@@ -16,8 +16,11 @@
 
 \usepackage{graphicx}
 \usepackage{xspace}
+\usepackage{xurl}
 \usepackage{comment}
 \usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
 \usepackage{multirow}
 
 \usepackage{tikz}
@@ -41,9 +44,9 @@
 \newcommand{\A}{\modecal{A}} \newcommand{\B}{\modecal{B}}
 \newcommand{\C}{\modecal{C}} \newcommand{\D}{\modecal{D}}
 \newcommand{\E}{\modecal{E}} \newcommand{\F}{\modecal{F}}
-\newcommand{\G}{\modecal{G}}    
+\newcommand{\G}{\modecal{G}}
 \newcommand{\I}{\modecal{I}} \newcommand{\J}{\modecal{J}}
-\newcommand{\K}{\modecal{K}}    
+\newcommand{\K}{\modecal{K}}
 \newcommand{\M}{\modecal{M}} \newcommand{\N}{\modecal{N}}
 \newcommand{\Q}{\modecal{Q}} \newcommand{\R}{\modecal{R}}
 \newcommand{\T}{\modecal{T}}
@@ -148,7 +151,7 @@
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Comments  
+% Comments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \newcommand{\notem}[1]{\marginpar{\textbf{#1}}}
@@ -214,4 +217,6 @@
   gate/.style     = {font=\scriptsize, align=center, inner sep=2pt},
   flow/.style     = {-{Stealth[length=2mm]}, thick},
 }
+% Primitive input expands cleanly between alignment rows (before booktabs rules).
+\newcommand{\inputtablerows}[1]{\csname @@input\endcsname{#1}}
 

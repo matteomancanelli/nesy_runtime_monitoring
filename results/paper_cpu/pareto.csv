@@ -1,0 +1,169 @@
+formula_id,monitor_id,workload_mode,timing_boundary,trace_length,batch_size,pareto_optimal,dominated_by_json
+atomic_control,deepdfa_dense,capacity,core_native,64,1,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,capacity,core_native,64,32,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,capacity,core_native,64,128,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,capacity,end_to_end,64,1,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,capacity,end_to_end,64,32,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,capacity,end_to_end,64,128,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,deployment,end_to_end,64,1,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_dense,deployment,end_to_end,64,64,False,"[""symbolic_guarded""]"
+atomic_control,deepdfa_factored,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,deepdfa_factored,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_default,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_bounded_flat_exact,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+atomic_control,rulerunner_original_flat,capacity,core_native,64,1,False,"[""rulerunner_progression_flat""]"
+atomic_control,rulerunner_original_flat,capacity,core_native,64,32,False,"[""rulerunner_progression_flat""]"
+atomic_control,rulerunner_original_flat,capacity,core_native,64,128,False,"[""rulerunner_progression_flat""]"
+atomic_control,rulerunner_original_flat,capacity,end_to_end,64,1,False,"[""rulerunner_progression_flat""]"
+atomic_control,rulerunner_original_flat,capacity,end_to_end,64,32,False,"[""rulerunner_progression_flat""]"
+atomic_control,rulerunner_original_flat,capacity,end_to_end,64,128,False,"[""rulerunner_progression_flat""]"
+atomic_control,rulerunner_original_flat,deployment,end_to_end,64,1,True,[]
+atomic_control,rulerunner_original_flat,deployment,end_to_end,64,64,True,[]
+atomic_control,rulerunner_progression_flat,capacity,core_native,64,1,True,[]
+atomic_control,rulerunner_progression_flat,capacity,core_native,64,32,True,[]
+atomic_control,rulerunner_progression_flat,capacity,core_native,64,128,True,[]
+atomic_control,rulerunner_progression_flat,capacity,end_to_end,64,1,True,[]
+atomic_control,rulerunner_progression_flat,capacity,end_to_end,64,32,True,[]
+atomic_control,rulerunner_progression_flat,capacity,end_to_end,64,128,True,[]
+atomic_control,rulerunner_progression_flat,deployment,end_to_end,64,1,True,[]
+atomic_control,rulerunner_progression_flat,deployment,end_to_end,64,64,True,[]
+atomic_control,symbolic_guarded,capacity,core_native,64,1,True,[]
+atomic_control,symbolic_guarded,capacity,core_native,64,32,True,[]
+atomic_control,symbolic_guarded,capacity,core_native,64,128,True,[]
+atomic_control,symbolic_guarded,capacity,end_to_end,64,1,True,[]
+atomic_control,symbolic_guarded,capacity,end_to_end,64,32,True,[]
+atomic_control,symbolic_guarded,capacity,end_to_end,64,128,True,[]
+atomic_control,symbolic_guarded,deployment,end_to_end,64,1,True,[]
+atomic_control,symbolic_guarded,deployment,end_to_end,64,64,True,[]
+ijcnn_balanced_n4,deepdfa_dense,capacity,core_native,64,1,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,capacity,core_native,64,32,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,capacity,core_native,64,128,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,capacity,end_to_end,64,1,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,capacity,end_to_end,64,32,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,capacity,end_to_end,64,128,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,deployment,end_to_end,64,1,False,"[""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_dense,deployment,end_to_end,64,64,False,"[""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,deepdfa_factored,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_default,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_bounded_flat_exact,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+ijcnn_balanced_n4,rulerunner_original_flat,capacity,core_native,64,1,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,capacity,core_native,64,32,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,capacity,core_native,64,128,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,capacity,end_to_end,64,1,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,capacity,end_to_end,64,32,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,capacity,end_to_end,64,128,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,deployment,end_to_end,64,1,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_original_flat,deployment,end_to_end,64,64,False,"[""rulerunner_progression_flat""]"
+ijcnn_balanced_n4,rulerunner_progression_flat,capacity,core_native,64,1,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,capacity,core_native,64,32,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,capacity,core_native,64,128,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,capacity,end_to_end,64,1,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,capacity,end_to_end,64,32,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,capacity,end_to_end,64,128,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,deployment,end_to_end,64,1,True,[]
+ijcnn_balanced_n4,rulerunner_progression_flat,deployment,end_to_end,64,64,True,[]
+ijcnn_balanced_n4,symbolic_guarded,capacity,core_native,64,1,True,[]
+ijcnn_balanced_n4,symbolic_guarded,capacity,core_native,64,32,True,[]
+ijcnn_balanced_n4,symbolic_guarded,capacity,core_native,64,128,True,[]
+ijcnn_balanced_n4,symbolic_guarded,capacity,end_to_end,64,1,True,[]
+ijcnn_balanced_n4,symbolic_guarded,capacity,end_to_end,64,32,True,[]
+ijcnn_balanced_n4,symbolic_guarded,capacity,end_to_end,64,128,True,[]
+ijcnn_balanced_n4,symbolic_guarded,deployment,end_to_end,64,1,True,[]
+ijcnn_balanced_n4,symbolic_guarded,deployment,end_to_end,64,64,True,[]
+nested_next_control,deepdfa_dense,capacity,core_native,64,1,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_dense,capacity,core_native,64,32,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_dense,capacity,core_native,64,128,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_dense,capacity,end_to_end,64,1,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_dense,capacity,end_to_end,64,32,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_dense,capacity,end_to_end,64,128,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_dense,deployment,end_to_end,64,1,True,[]
+nested_next_control,deepdfa_dense,deployment,end_to_end,64,64,True,[]
+nested_next_control,deepdfa_factored,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,capacity,core_native,64,128,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,capacity,end_to_end,64,128,False,"[""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+nested_next_control,deepdfa_factored,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_default,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,capacity,core_native,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,capacity,core_native,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,capacity,core_native,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,capacity,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,capacity,end_to_end,64,32,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,capacity,end_to_end,64,128,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,deployment,end_to_end,64,1,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_bounded_flat_exact,deployment,end_to_end,64,64,False,"[""deepdfa_dense"", ""deepdfa_factored"", ""rulerunner_bounded_flat_default"", ""rulerunner_original_flat"", ""rulerunner_progression_flat"", ""symbolic_guarded""]"
+nested_next_control,rulerunner_original_flat,capacity,core_native,64,1,True,[]
+nested_next_control,rulerunner_original_flat,capacity,core_native,64,32,True,[]
+nested_next_control,rulerunner_original_flat,capacity,core_native,64,128,True,[]
+nested_next_control,rulerunner_original_flat,capacity,end_to_end,64,1,False,"[""rulerunner_progression_flat""]"
+nested_next_control,rulerunner_original_flat,capacity,end_to_end,64,32,False,"[""rulerunner_progression_flat""]"
+nested_next_control,rulerunner_original_flat,capacity,end_to_end,64,128,False,"[""rulerunner_progression_flat""]"
+nested_next_control,rulerunner_original_flat,deployment,end_to_end,64,1,True,[]
+nested_next_control,rulerunner_original_flat,deployment,end_to_end,64,64,True,[]
+nested_next_control,rulerunner_progression_flat,capacity,core_native,64,1,True,[]
+nested_next_control,rulerunner_progression_flat,capacity,core_native,64,32,True,[]
+nested_next_control,rulerunner_progression_flat,capacity,core_native,64,128,True,[]
+nested_next_control,rulerunner_progression_flat,capacity,end_to_end,64,1,True,[]
+nested_next_control,rulerunner_progression_flat,capacity,end_to_end,64,32,True,[]
+nested_next_control,rulerunner_progression_flat,capacity,end_to_end,64,128,True,[]
+nested_next_control,rulerunner_progression_flat,deployment,end_to_end,64,1,True,[]
+nested_next_control,rulerunner_progression_flat,deployment,end_to_end,64,64,True,[]
+nested_next_control,symbolic_guarded,capacity,core_native,64,1,True,[]
+nested_next_control,symbolic_guarded,capacity,core_native,64,32,True,[]
+nested_next_control,symbolic_guarded,capacity,core_native,64,128,True,[]
+nested_next_control,symbolic_guarded,capacity,end_to_end,64,1,True,[]
+nested_next_control,symbolic_guarded,capacity,end_to_end,64,32,True,[]
+nested_next_control,symbolic_guarded,capacity,end_to_end,64,128,True,[]
+nested_next_control,symbolic_guarded,deployment,end_to_end,64,1,True,[]
+nested_next_control,symbolic_guarded,deployment,end_to_end,64,64,True,[]

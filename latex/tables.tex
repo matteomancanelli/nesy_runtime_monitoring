@@ -1,0 +1,22 @@
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Formula & Length & Shortest trace & Original & Canonical \\
+\midrule
+$(Xa)\land X(Xa)$ & 2 & $(\emptyset,\{a\})$ & \textsc{satisfy} & \textsc{violate} \\
+$G(Xa)$ & 2 & $(\emptyset,\{a\})$ & \textsc{satisfy} & \textsc{violate} \\
+$F(a\land Xb)$ & 2 & $(\emptyset,\{a,b\})$ & \textsc{satisfy} & \textsc{violate} \\
+$a\,U\,(b\land Xc)$ & 2 & $(\{a\},\{b,c\})$ & \textsc{satisfy} & \textsc{violate} \\
+$G(a\to Fb)$ & 2 & $(\{a\},\emptyset)$ & \textsc{satisfy} & \textsc{violate} \\
+$G(a\to Xb)$ & 2 & $(\emptyset,\{a,b\})$ & \textsc{satisfy} & \textsc{violate} \\
+$G(a\to X((\neg a)\,U\,b))$ & 2 & $(\emptyset,\{a,b\})$ & \textsc{satisfy} & \textsc{violate} \\
+$G(Xb\to a)$ & 2 & $(\{a\},\{b\})$ & \textsc{violate} & \textsc{satisfy} \\
+\bottomrule
+\end{tabular}
+\caption{Shortest final-language counterexamples from exact product search.
+An empty set denotes a cell with no true atom, not an empty trace. Seven cases
+incorrectly satisfy; chain precedence incorrectly violates.}
+\label{tab:rq1-witnesses}
+\end{table}

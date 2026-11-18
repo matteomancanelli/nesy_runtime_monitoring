@@ -1,0 +1,17 @@
+category,domain,cases,certified,refuted,unresolved,unsatisfiable
+single_template,arbitrary_sets,7,3,4,0,0
+single_template,single_event,7,3,4,0,0
+same_pair,arbitrary_sets,21,5,16,0,0
+same_pair,single_event,21,5,16,0,0
+serial,arbitrary_sets,7,3,4,0,0
+serial,single_event,7,3,4,0,0
+fork,arbitrary_sets,7,3,4,0,0
+fork,single_event,7,4,3,0,0
+mixed_serial,arbitrary_sets,7,1,6,0,0
+mixed_serial,single_event,7,1,6,0,0
+mixed_reverse,arbitrary_sets,7,2,5,0,0
+mixed_reverse,single_event,7,2,5,0,0
+triangle,arbitrary_sets,7,3,4,0,0
+triangle,single_event,7,3,4,0,0
+published_excerpt,arbitrary_sets,1,0,1,0,0
+published_excerpt,single_event,1,0,1,0,0

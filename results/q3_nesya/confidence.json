@@ -1,0 +1,692 @@
+[
+  {
+    "seed": 6201,
+    "n": 8192,
+    "method": "official_nesya",
+    "brier": 0.12991281369004964,
+    "bce": 0.39930860390585665,
+    "accuracy": 0.8087158203125,
+    "ece_10": 0.00995769604681568,
+    "calibration": [
+      {
+        "bin": 0,
+        "count": 787,
+        "probability": 0.05336916578251245,
+        "frequency": 0.04193138500635324
+      },
+      {
+        "bin": 1,
+        "count": 716,
+        "probability": 0.14859469869195088,
+        "frequency": 0.1494413407821229
+      },
+      {
+        "bin": 2,
+        "count": 599,
+        "probability": 0.24934402891433485,
+        "frequency": 0.25542570951585974
+      },
+      {
+        "bin": 3,
+        "count": 563,
+        "probability": 0.3496135444984514,
+        "frequency": 0.3339253996447602
+      },
+      {
+        "bin": 4,
+        "count": 496,
+        "probability": 0.44890341689987584,
+        "frequency": 0.4475806451612903
+      },
+      {
+        "bin": 5,
+        "count": 523,
+        "probability": 0.5520633009407726,
+        "frequency": 0.5277246653919694
+      },
+      {
+        "bin": 6,
+        "count": 621,
+        "probability": 0.6503213877976569,
+        "frequency": 0.6103059581320451
+      },
+      {
+        "bin": 7,
+        "count": 678,
+        "probability": 0.7530090486926225,
+        "frequency": 0.7389380530973452
+      },
+      {
+        "bin": 8,
+        "count": 770,
+        "probability": 0.8513300577970668,
+        "frequency": 0.8376623376623377
+      },
+      {
+        "bin": 9,
+        "count": 2439,
+        "probability": 0.9705581394264555,
+        "frequency": 0.9700697006970069
+      }
+    ],
+    "max_probability_error_to_stream": 4.440892098500626e-16,
+    "alarms": [
+      {
+        "threshold": 0.5,
+        "alarms": 6974,
+        "observed_false_rate": 0.3395468884427875,
+        "expected_false_rate": 0.35143486513854527,
+        "wilson_95": [
+          0.32852373561601966,
+          0.3507467073701932
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.7,
+        "alarms": 5305,
+        "observed_false_rate": 0.2060320452403393,
+        "expected_false_rate": 0.20982156564721768,
+        "wilson_95": [
+          0.195362975989239,
+          0.21712654282700863
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.9,
+        "alarms": 2210,
+        "observed_false_rate": 0.06968325791855204,
+        "expected_false_rate": 0.06970333157024826,
+        "wilson_95": [
+          0.05979762259256806,
+          0.081062264902181
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.95,
+        "alarms": 1085,
+        "observed_false_rate": 0.035944700460829496,
+        "expected_false_rate": 0.03524534597298801,
+        "wilson_95": [
+          0.026404425740686716,
+          0.04875937166773971
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      }
+    ],
+    "terminal_costs": [
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.097412109375,
+        "expected_cost": 0.10139881867355782
+      },
+      {
+        "false_alarm_cost": 4.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.25732421875,
+        "expected_cost": 0.26927454753306057
+      },
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 4.0,
+        "observed_cost": 0.1094970703125,
+        "expected_cost": 0.11186669652466191
+      }
+    ]
+  },
+  {
+    "seed": 6202,
+    "n": 8192,
+    "method": "official_nesya",
+    "brier": 0.13150243105794007,
+    "bce": 0.4021650798798553,
+    "accuracy": 0.8082275390625,
+    "ece_10": 0.012050638408131914,
+    "calibration": [
+      {
+        "bin": 0,
+        "count": 768,
+        "probability": 0.05152163493285408,
+        "frequency": 0.044270833333333336
+      },
+      {
+        "bin": 1,
+        "count": 696,
+        "probability": 0.1488707460968141,
+        "frequency": 0.15517241379310345
+      },
+      {
+        "bin": 2,
+        "count": 546,
+        "probability": 0.2479410973419641,
+        "frequency": 0.31135531135531136
+      },
+      {
+        "bin": 3,
+        "count": 564,
+        "probability": 0.34659854099563425,
+        "frequency": 0.34397163120567376
+      },
+      {
+        "bin": 4,
+        "count": 521,
+        "probability": 0.45048433278913574,
+        "frequency": 0.46833013435700577
+      },
+      {
+        "bin": 5,
+        "count": 529,
+        "probability": 0.552805299535807,
+        "frequency": 0.5784499054820416
+      },
+      {
+        "bin": 6,
+        "count": 567,
+        "probability": 0.6510211444612088,
+        "frequency": 0.6313932980599647
+      },
+      {
+        "bin": 7,
+        "count": 681,
+        "probability": 0.7506308072565396,
+        "frequency": 0.7518355359765051
+      },
+      {
+        "bin": 8,
+        "count": 865,
+        "probability": 0.852530744824361,
+        "frequency": 0.8346820809248555
+      },
+      {
+        "bin": 9,
+        "count": 2455,
+        "probability": 0.969615622369959,
+        "frequency": 0.9686354378818737
+      }
+    ],
+    "max_probability_error_to_stream": 4.440892098500626e-16,
+    "alarms": [
+      {
+        "threshold": 0.5,
+        "alarms": 7020,
+        "observed_false_rate": 0.3578347578347578,
+        "expected_false_rate": 0.35489274591667647,
+        "wilson_95": [
+          0.34670173003813404,
+          0.3691232908279933
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.7,
+        "alarms": 5316,
+        "observed_false_rate": 0.21012039127163282,
+        "expected_false_rate": 0.21101608712576841,
+        "wilson_95": [
+          0.19938025415286406,
+          0.22127917266335914
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.9,
+        "alarms": 2130,
+        "observed_false_rate": 0.06103286384976526,
+        "expected_false_rate": 0.07024225695306917,
+        "wilson_95": [
+          0.05163521937315518,
+          0.07201101391659953
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.95,
+        "alarms": 1011,
+        "observed_false_rate": 0.025717111770524232,
+        "expected_false_rate": 0.03528447098243726,
+        "wilson_95": [
+          0.017609573721969196,
+          0.03741523664159755
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      }
+    ],
+    "terminal_costs": [
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.1024169921875,
+        "expected_cost": 0.10071763884501508
+      },
+      {
+        "false_alarm_cost": 4.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.274658203125,
+        "expected_cost": 0.269210552068958
+      },
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 4.0,
+        "observed_cost": 0.114013671875,
+        "expected_cost": 0.11092142722675372
+      }
+    ]
+  },
+  {
+    "seed": 6203,
+    "n": 8192,
+    "method": "official_nesya",
+    "brier": 0.1275348140170483,
+    "bce": 0.39207785811543483,
+    "accuracy": 0.8118896484375,
+    "ece_10": 0.011007707023459865,
+    "calibration": [
+      {
+        "bin": 0,
+        "count": 827,
+        "probability": 0.052274251615786714,
+        "frequency": 0.060459492140266025
+      },
+      {
+        "bin": 1,
+        "count": 694,
+        "probability": 0.14923756850267864,
+        "frequency": 0.13688760806916425
+      },
+      {
+        "bin": 2,
+        "count": 554,
+        "probability": 0.25004855656436914,
+        "frequency": 0.23826714801444043
+      },
+      {
+        "bin": 3,
+        "count": 574,
+        "probability": 0.3478775326156829,
+        "frequency": 0.343205574912892
+      },
+      {
+        "bin": 4,
+        "count": 517,
+        "probability": 0.449399181831833,
+        "frequency": 0.4506769825918762
+      },
+      {
+        "bin": 5,
+        "count": 539,
+        "probability": 0.5493676388819239,
+        "frequency": 0.5120593692022264
+      },
+      {
+        "bin": 6,
+        "count": 587,
+        "probability": 0.6502653492801506,
+        "frequency": 0.6201022146507666
+      },
+      {
+        "bin": 7,
+        "count": 645,
+        "probability": 0.7544330637834153,
+        "frequency": 0.7627906976744186
+      },
+      {
+        "bin": 8,
+        "count": 816,
+        "probability": 0.8536607356521156,
+        "frequency": 0.8370098039215687
+      },
+      {
+        "bin": 9,
+        "count": 2439,
+        "probability": 0.9712287450209323,
+        "frequency": 0.974579745797458
+      }
+    ],
+    "max_probability_error_to_stream": 4.440892098500626e-16,
+    "alarms": [
+      {
+        "threshold": 0.5,
+        "alarms": 6953,
+        "observed_false_rate": 0.35308499928088594,
+        "expected_false_rate": 0.3499556792044785,
+        "wilson_95": [
+          0.3419351703747014,
+          0.36439707650873926
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.7,
+        "alarms": 5172,
+        "observed_false_rate": 0.21017014694508895,
+        "expected_false_rate": 0.209974607023203,
+        "wilson_95": [
+          0.19928350604343864,
+          0.22148700560142764
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.9,
+        "alarms": 2195,
+        "observed_false_rate": 0.06697038724373576,
+        "expected_false_rate": 0.07006321159110401,
+        "wilson_95": [
+          0.057251382998470074,
+          0.07820242956536777
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.95,
+        "alarms": 1037,
+        "observed_false_rate": 0.02892960462873674,
+        "expected_false_rate": 0.03468420826250491,
+        "wilson_95": [
+          0.020338382226041347,
+          0.04099800890217956
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      }
+    ],
+    "terminal_costs": [
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.098388671875,
+        "expected_cost": 0.10302512004551881
+      },
+      {
+        "false_alarm_cost": 4.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.2691650390625,
+        "expected_cost": 0.27248246895311945
+      },
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 4.0,
+        "observed_cost": 0.1064453125,
+        "expected_cost": 0.11358366338537756
+      }
+    ]
+  },
+  {
+    "seed": 6204,
+    "n": 8192,
+    "method": "official_nesya",
+    "brier": 0.12928059406103787,
+    "bce": 0.397670471884146,
+    "accuracy": 0.8134765625,
+    "ece_10": 0.005384543270812812,
+    "calibration": [
+      {
+        "bin": 0,
+        "count": 813,
+        "probability": 0.05120635144605274,
+        "frequency": 0.055350553505535055
+      },
+      {
+        "bin": 1,
+        "count": 708,
+        "probability": 0.14713259991556601,
+        "frequency": 0.15819209039548024
+      },
+      {
+        "bin": 2,
+        "count": 637,
+        "probability": 0.2475355864339168,
+        "frequency": 0.24332810047095763
+      },
+      {
+        "bin": 3,
+        "count": 531,
+        "probability": 0.34889684910460406,
+        "frequency": 0.3540489642184557
+      },
+      {
+        "bin": 4,
+        "count": 523,
+        "probability": 0.4491334435195904,
+        "frequency": 0.45315487571701724
+      },
+      {
+        "bin": 5,
+        "count": 528,
+        "probability": 0.5505944661351364,
+        "frequency": 0.5587121212121212
+      },
+      {
+        "bin": 6,
+        "count": 547,
+        "probability": 0.653490970325493,
+        "frequency": 0.6508226691042047
+      },
+      {
+        "bin": 7,
+        "count": 606,
+        "probability": 0.7499911961967994,
+        "frequency": 0.7508250825082509
+      },
+      {
+        "bin": 8,
+        "count": 865,
+        "probability": 0.8525870855215043,
+        "frequency": 0.8312138728323699
+      },
+      {
+        "bin": 9,
+        "count": 2434,
+        "probability": 0.970972544992723,
+        "frequency": 0.971240755957272
+      }
+    ],
+    "max_probability_error_to_stream": 4.440892098500626e-16,
+    "alarms": [
+      {
+        "threshold": 0.5,
+        "alarms": 6956,
+        "observed_false_rate": 0.35451408855664174,
+        "expected_false_rate": 0.3507033783375622,
+        "wilson_95": [
+          0.34335559689241774,
+          0.3658331810452115
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.7,
+        "alarms": 5282,
+        "observed_false_rate": 0.2137447936387732,
+        "expected_false_rate": 0.20945512676967692,
+        "wilson_95": [
+          0.2028993872086257,
+          0.22500626914553326
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.9,
+        "alarms": 2202,
+        "observed_false_rate": 0.062216167120799276,
+        "expected_false_rate": 0.07034198617194362,
+        "wilson_95": [
+          0.052869695243599524,
+          0.07308743449918628
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.95,
+        "alarms": 1059,
+        "observed_false_rate": 0.033050047214353166,
+        "expected_false_rate": 0.035003129806229175,
+        "wilson_95": [
+          0.023858688050846687,
+          0.04561682798954847
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      }
+    ],
+    "terminal_costs": [
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.097900390625,
+        "expected_cost": 0.10307834163429554
+      },
+      {
+        "false_alarm_cost": 4.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.2652587890625,
+        "expected_cost": 0.27117794135100143
+      },
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 4.0,
+        "observed_cost": 0.111083984375,
+        "expected_cost": 0.11454390209605281
+      }
+    ]
+  },
+  {
+    "seed": 6205,
+    "n": 8192,
+    "method": "official_nesya",
+    "brier": 0.12691778883578866,
+    "bce": 0.39342410282607504,
+    "accuracy": 0.8165283203125,
+    "ece_10": 0.009661102810853936,
+    "calibration": [
+      {
+        "bin": 0,
+        "count": 818,
+        "probability": 0.05064114536861785,
+        "frequency": 0.044009779951100246
+      },
+      {
+        "bin": 1,
+        "count": 674,
+        "probability": 0.15040550490980323,
+        "frequency": 0.13798219584569732
+      },
+      {
+        "bin": 2,
+        "count": 606,
+        "probability": 0.25056700793095865,
+        "frequency": 0.25412541254125415
+      },
+      {
+        "bin": 3,
+        "count": 557,
+        "probability": 0.35089557754453304,
+        "frequency": 0.37881508078994613
+      },
+      {
+        "bin": 4,
+        "count": 527,
+        "probability": 0.44953499607326847,
+        "frequency": 0.43263757115749524
+      },
+      {
+        "bin": 5,
+        "count": 526,
+        "probability": 0.5514866243740681,
+        "frequency": 0.5513307984790875
+      },
+      {
+        "bin": 6,
+        "count": 574,
+        "probability": 0.6503442834122398,
+        "frequency": 0.6585365853658537
+      },
+      {
+        "bin": 7,
+        "count": 628,
+        "probability": 0.7500779002083244,
+        "frequency": 0.7643312101910829
+      },
+      {
+        "bin": 8,
+        "count": 816,
+        "probability": 0.8535043616145687,
+        "frequency": 0.8639705882352942
+      },
+      {
+        "bin": 9,
+        "count": 2466,
+        "probability": 0.9701774623843527,
+        "frequency": 0.9635036496350365
+      }
+    ],
+    "max_probability_error_to_stream": 5.551115123125783e-16,
+    "alarms": [
+      {
+        "threshold": 0.5,
+        "alarms": 6956,
+        "observed_false_rate": 0.34718228867165035,
+        "expected_false_rate": 0.3501573887411827,
+        "wilson_95": [
+          0.33608164811523517,
+          0.3584516235722152
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.7,
+        "alarms": 5268,
+        "observed_false_rate": 0.2099468488990129,
+        "expected_false_rate": 0.20981981733715838,
+        "wilson_95": [
+          0.19916232323547367,
+          0.22115408349432508
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.9,
+        "alarms": 2208,
+        "observed_false_rate": 0.07744565217391304,
+        "expected_false_rate": 0.06960487467954009,
+        "wilson_95": [
+          0.06701588620599291,
+          0.08934317716245
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      },
+      {
+        "threshold": 0.95,
+        "alarms": 1088,
+        "observed_false_rate": 0.03216911764705882,
+        "expected_false_rate": 0.03468733141509483,
+        "wilson_95": [
+          0.023220296344711823,
+          0.04440990602958785
+        ],
+        "max_bound_difference_to_event_stream": 4.440892098500626e-16
+      }
+    ],
+    "terminal_costs": [
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.10498046875,
+        "expected_cost": 0.10330327930126151
+      },
+      {
+        "false_alarm_cost": 4.0,
+        "missed_cost": 1.0,
+        "observed_cost": 0.2877197265625,
+        "expected_cost": 0.2714628003714207
+      },
+      {
+        "false_alarm_cost": 1.0,
+        "missed_cost": 4.0,
+        "observed_cost": 0.1131591796875,
+        "expected_cost": 0.11449955054367258
+      }
+    ]
+  }
+]

@@ -1,0 +1,177 @@
+\section{Probabilistic Extension: Derivations and Protocol}
+\label{app:q3-details}
+
+\subsection{Proof of Proposition~\ref{prop:q3-exact}}
+For a read-once bounded event, every atom occurs at one fixed Next offset.
+Different event starts therefore use disjoint atom/time variables. Within
+an event, sibling nonconstant supports are disjoint too, so Boolean probability
+identities compute its exact marginal. Finite Strong/Weak Next expressions
+that cross END evaluate to constants according to their actual syntax.
+Independence between event supports justifies the stated $F/G$ products.
+The accumulator contains all mature instances; the retained buffer contains
+every input needed by an immature instance. Readout evaluates the truncated
+tail without altering the accumulator or flushing the stream.
+
+For the repeated-atom case, define $A(x,y)$ to be mature event truth for $G$
+and its complement for $F$. Edges link times $t,t+k$; their graph consists of
+$k$ disjoint chains. On each active chain, let
+\[
+q(x)=P(\text{all mature chain edges obey }A,\ \text{last bit}=x).
+\]
+The first variable gives $q=(1-p,p)$. Extending the chain with a new independent
+Bernoulli variable gives, by partitioning on its previous last bit,
+\begin{align*}
+q'(0)&=(q(0)A(0,0)+q(1)A(1,0))(1-p),\\
+q'(1)&=(q(0)A(0,1)+q(1)A(1,1))p.
+\end{align*}
+At END there is exactly one immature event per active chain: its start is the
+last observed chain variable. If its available suffix has length $r\leq k$,
+evaluate the event syntax on that suffix to obtain $T_r(x)$ (again complemented
+for $F$). The allowed mass is
+\[
+M_{\mathrm{END}}=\prod_j\sum_{x\in\{0,1\}}q_j(x)T_{r_j}(x).
+\]
+Return $M_{\mathrm{END}}$ for $G$ and $1-M_{\mathrm{END}}$ for $F$.
+Disjoint chain supports justify the product. Direct finite syntax evaluation
+handles negation and mixed Next operators: substituting zero for a missing
+atom alone would incorrectly identify $\neg Xa$ with $X\neg a$ at END.
+For an empty trace, $F$ is false and $G$ true.
+
+Disjoint atom scopes for clause composition imply independence of their
+whole-trace supports. Exact clause marginals then combine by products,
+independent unions, complements and $P(\alpha\to\beta)=1-P(\alpha)(1-P(\beta))$.
+All operations are differentiable arithmetic, and constant/empty outputs keep
+a zero-gradient connection to the input. This proves the input-gradient
+claim without applying a differentiable relaxation to crisp CILP.
+The read-once case retains at most $H$ cells and an accumulator; the chain
+case retains at most $2k$ scalar messages per batch member. A fixed number of
+composed clauses preserves a trace-length-independent live forward bound
+when autograd is disabled. Finite-precision saturation/underflow is possible;
+the probability identities are exact in real arithmetic.
+
+Mature false events for $G$ witness permanent violation and mature true events
+for $F$ witness permanent satisfaction. Their probabilities give conservative
+bounds. For example, AND combines satisfaction bounds by product and violation
+bounds by independent union; NOT swaps the bounds. These sufficient witnesses
+need not exhaust the canonical accepting-sink/trap mass. Tests enumerate that
+mass to check bound direction independently of binary END acceptance.
+
+\subsection{Evidence and controls}
+The four new raw panels are in \path{results/q3_capabilities/}, with SHA-256
+hashes and a recoverable source ZIP. Code uses Python 3.11.15, Torch 2.6.0+cu124,
+float64 CPU, and one intra/inter-op thread. Previous pilot and controlled-cost
+records are retained in \path{results/q3_probabilistic_pilot/} and
+\path{results/q3_probabilistic_baselines/} with their original source bundles.
+The relevant combined verification checkpoint has 291 passing tests, including
+the existing DeepDFA probability checks. These are scoped tests, not a claim
+that the complete historical repository suite was rerun.
+
+Confidence uses seeds 6201--6205. Each seed draws 8,192 length-eight traces;
+logits are independent standard-normal noise scaled by two, plus a shared
+trace shift drawn from $N(-0.7,1.5^2)$. Atom parameters are
+$0.02+0.96\operatorname{sigmoid}(\ell)$.
+Conditional on these observed parameters, hidden bits are independently drawn.
+The miscalibration control uses
+$\operatorname{sigmoid}(\operatorname{logit}(p)/0.5)$ while retaining the true
+bits. Ten-bin ECE is a diagnostic, not a calibration certificate.
+Selection and alarm records include per-seed counts and Wilson intervals.
+First crossings depend on probabilities, not hidden truth. Terminal decision
+costs and permanent-prefix alarms use different labelled targets.
+
+The Markov stress uses seed 6299 and 40,960 traces per correlation value.
+Start with a fair bit; at each step copy the previous bit with probability
+$\rho$, otherwise redraw a fair independent bit. Atom marginals remain $0.5$.
+An exact two-state no-adjacent-pair recurrence supplies the true stress marginal;
+the monitoring product law is deliberately violated.
+
+Sensor learning uses seeds 6301--6305. Every channel/time has three independent
+standard-normal features; the true conditional atom posterior is
+$\operatorname{sigmoid}(2.4x_1x_2+1.5x_3-1.2)$.
+Each of two independent perceptor heads is a $3\to12\to1$ Tanh/sigmoid MLP,
+for 122 parameters in total. Training uses sequence labels only, 2,048 traces,
+240 Adam steps, learning rate $0.015$ and minibatches of 512; test uses 4,096
+separate traces. Initialization and minibatch indices are paired across exact
+backends. No event labels or true posterior parameters enter training.
+The known-posterior row is an evaluation control, not a separately trained
+supervised model. Clipped probabilities at $10^{-9}$ define finite BCE for
+hard predictions; their large BCE depends on that clipping convention.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Perceptor/readout & Brier & BCE & Accuracy (\%) \\
+\midrule
+\inputtablerows{generated/q3_learning_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Mean held-out sensor-task results over five paired seeds. The three
+exact reasoning backends match; rounded atoms are a diagnostic inference control.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/q3_capabilities/figures/confidence.pdf}
+\caption{Confidence under correct versus deliberately miscalibrated input
+models. Calibration bins pool counts across seeds; selective errors show mean
+and one seed standard deviation.}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/q3_capabilities/figures/learning.pdf}
+\caption{Sequence-only nonlinear perceptor training. Curves and bars show mean
+and one standard deviation across five seeds. Test Brier avoids the clipping
+dependence of the hard-prediction BCE.}
+\end{figure}
+
+Retention uses length checkpoints 16, 128, 2,048 and 16,384, float64 batch 16.
+The whole allocated input supplies views to the incremental monitor; live
+storage counts distinct backing allocations reachable from state tensors.
+Full-autograd measurements at lengths 16, 128 and 512 use batch four and
+saved-tensor hooks that count distinct backing allocations, including input
+storage when saved. This is not peak memory or whole-process resident memory.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Formula & Live state & Saved, $L=16$ & Saved, $L=512$ \\
+\midrule
+\inputtablerows{generated/q3_retention_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Storage in KiB. Live state uses batch 16 and is constant across the
+four length checkpoints; saved autograd storage uses batch four.}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/q3_capabilities/figures/retention.pdf}
+\caption{Bounded live streaming state and growing saved full-trace computation
+are different quantities, with batch sizes identified separately.}
+\end{figure}
+
+The earlier cost checkpoint has 45 fresh single-core CPU workers: five local
+backends, delays 1/4/8, three repetitions, batch 16 and length 24. Exact sparse
+DFA flow replaces a dense per-cell $Q\times Q$ transition matrix by disjoint
+cube weights and indexed destination accumulation, retaining explicit state
+mass. The local ROBDD control unrolls a whole finite trace, shares atom/time
+variables and uses Shannon weighted counting. Its artifact is specific to
+trace length and variable order. Event ordering yields 32 nodes at delay eight;
+time ordering yields 4,606. Logical node triples exclude Python metadata.
+This order sensitivity and compact circuit counterexample prevent a broad
+RuleRunner-versus-circuit efficiency claim.
+% Your old text (preserved before block replacement):
+% NeSyA instead compiles guards and
+% propagates automaton state mass; its original implementation was not run.
+% End of your old text.
+The official-NeSyA follow-up in Section~\ref{sec:q3-nesya} separately measures
+its compiled-guard/state-flow implementation. These earlier local control
+records retain their own source and experimental boundary.
+
+Reproduce a new run with \texttt{python}
+\path{experiments/q3_capabilities.py} \texttt{--output}
+followed by an empty output path. Validate hashes and generated table bodies
+with \texttt{python} \path{scripts/summarize_q3_capabilities.py}
+\texttt{--check}; omit
+\texttt{--check} to regenerate derived plots/tables from retained raw records.
+Analysis code added after the run has separate provenance.

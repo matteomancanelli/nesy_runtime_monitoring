@@ -1,2 +1,491 @@
-\section{Experimental Comparison}
+\section{Semantic, Structural, and CPU Evaluation}
 \label{sec:experiments}
+
+% Your old text (preserved before block replacement):
+% We evaluate crisp finite-trace monitoring with fixed compiled specifications.
+% The results below use the checked-in RQ1--RQ4 artifacts: exact semantic checks,
+% exhaustive decision-delay enumeration, representation counts, and deployment
+% work accounting. They do not establish a runtime advantage for either neural
+% construction. All tables are generated from the source CSVs; the artifact paths
+% and regeneration procedure are given in Appendix~\ref{app:experiment-artifacts}.
+%
+% End of your old text.
+
+We evaluate crisp finite-trace monitoring with fixed compiled specifications.
+RQ1 checks semantics, RQ2 measures the costs of the repairs, RQ3 isolates
+representation and syntax effects, and RQ4 compares CPU execution boundaries.
+\paragraph{Reading the cost results.}
+Execution timings cover complete traces or batches using an already-constructed
+monitor. Native construction is measured separately, including DFA synthesis
+for the symbolic and compiled DeepDFA paths. Here, ``end-to-end'' means
+input decoding through verdict computation after construction.
+Execution-only rankings describe repeated use; the estimated native total
+$C_M+K T_M(B)$ additionally charges construction once for $K$ complete batches.
+Figures~\ref{fig:rulerunner-cpu-costs} and~\ref{fig:followup-compact}
+display both views. Offline admission and process/service startup costs are
+separate, and must be added when applicable.
+
+All tables are generated from checked-in records. The existing runs were made
+on the same local machine; we validate their summaries rather than infer an
+unfair comparison from incomplete metadata.
+
+The CPU is an Intel Core i7-12700H under WSL2. All runs use Torch
+2.6.0+cu124 and \texttt{ltlf2dfa} 1.0.2; compilation uses MONA 1.4-18.
+RQ2 and RQ3 use Python 3.11.15; RQ4 uses 3.10.13. We compare absolute times
+within each experiment, without pooling across these environments. RQ4 and
+the new streaming follow-up use ten Torch intra-op and inter-op threads;
+the earlier RQ2/RQ3 thread counts were not recorded. Each workload has five
+fresh worker repetitions with matched trace seeds. Reported values are
+medians with percentile bootstrap intervals over workers, not independent
+resamples of inner timing loops. With five workers these intervals describe
+limited run-to-run uncertainty. Appendix~\ref{app:experiment-artifacts} gives
+the full CPU grids, timing boundaries, validation commands, and source-record
+limitations. GPU measurements are deferred.
+
+\subsection{RQ1: Which Formulas Can Each Construction Monitor?}
+\label{sec:exp-rq1}
+
+The semantic corpus contains 17 formulas: safe controls, shared-register
+counterexamples, bounded-repair targets, and seven process-constraint formulas.
+These categories overlap and were chosen to expose construction boundaries;
+the admission fractions are not estimates of coverage on an application
+distribution. We check the original construction, the bounded construction
+with each of its two readouts, and eager progression, giving 68 records.
+For each applicable construction, exact exploration of its product with the
+canonical DFA distinguishes three questions: equivalence of the final language,
+soundness of every definite prefix label, and equivalence of every online label.
+An undecided label can be sound while failing the third check.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Construction & Admitted & Exact final & Prefix-sound & Exact online \\
+\midrule
+\inputtablerows{generated/rq1_summary_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Exact semantic characterization. Admission is out of all 17 formulas;
+the other columns count successes among admitted formulas. Original failures
+are excluded by the semantic gate, rather than treated as valid monitors in
+subsequent comparisons.}
+\label{tab:rq1-summary}
+\end{table}
+
+Table~\ref{tab:rq1-summary} shows nine certified original cases and eight
+failures, each with a shortest final-language counterexample of length two.
+For example, on $(\emptyset,\{a,b\})$ the original construction satisfies
+$F(a\land Xb)$ although no $a$ is followed by $b$ in the next cell.
+The complete formula list and witnesses appear in
+Tables~\ref{tab:rq1-details} and~\ref{tab:rq1-witnesses}.
+Nested temporal syntax alone does not predict failure: $X(Xa)$ and $F(Fa)$
+are certified, whereas $(Xa)\land X(Xa)$ fails.
+
+Bounded-event monitoring admits 15 formulas and repairs six of the eight
+original failures. Its certificate rejects $G(a\to Fb)$ and
+$G(a\to X((\neg a)\,U\,b))$, whose extracted skeletons remain unsafe.
+The default readout is exact online on 12 of the 15 admitted formulas;
+the exceptions are $(Xa)\land X(Xa)$, $G(Xa)$, and $a\,U\,(b\land Xc)$.
+Adding the exact-online head makes all 15 exact online.
+Eager progression passes all three semantic checks on all 17 formulas.
+This finite corpus corroborates the constructions; completeness for arbitrary
+formulas is the claim of Theorem~\ref{thm:rulerunner-progression-correct},
+not an inference from the admission fraction.
+
+\subsection{RQ2: The Decision Delay of Bounded Monitoring}
+\label{sec:exp-rq2}
+
+For four bounded-repair cases we enumerate every trace of the indicated
+length over the formula's atoms: 4\,400 distinct traces, each evaluated with
+both readouts, giving 8\,800 records. Let $d_A$ be the first observation index
+at which the canonical monitor emits a permanent verdict, and $d_M$ the
+corresponding index for the tested monitor. The artifact uses indices
+$0,\ldots,L-1$ for observations and index $L$ for explicit end-of-trace
+finalization when no earlier verdict exists. We report
+$\ell=d_M-d_A$. Thus this is an index delay that includes the finalization
+stage, not a wall-clock delay or necessarily a count of extra observations.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Default readout} & Exact head \\
+\cmidrule(lr){4-6}
+Formula & $L$ & Traces & Late & Late fraction & Max $\ell$ & Max $\ell$ \\
+\midrule
+\inputtablerows{generated/rq2_delay_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Exhaustive decision-delay results. The event horizon is $H=2$ for
+$(Xa)\land X(Xa)$ and $H=1$ for the other three formulas. The exact-online
+head has zero delay on every enumerated trace.}
+\label{tab:rq2-delay}
+\end{table}
+
+The window horizon does not bound decision delay. Strong Next makes $G(Xa)$
+unsatisfiable on every non-empty finite trace, so the canonical monitor violates
+after the first cell. The default pipeline can remain undecided until END
+on traces where $a$ holds at every observed successor: at length five the
+maximum artifact delay is five despite $H=1$. Extending these traces makes
+the delay arbitrarily large (Section~\ref{sec:rulerunner-bounded}).
+Conversely, $F(a\land Xb)$ has zero delay throughout this length-four trace
+space even though its events use a delayed window. Delayed event evaluation
+does not by itself imply delayed permanent decisions on every formula.
+
+\subsection{Representation Counts and the Price of Exact Timing}
+\label{sec:exp-representation}
+
+RQ1 also records the minimal DFA state count $|Q|$, the progression-root
+vocabulary $|\mathcal R_\varphi|$, the reachable aggregate progression states,
+and the reachable composite states classified by the bounded exact-online
+head (Table~\ref{tab:rq1-details}). These count different objects.
+A small root vocabulary does not bound the aggregate graph, rule count,
+or allocated tensor storage. Likewise, the composite-state count is the
+graph explored for the head, not the number of hidden readout units: the
+implementation emits rules for definite labels only.
+
+For admitted formulas the bounded head graph contains between 3 and 33 states.
+For $a\,U\,(b\land Xc)$ it has 33 states, versus 5 minimal DFA states;
+for $G(Xa)$ the counts are 5 and 2. The graph includes the delayed buffer
+and skeleton state and is not minimized as a language recognizer. Its size
+is a measured cost of this construction, not evidence of an unavoidable
+lower bound for exact timing.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Bounded, flat} & Progression \\
+\cmidrule(lr){2-3}
+Formula & Default & Exact head & Flat, eager \\
+\midrule
+\inputtablerows{generated/rq2_storage_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Persistent allocated tensor bytes from RQ2. Each entry agrees across
+five compilation records. Dashes denote rejected bounded skeletons.
+The four-atom eventuality is the IJCNN control.}
+\label{tab:rq2-storage}
+\end{table}
+
+Table~\ref{tab:rq2-storage} quantifies the storage added by exact timing in
+the evaluated flat implementations. For $a\,U\,(b\land Xc)$ the count rises
+from 5\,366 to 13\,154 bytes; progression uses 1\,432 bytes. These are bytes
+of persistent tensor storage, including compiled network tensors and retained
+state/buffer tensors. They exclude Python graph objects, host process memory,
+temporary batch tensors, and compilation peaks. They therefore support a
+representation comparison, not a total-memory claim. In particular, a more
+general semantic construction need not have larger tensors on each formula:
+the proposed routing order is not a measured cost hierarchy.
+
+As an automata reference, the existing RQ3 family $F(a\land X^k b)$ has
+$|Q|=2^k+1$ at $k=2,4,6,8,10$. Its two atoms keep the alphabet fixed, exposing
+state growth rather than alphabet growth. The dense float32 transition tensor
+uses $4\cdot 2^2\cdot |Q|^2$ bytes, reaching 16\,810\,000 bytes at $k=10$;
+the stored factored cube tensors use 61\,464 bytes at that point
+(Table~\ref{tab:rq3-states}). The evaluated factored backend still constructs
+dense $|Q|\times|Q|$ transition matrices during execution. These persistent
+counts neither establish its peak execution memory nor compare RuleRunner on
+this family: that RQ3 panel contains symbolic DFA and DeepDFA only.
+
+\subsection{Early Decisions Versus Computation Saved}
+\label{sec:exp-termination}
+
+An early verdict does not imply that a tensor batch stops computing.
+In the evaluated RuleRunner and DeepDFA batch paths, early decisions are
+recorded or masked while the tensor passes still process the offered cells;
+the bounded path evaluates the batch's derived windows before skeleton
+monitoring. These implementations have no active-trace compaction or loop
+exit that turns their earlier labels into fewer processed cells. The symbolic
+deployment path instead stops the walk of each decided trace.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Symbolic DFA} & Tensor paths \\
+\cmidrule(lr){3-4}
+Formula & Offered & Processed & Fraction & Fraction \\
+\midrule
+\inputtablerows{generated/rq4_processed_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ4 CPU deployment work accounting for 64 traces of length 64.
+Symbolic counts are medians over five repetitions. Each of the six tensor
+configurations processes 100\% in every repetition.}
+\label{tab:rq4-processed}
+\end{table}
+
+The simplest control makes the distinction clear: $a$ is decided after one
+cell, so the symbolic walks process 64 of 4\,096 offered cells, while the
+tensor paths process all 4\,096 (Table~\ref{tab:rq4-processed}). These are
+implementation-level cell counts, checked against the batch control flow;
+they do not count hardware instructions or establish an intrinsic limitation
+of neural monitoring. A speed comparison must distinguish semantic decision
+indices from physical work, and full-trace execution from deployment with
+per-trace termination. The CPU comparison below retains these execution boundaries.
+
+\subsection{RQ2: Construction, Final-Verdict Batching, and Streaming}
+\label{sec:exp-rq2-cost}
+
+The existing RQ2 artifact contains 210 compilation and 420 runtime records:
+seven formulas, every semantically admissible construction, flat and structured
+encodings, five workers, and batch sizes $B=1,64$ at length $L=32$.
+Uniform Bernoulli observations use matched seeds across configurations.
+Runtime excludes compilation and disables early termination. Native compilation
+uses cached bounded-skeleton certificates; generating those certificates is
+measured separately in 30 records (Table~\ref{tab:rq2-certificates}).
+Table~\ref{tab:rq2-flat-cost} compares the flat implementations; the full
+encoding ablation appears in Tables~\ref{tab:rq2-full-cost}
+and~\ref{tab:rq2-encodings}.
+
+\begin{table}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+& & Native & \multicolumn{2}{c}{Execution only} \\
+\cmidrule(lr){4-5}
+Formula & Monitor & Compile (ms) & $B=1$ (ms/trace) & $B=64$ ($\mu$s/trace) \\
+\midrule
+\inputtablerows{generated/rq2_flat_cost_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ2 flat CPU costs, median [95\% bootstrap interval]. O: original;
+B: bounded default; B+: bounded with exact-online head; P: eager progression;
+F: flat encoding. IJCNN-4 is the four-atom eventuality. Missing combinations
+fail admission. Batch execution measures final verdicts after construction;
+native compile and runtime columns are separate costs.}
+\label{tab:rq2-flat-cost}
+\end{table}
+
+On the two safe controls $X(Xa)$ and IJCNN-4, bounded-default compilation
+costs 2.21 and 2.11 times original compilation, while $B=1$ final-verdict
+latency costs 1.07 and 1.14 times as much. The broader constructions do not
+form a uniform runtime hierarchy: progression can have smaller storage and
+lower batch latency despite supporting all formulas. Encoding also matters:
+structured execution issues more small tensor operations, and its cost cannot
+be attributed to the semantic repair alone.
+
+\paragraph{The batch/streaming distinction.}
+The bounded \texttt{batch\_run()} method evaluates all derived windows and
+delegates final verdicts to its skeleton. It does not call the optional
+exact-online head per prefix. Thus the B+ batch rows measure a monitor that
+stores the head but bypasses it for this final-only API; their differences
+from B rows do not estimate online readout overhead. Semantic equivalence
+and decision-delay results are checked through the online interface separately.
+
+We therefore add a CPU streaming follow-up on the six bounded-admitted RQ2
+formulas. Each of five fresh workers processes 16 paired length-32 traces,
+calling \texttt{reset()}, then \texttt{step()} until a definite verdict,
+then END if needed. We also evaluate the head on identical saved undecided
+pipeline states. This isolated readout includes feature encoding, but excludes
+state capture and gathering skeleton labels; streaming includes those costs.
+Compilation, trace generation, and oracle checks are outside both timers.
+Seven timed blocks follow calibration to at least 30\,ms.
+Every exact-head decision index matches the canonical monitor, and both
+readouts return the same final verdicts on the measured traces.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Streaming (ms/trace)} & Readout & Cells/trace \\
+\cmidrule(lr){2-3}
+Formula/profile & Default & Exact & $\mu$s/state & Default/exact \\
+\midrule
+\inputtablerows{generated/rq2_streaming_rows.tex}
+\bottomrule
+\end{tabular}}
+\caption{New matched CPU streaming follow-up: median [95\% worker-bootstrap
+interval]. Random profiles use Bernoulli probability $0.5$; ``all $a$'' is a
+separate directed workload for $G(Xa)$. Cell counts are worker medians and
+exclude END finalization. Isolated readout times are not incremental estimates
+of the full streaming overhead.}
+\label{tab:rq2-streaming}
+\end{table}
+
+Table~\ref{tab:rq2-streaming} makes the tradeoff concrete. When both readouts
+consume the same observations, the head adds work: $X(Xa)$ rises from
+0.322 to 0.565\,ms/trace. Earlier exact decisions can outweigh that work:
+for random $G(Xa)$ traces the median falls from 0.531 to 0.213\,ms/trace.
+On the directed all-$a$ profile, default consumes all 32 cells and exact
+consumes one, reducing 8.285 to 0.208\,ms/trace (about $40\times$).
+This is a comparison between the two bounded streaming implementations on
+a logically unsatisfiable formula, not a speed advantage over symbolic DFA
+or evidence about typical application traces. The isolated head evaluation
+cost ranges from about 57 to 85\,$\mu$s per saved state in these cases.
+
+\subsection{RQ3: Syntax Shape and Automaton State Growth}
+\label{sec:exp-rq3}
+
+RQ3's tree-shape panel holds the monitored language, atom count, and rule count
+fixed while changing the association of the Boolean eventuality argument.
+It compares balanced and left-deep formulas with $4,8,16,32$ atoms at
+$L=32$, $B=1,64$, using original flat and structured RuleRunner.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrccc@{}}
+\toprule
+& Depth & Rules & \multicolumn{3}{c}{Left-deep/balanced latency ratio} \\
+\cmidrule(lr){4-6}
+Atoms & Bal./left & Bal./left & Flat $B=1$ & Flat $B=64$ & Struct. $B=64$ \\
+\midrule
+\inputtablerows{generated/rq3_tree_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ3 tree-shape ablation. Ratios are ratios of worker medians with
+paired 95\% bootstrap intervals. Equal rule counts isolate a scheduling effect;
+small cases and several $B=1$ intervals do not establish a reliable slowdown.}
+\label{tab:rq3-tree}
+\end{table}
+
+At 32 atoms, flat $B=64$ execution is $2.31\times$ slower for the left-deep
+form [1.94, 3.37], whereas structured execution is $1.08\times$ [0.80, 1.27].
+The increasing flat-batch penalty is consistent with more fixpoint rounds on
+a deeper dependency chain. The structured sweep removes that scheduling
+dependence, but this does not establish an overall speed advantage: its many
+small module calls have their own cost (Table~\ref{tab:rq3-tree-full}). AST depth alone is therefore an
+incomplete predictor of neural runtime.
+
+Two further panels isolate automaton state growth at a fixed two-atom alphabet:
+bounded response with deadline $k$ ($|Q|=k+2$, $L=32$, $B=32$), and
+$F(a\land X^k b)$ ($|Q|=2^k+1$, $L=16$, $B=8$).
+These panels compare symbolic DFA with dense and cube-factored DeepDFA;
+they contain no RuleRunner measurements. Appendix Figure~\ref{fig:rq3-runtime}
+and Table~\ref{tab:rq3-runtime} report their execution-only CPU costs.
+The RuleRunner comparisons are foregrounded in
+Figures~\ref{fig:rulerunner-cpu-costs} and~\ref{fig:followup-compact}.
+The persistent-storage
+reduction of factoring does not remove the dense state-matrix update in this
+backend, so it does not by itself ensure faster execution. The guard-complexity
+and associative-scan panels remain evidence for the separate automata paper.
+
+\subsection{RQ4: CPU Performance and Conditional Lifetime Costs}
+\label{sec:exp-rq4}
+
+RQ4 compares seven configurations on $a$, $X(Xa)$, and IJCNN-4.
+Capacity mode executes all $L=64$ cells at $B=1,32,128$, through either
+an end-to-end boundary (Boolean array to observation mappings to public API)
+or a predecoded boundary (observation mappings to public API).
+The latter still includes backend tensorization; it is not a tensor-kernel
+microbenchmark. Deployment mode enables early termination at $B=1,64$
+on stratified traces, including early, late, and boundary outcomes where the
+formula permits them. We include only requested-CPU, effective-CPU success
+records: 315 compilations and 840 runtimes, summarized as 168 monitor rows
+for 24 matched workloads. Requested-CUDA symbolic rows execute on CPU and
+are not additional CPU repetitions. Unsupported tensor-CUDA rows are failure
+records, not GPU timings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{generated/rulerunner_cpu_costs.pdf}
+\caption{Matched IJCNN-4 CPU capacity costs, $L=64$. (a) Native construction;
+(b) execution-only cost per trace at $B=1,32,128$; (c) estimated construction
+plus execution over complete batches at $B=128$. Both DFA and compiled
+DeepDFA include automaton construction in (a) and (c). Points are medians;
+bars and shaded bands give 95\% worker-bootstrap intervals. Total costs are
+models using measured component medians, not new lifetime measurements.
+Offline admission and service startup are excluded. B+-F batch execution
+returns final verdicts without per-prefix exact-head evaluation. Codes match
+Table~\ref{tab:rq4-cpu}; the legend identifies the RuleRunner variants.}
+\label{fig:rulerunner-cpu-costs}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Native & \multicolumn{3}{c}{Execution only (ms/trace)} \\
+\cmidrule(lr){3-5}
+Monitor & compile (ms) & Capacity $B=1$ & Capacity $B=128$ & Deploy $B=64$ \\
+\midrule
+\inputtablerows{generated/rq4_cpu_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{RQ4 IJCNN-4 CPU construction and execution measured separately:
+median [95\% bootstrap interval]. Execution is input decoding through final
+verdict after construction. Figure~\ref{fig:rulerunner-cpu-costs}(c) adds
+construction to estimated lifetime execution.
+DFA: symbolic; D-D/D-C: dense/cube-factored DeepDFA; other codes as in
+Table~\ref{tab:rq2-flat-cost}. Native compile excludes offline admission
+certification. Full CPU grids and memory accounting appear in
+Table~\ref{tab:rq4-full-cpu}.}
+\label{tab:rq4-cpu}
+\end{table}
+
+Symbolic DFA has the lowest median steady-state latency in all 24 workloads.
+This execution-only ranking does not determine the construction-inclusive
+native cost of a short-lived monitor.
+The gap is workload-dependent: on IJCNN-4, original flat RuleRunner is about
+$61\times$ slower at capacity $B=1$ and $3.2\times$ slower at $B=128$;
+dense DeepDFA's corresponding factors are about 9.6 and 1.2.
+% Your old text (preserved before block replacement):
+% The latter intervals overlap at $B=128$, so the median ordering alone does
+% not establish a statistical separation there.
+% End of your old text.
+
+Paired ratio intervals for this representative workload also retain the
+symbolic advantage (Table~\ref{tab:rq4-relative}); all CPU ratios are supplied
+in the derived artifact. Removing input decoding changes
+the IJCNN-4 $B=128$ symbolic latency by a factor of 2.24, versus 1.95 for
+dense DeepDFA and 1.38 for original RuleRunner. API boundaries therefore
+matter, but neither recorded boundary reverses the overall median ordering.
+These measurements support a CPU result for the tested implementations and
+workloads, not an impossibility result for every tensor implementation.
+
+\paragraph{Cold-start tradeoffs.}
+A monitor with cheaper setup can still be preferable for a short lifetime.
+For a fixed batch size, we estimate total native cost as
+\[
+ C_M+K T_M(B),\qquad N=KB,
+\]
+where $C_M$ is native compilation, $T_M(B)$ is measured latency per batch,
+and $K$ is the number of complete batches. We retain compilation/runtime
+pairing when bootstrapping the crossover; we also report the fraction of
+bootstrap samples retaining the same ordering and the last cheaper whole
+batch (Table~\ref{tab:rq4-cold-start}). These are amortized estimates, not
+measured lifetime experiments or universal deployment thresholds.
+For one complete IJCNN-4 batch of 128 traces, the estimated native total is
+\CostRqFourDfaOneBatchMs{}\,ms for DFA,
+\CostRqFourOriginalOneBatchMs{}\,ms for original RuleRunner, and
+\CostRqFourProgressionOneBatchMs{}\,ms for progression RuleRunner.
+Figure~\ref{fig:rulerunner-cpu-costs}(c) shows this initial reversal and how
+reuse subsequently amortizes DFA construction. Bounded and DeepDFA variants
+need not share the cheaper native setup of original or progression RuleRunner.
+
+For IJCNN-4 capacity $B=128$, original flat RuleRunner is estimated cheaper
+before 191 traces [167, 213], allowing only one complete batch (128 traces)
+at the median estimate. Progression is cheaper before 1\,691 traces
+[1\,285, 2\,010], allowing 13 complete batches (1\,664 traces).
+At $B=1$ the respective thresholds fall to about 7 and 13 traces.
+These estimates condition on the recorded native compilation boundary.
+Original RuleRunner must already have an admission justification, such as
+membership in the proved fragment for these controls; bounded monitoring's
+cached certificate generation is an additional offline cost reported separately.
+Progression's residual graph and online-label classification are already
+included in its native compilation, and require no separate translation of
+the original formula to the canonical DFA. Additional admission or service
+startup costs must be accounted for when that deployment requires them.
+
+\paragraph{Memory and Pareto interpretation.}
+We recompute Pareto membership using median latency, native compilation, and
+measured persistent process-RSS growth. A zero RSS delta is a valid measurement;
+the old summary incorrectly treated it as missing, changing 16 CPU membership
+flags. The corrected derived artifact leaves symbolic DFA and flat progression
+on the IJCNN-4 capacity-$B=128$ front: one has lower latency, the other lower
+native setup cost. RSS deltas include process/allocator effects and can be zero
+without zero representation storage. These descriptive fronts are conditional
+on the selected implementations and objectives; they carry no robustness
+claim from noisy memory measurements. No evaluated RuleRunner configuration
+beats symbolic steady-state CPU latency, and exact timing alone saves no work
+in the current tensor batch paths. The positive contribution is the semantic
+repair and its measured construction, storage, and decision-cost tradeoffs.
+\input{q1_followup_summary}

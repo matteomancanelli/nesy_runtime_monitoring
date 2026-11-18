@@ -1,106 +1,118 @@
 \section{Automata-based Neuro-Symbolic Monitoring: DeepDFA}
 \label{sec:deepdfa}
 
-\subsection{Architecture}
-\label{sec:deepdfa-arch}
+DeepDFA \cite{deepdfa_ecai2024} represents a finite automaton by a recurrent computation over state vectors and transition matrices. We use the forward formulation adopted for predictive monitoring in \cite{mezini2025neuro}.
+%
+Let $\Sigma=2^\calP$ be the observation alphabet, $Q$ a finite set of states, and $q_0\in Q$ the initial state. A DeepDFA representation consists of an initial vector $v_i=e_{q_0}$, a transition tensor $T\in[0,1]^{|Q|\times|\Sigma|\times|Q|}$, and an acceptance vector $v_o\in[0,1]^{|Q|}$, where $e_q$ denotes the indicator vector of state $q$. The transition tensor is row-stochastic in its last index, i.e., $\sum_{q'\in Q}T[q,\sigma,q']=1$ for every $q\in Q$, and $\sigma\in\Sigma$. Thus, $T[q,\sigma,q']$ is the probability of moving from $q$ to $q'$ on symbol $\sigma$, and $v_o[q]$ is the acceptance weight of state $q$.
+We write $T_\sigma=T[\,\cdot\,,\sigma,\cdot\,]$ for the transition matrix associated with $\sigma$.
+%
+The recurrent state is a row vector $\mathbf q_t\in[0,1]^{|Q|}$ whose entries sum to one. It represents the state distribution after consuming $t$ observations, with $\mathbf q_0=v_i$. A deterministic automaton can be seen as a special case when every transition row is one-hot and every acceptance weight is Boolean.
 
-DeepDFA \cite{deepdfa_ecai2024} keeps the automaton of the symbolic paradigm but replaces its explicit state walk with a differentiable, tensorized one; we adopt the same forward formulation used for predictive monitoring of business processes by \cite{mezini2025neuro}. In its original formulation DeepDFA is a \emph{probabilistic relaxation} of a DFA: a probabilistic finite automaton whose transition logits and acceptance logits are real-valued and \emph{learnable}. Temperature-scaled softmax constrains each transition row to the probability simplex, temperature-scaled sigmoid produces the acceptance vector, and annealing drives both toward the one-hot/Boolean limit. This is distinct from the Gumbel--Softmax estimator used by \cite{mezini2025neuro} to sample differentiable near-symbolic \emph{inputs} for a fixed automaton \cite{gumb_sftmx_1,gumb_sftmx_2}. Accordingly, starting from the minimal DFA $A_\varphi = (2^\calP, Q, q_0, \delta, F)$ of Section~\ref{sec:ltlf}, the general object is a three-way tensor $T \in [0,1]^{|Q| \times |2^\calP| \times |Q|}$ that is row-stochastic in its last index, $\sum_{q'} T[q, \sigma, q'] = 1$, together with an acceptance vector $v_o \in [0,1]^{|Q|}$. When the automaton is instead \emph{compiled} from a known \ltlf formula --- the setting of this paper's monitoring experiments, and the fixed knowledge layer of \cite{mezini2025neuro} --- these quantities are fixed to their exact one-hot values, $T \in \{0,1\}^{|Q| \times |2^\calP| \times |Q|}$ with $T[q, \sigma, q'] = 1$ iff $\delta(q, \sigma) = q'$, and $v_o \in \{0,1\}^{|Q|}$ with $v_o[q] = 1$ iff $q \in F$. Learning them is unnecessary for monitoring a known specification; a separate real-valued parameterization would instead be needed for the specification-adaptation problem deferred to Section~\ref{sec:conclusion}. In either case the monitor state is no longer a single automaton state but a row vector $\mathbf{q}_t \in [0,1]^{|Q|}$ over states, initialized to the one-hot vector $\mathbf{q}_0 = v_i$ of $q_0$. Writing $T_\sigma = T[\,\cdot\,, \sigma, \cdot\,] \in [0,1]^{|Q| \times |Q|}$ for the (row-stochastic) transition matrix of symbol $\sigma$, a step is a single vector--matrix product
-\begin{equation}
-  \mathbf{q}_t = \mathbf{q}_{t-1}\, T_{\sigma_t},
-  \qquad
-  \mathrm{acc}_t = \mathbf{q}_t \cdot v_o,
-  \label{eq:deepdfa-crisp}
-\end{equation}
-where $\mathrm{acc}_t \in [0,1]$ is the acceptance score of the prefix read so far. The following elementary invariant records exactly what is preserved by the tensorization.
-
-\begin{proposition}[Crisp equivalence]
-\label{prop:deepdfa-crisp-equivalence}
-Let $\sigma_{1:t}=\sigma_1\cdots\sigma_t$ be a crisp prefix and let $\mathbf q_t$ be obtained from Equation~\eqref{eq:deepdfa-crisp} using the compiled one-hot tensor. Then
+\paragraph{Crisp observations.}
+A crisp observation $\sigma_t\in\Sigma$ specifies exactly which atoms are true at time $t$. It selects one transition matrix, giving the update
 \[
-  \mathbf q_t=e_{\delta^*(q_0,\sigma_{1:t})},
+\mathbf q_{t+1}=\mathbf q_t T_{\sigma_t}
+\qquad
+\mathrm{acc}_{t+1}=\mathbf q_{t+1}\cdot v_o
 \]
-where $e_q$ is the indicator vector of state $q$. Consequently the fixed DeepDFA monitor and the symbolic DFA visit the same state after every prefix and return identical early and final verdicts.
-\end{proposition}
+Here $\mathrm{acc}_{t+1}$ is the acceptance score of the prefix just read. For a known \ltlf formula $\varphi$, we can compile its DFA $A_\varphi=(2^\calP,Q,q_0,\delta,F)$ from Section~\ref{sec:symbolic} and fix the representation to
+\[
+T[q,\sigma,q']=
+\begin{cases}
+1 & \text{if }\delta(q,\sigma)=q',\\
+0 & \text{otherwise},
+\end{cases}
+\qquad
+v_o[q]=
+\begin{cases}
+1 & \text{if }q\in F,\\
+0 & \text{otherwise}.
+\end{cases}
+\]
 
-\subsection{Soft Observations and Differentiability}
-\label{sec:deepdfa-soft}
+\noindent
+No transition or acceptance parameters need to be learned in this setting. Since $e_q T_\sigma=e_{\delta(q,\sigma)}$, each update preserves the one-hot representation of the current DFA state. Starting from $e_{q_0}$, the recurrence therefore follows exactly the same state sequence as the symbolic monitor. 
+%
+At the end of a crisp trace, $\mathrm{acc}_L=1$ exactly when $\boldsymbol\sigma\models\varphi$. Note tha, while monitoring is still in progress, the acceptance score only indicates whether the observed prefix would satisfy $\varphi$ if the trace ended at that point. Further observations may change this outcome. As in Section~\ref{sec:symbolic}, an early verdict is issued only when every finite continuation has the same outcome: \textsc{violate} if no accepting state is reachable, and \textsc{satisfy} if every reachable state is accepting. Otherwise, the verdict remains \textsc{undecided}.
+With the same trap and accepting-sink labels, it also returns the same early and final verdicts. 
+
+\paragraph{Soft observations and differentiability.}
+Conversely to crisp observations, a soft observation $\mathbf p_t\in[0,1]^{|\calP|}$ assigns a probability $p_{t,a}$ to each atom $a$. Assuming independent Bernoulli atoms within the observation, the probability of a valuation $\sigma\subseteq\calP$ is
+\[
+w_{\mathbf p_t}(\sigma)
+=\prod_{a\in\sigma}p_{t,a}
+\prod_{a\in\calP\setminus\sigma}(1-p_{t,a})
+\]
+The corresponding transition matrix averages over valuations:
+\[
+M(\mathbf p_t)=\sum_{\sigma\subseteq\calP}
+w_{\mathbf p_t}(\sigma)T_\sigma
+\qquad
+\mathbf q_{t+1}=\mathbf q_t M(\mathbf p_t)
+\]
+As a convex combination of row-stochastic matrices, $M(\mathbf p_t)$ is row-stochastic. If observation cells are also independent across time, the update propagates the state distribution under these uncertain inputs; the acceptance score remains $\mathbf q_{t+1}\cdot v_o$. Symbolic-guard weighted model counting computes the same expected transitions without dense alphabet storage \cite{NesyA}.
+
+
+The entries of $M(\mathbf p_t)$ are polynomials in the observation
+probabilities. Hence a loss on the acceptance score can propagate gradients
+to an upstream perceptor even when $T$ and $v_o$ are fixed. Separately, the
+original DeepDFA formulation learns transition and acceptance logits:
+temperature-scaled softmax produces stochastic transition rows, while
+temperature-scaled sigmoid produces acceptance weights, with annealing
+driving them toward one-hot and Boolean values. The Gumbel--Softmax
+estimator in \cite{mezini2025neuro} instead supplies differentiable,
+near-symbolic inputs to a fixed automaton.
+
+\paragraph{Soft observations and differentiability.}
+A soft observation $\mathbf p_t\in[0,1]^{|\calP|}$ assigns a probability $p_{t,a}$ to each atom $a$. Assuming independent Bernoulli atoms within the observation, the probability of a valuation $\sigma\subseteq\calP$ is
+\[
+w_{\mathbf p_t}(\sigma)
+=\prod_{a\in\sigma}p_{t,a}
+\prod_{a\in\calP\setminus\sigma}(1-p_{t,a})
+\]
+The corresponding transition matrix averages over valuations:
+\[
+M(\mathbf p_t)=\sum_{\sigma\subseteq\calP}
+w_{\mathbf p_t}(\sigma)T_\sigma
+\qquad
+\mathbf q_{t+1}=\mathbf q_t M(\mathbf p_t)
+\]
+As a convex combination of row-stochastic matrices, $M(\mathbf p_t)$ is
+row-stochastic. If observations are also independent across time, the update
+propagates the state distribution under these uncertain inputs. For the
+compiled DFA, the final acceptance score is therefore
+$\mathbf q_L\cdot v_o=\Pr(\boldsymbol\tau\models\varphi)$,
+where $\boldsymbol\tau$ is the random trace induced by the observation
+probabilities. This is the probability that the completed trace satisfies
+$\varphi$; it does not by itself define a three-valued online verdict.
+Symbolic-guard weighted model counting computes the same expected transitions
+without dense alphabet storage \cite{NesyA}.
+
+The original DeepDFA formulation \cite{deepdfa_ecai2024} supports
+learning the automaton itself: transition and acceptance parameters are
+trained through temperature-scaled softmax and sigmoid activations, with
+annealing driving their outputs toward one-hot rows and Boolean weights. 
+At the same time, a loss on the acceptance score can propagate gradients
+to an upstream perceptor even when $T$ and $v_o$ are fixed. In predictive
+process monitoring \cite{mezini2025neuro}, the compiled automaton is kept
+fixed and Gumbel-Softmax sampling supplies approximately one-hot inputs
+while allowing gradients to adapt the sequence predictor
+\cite{gumb_sftmx_1,gumb_sftmx_2}.
+The experiments in this paper use fixed automata compiled from the
+specifications and crisp observations. Learning the parameters to adapt
+the specification is left to future work.
 
 \begin{comment}
-Beyond crisp monitoring, the tensorization admits probabilistic observations. For $\mathbf p\in[0,1]^{\calP}$ and valuation $\sigma\subseteq\calP$, define the independent-Bernoulli weight
-\begin{equation}
-  w_{\mathbf p}(\sigma)
-  =\prod_{a\in\sigma}p_a\prod_{a\in\calP\setminus\sigma}(1-p_a).
-  \label{eq:valuation-weight}
-\end{equation}
-If $g_{q,q'}$ is the disjunction of the guards on all edges from $q$ to $q'$, the exact expected transition is
-\begin{equation}
-  M(\mathbf p)[q,q']
-  =\sum_{\sigma\models g_{q,q'}}w_{\mathbf p}(\sigma).
-  \label{eq:expected-transition-wmc}
-\end{equation}
-Thus a per-atom probability vector produced by a perceptor or sensor replaces one-hot symbol selection while leaving the forward update unchanged:
-\begin{equation}
-  \mathbf{q}_t = \mathbf{q}_{t-1}\, M(\mathbf{p}_t),
-  \qquad
-  \mathrm{acc}_t = \mathbf{q}_t \cdot v_o.
-  \label{eq:deepdfa-soft}
-\end{equation}
-The general construction and its state-distribution semantics are already established for symbolic automata by NeSyA \cite{NesyA}. We record the specialization needed here to make the assumptions and the correctness of our LTLf monitor explicit.
-
-\begin{proposition}[Exact guard WMC]
-\label{prop:deepdfa-exact-wmc}
-Let $\mathcal C_{q,q'}$ be a pairwise-disjoint cube cover of $g_{q,q'}$. For a cube $c$, let $c^+$ and $c^-$ be its required-true and required-false atoms and set
-\[
-  w_{\mathbf p}(c)=\prod_{a\in c^+}p_a\prod_{a\in c^-}(1-p_a).
-\]
-Then $M(\mathbf p)[q,q']=\sum_{c\in\mathcal C_{q,q'}}w_{\mathbf p}(c)$ equals Equation~\eqref{eq:expected-transition-wmc} for every Boolean guard. Moreover, $M(\mathbf p)$ is row-stochastic and differentiable in $\mathbf p$.
-\end{proposition}
-
-\begin{proof}
-Each cube denotes a cylinder set of complete valuations and its product is the total Bernoulli weight of that set. The cubes are disjoint and their union is exactly the models of $g_{q,q'}$, so their weights sum to Equation~\eqref{eq:expected-transition-wmc}. For fixed $q$, determinism and completeness of the DFA make the outgoing guards a partition of $2^{\calP}$; therefore $\sum_{q'}M(\mathbf p)[q,q']=\sum_{\sigma\subseteq\calP}w_{\mathbf p}(\sigma)=1$. Each entry is a finite multilinear polynomial in $\mathbf p$ and is therefore differentiable.
-\end{proof}
-
-\begin{proposition}[Trace-marginal semantics]
-\label{prop:deepdfa-trace-marginal}
-Let $\Sigma_1,\ldots,\Sigma_L$ be independent random valuations, with $\Pr(\Sigma_t=\sigma)=w_{\mathbf p_t}(\sigma)$, and propagate Equation~\eqref{eq:deepdfa-soft} with the exact matrices of Equation~\eqref{eq:expected-transition-wmc}. Then, for every $q\in Q$,
-\[
-  \mathbf q_t[q]
-  =\Pr\!\left(\delta^*(q_0,\Sigma_{1:t})=q\right).
-\]
-Consequently $\mathbf q_L\cdot v_o=\Pr(\Sigma_{1:L}\models\varphi)$.
-\end{proposition}
-
-\begin{proof}
-The claim is immediate at $t=0$. Assuming it at $t-1$, the law of total probability and independence of $\Sigma_t$ from the preceding cells give
-\[
-  \Pr(\delta^*(q_0,\Sigma_{1:t})=q')
-  =\sum_{q\in Q}\mathbf q_{t-1}[q]M(\mathbf p_t)[q,q'],
-\]
-which is exactly the $q'$ component of Equation~\eqref{eq:deepdfa-soft}. Summing the final distribution over $F$, equivalently taking its inner product with $v_o$, yields the acceptance marginal.
-\end{proof}
-
-Because the cube weights are smooth, the fixed monitor is differentiable with respect to its observations: a verdict loss can flow through it into an upstream perceptor without changing the specification. Making the specification itself learnable is a separate construction requiring parameterized transitions or guards, an adaptation objective, and a discrete extraction policy; we defer that problem to Section~\ref{sec:conclusion}. In this paper all evaluated traces are crisp, where $M(\mathbf p_t)$ collapses to $T_{\sigma_t}$ and Proposition~\ref{prop:deepdfa-crisp-equivalence} applies.
-\end{comment}
-
-\textcolor{red}{TODO}
-
-\subsection{The Alphabet Axis}
+\subsection{Transition Representation and Cost}
 \label{sec:deepdfa-alphabet}
 
-\textcolor{red}{TODO}
-
-\begin{comment}
-One structural cost of the tensorization must be recorded here because it is a capability
-limit of the paradigm, not merely an implementation detail: the transition tensor is
-indexed by the full alphabet $2^\calP$, so a dense materialization is exponential in the
-number of atoms, $|T| = |Q|^2 \cdot 2^{|\calP|}$. The dense tensor can be avoided by
-evaluating the per-edge guards on the fly --- the factored form already underlying
-Equations~\eqref{eq:deepdfa-crisp}--\eqref{eq:deepdfa-soft}, which never materializes $T$
---- and that is the path our monitor uses for specifications over many atoms. This is not
-an unconditional escape: a guard may require exponentially many disjoint cubes, so the
-blow-up shifts from unconditional to structure-dependent. Read-once structure is one
-sufficient condition for compact evaluation, not a necessary one. Nothing in this paper's
-argument depends on which representation is used --- by
-Proposition~\ref{prop:deepdfa-crisp-equivalence} they compute the same verdicts --- so we
-state the axis, place it in the comparison of Section~\ref{sec:theory-cmp}.
+The dense transition representation has $2^{|\calP|}|Q|^2$ entries. The
+implemented factored backend instead stores disjoint guard cubes and evaluates
+their weights to construct the selected transition matrix. This avoids storing
+one matrix for every valuation; a guard can nevertheless require exponentially
+many cubes. Both evaluated backends still use dense $|Q|\times|Q|$ matrices
+for their tensor updates. This is a property of these implementations, not a
+lower bound on every automaton realization. Section~\ref{sec:exp-representation}
+reports persistent transition-storage counts on a two-atom state-growth
+family, separately from execution memory and runtime.
 \end{comment}

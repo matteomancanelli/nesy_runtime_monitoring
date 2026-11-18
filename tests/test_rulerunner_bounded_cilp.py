@@ -31,8 +31,7 @@ MONITORS = (
 
 def _valuations(atoms: tuple[str, ...]) -> list[dict[str, bool]]:
     return [
-        dict(zip(atoms, values))
-        for values in product((False, True), repeat=len(atoms))
+        dict(zip(atoms, values)) for values in product((False, True), repeat=len(atoms))
     ]
 
 
@@ -92,9 +91,7 @@ def test_batched_event_evaluator_equals_individual_windows(
     monitor = monitor_cls.compile("F (a & X X b)")
     windows = torch.stack(
         [
-            torch.stack(
-                [monitor._observation_tensor(cell) for cell in trace]
-            )
+            torch.stack([monitor._observation_tensor(cell) for cell in trace])
             for trace in (
                 [{"a": True}, {}, {"b": True}],
                 [{}, {"a": True}, {"b": True}],
@@ -103,9 +100,7 @@ def test_batched_event_evaluator_equals_individual_windows(
         ]
     )
     batched = monitor.event_net.evaluate_batch(windows)
-    individual = torch.stack(
-        [monitor.event_net.evaluate(window) for window in windows]
-    )
+    individual = torch.stack([monitor.event_net.evaluate(window) for window in windows])
     assert torch.equal(batched, individual)
 
 
@@ -255,18 +250,14 @@ def test_cached_certificate_avoids_building_a_dfa(
     monkeypatch.setattr(equivalence, "compile_ltlf", forbidden)
     monkeypatch.setattr(equivalence, "certify_rule_runner", forbidden)
 
-    monitor = BoundedEventRuleRunnerMonitor.compile(
-        "F (a & X b)", certificate="cached"
-    )
+    monitor = BoundedEventRuleRunnerMonitor.compile("F (a & X b)", certificate="cached")
     assert monitor.certificate_source == "cache"
     assert monitor.certificate.language_equivalent
 
 
 def test_missing_certificate_is_explicit_in_cached_mode() -> None:
     with pytest.raises(MissingCertificate, match="--refresh"):
-        BoundedEventRuleRunnerMonitor.compile(
-            "(F a) U (G b)", certificate="cached"
-        )
+        BoundedEventRuleRunnerMonitor.compile("(F a) U (G b)", certificate="cached")
 
 
 @pytest.mark.parametrize("monitor_cls", MONITORS)
@@ -373,3 +364,23 @@ def test_cuda_pipeline_matches_cpu(
     assert cuda.run(trace) is cpu.run(trace)
     traces = [trace, [], [{"a": True}, {"b": False}]]
     assert cuda.batch_run(traces) == cpu.batch_run(traces)
+
+
+@pytest.mark.parametrize("monitor_cls", MONITORS)
+def test_final_only_batch_bypasses_head_while_step_uses_it(monkeypatch, monitor_cls):
+    monitor = monitor_cls.compile("G X a", exact_online=True)
+    assert monitor.extrapolation is not None
+    original = monitor.extrapolation.evaluate
+    calls = []
+
+    def counted(**state):
+        calls.append(state)
+        return original(**state)
+
+    monkeypatch.setattr(monitor.extrapolation, "evaluate", counted)
+    trace = [{"a": True}] * 4
+    assert monitor.batch_run([trace], early_termination=True) == [Verdict.VIOLATE]
+    assert not calls
+    monitor.reset()
+    assert monitor.step(trace[0]) is Verdict.VIOLATE
+    assert len(calls) == 1

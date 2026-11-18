@@ -1,0 +1,244 @@
+\section{Additional Crisp-Monitoring Experiments}
+\label{app:q1-followup}
+
+The follow-up artifact \texttt{results/q1\_followup/} supplies the three
+experiments that were absent from the initial CPU evaluation: a larger
+composition corpus, a direct bounded-versus-factored representation comparison,
+and an explicit conversion from prefix decision indices to event time.
+These experiments do not add learning or probabilistic observations.
+
+\subsection{Declared Workflow Compositions}
+
+We instantiate seven process-constraint patterns in 63 distinct generated formulas:
+seven individual templates, 21 same-pair conjunctions, and seven each of
+serial, fork, mixed-serial, mixed-reverse, and triangle compositions.
+The exact formula strings, component clauses, and shortest refutations are
+retained in \texttt{corpus.csv}. This is a generated stress corpus, not a
+sample of mined process models. We test both arbitrary sets of propositions
+and single-event observations containing at most one relevant activity;
+the empty observation represents a projected event of an unrelated activity.
+The pattern definitions follow the source discussion of Declare semantics
+\cite{declare_handbook_2022}; the corpus and its interpretation are explicit
+in the artifact documentation. The new ChainPrecedence template includes
+$\neg b$ at the initial position as well as $G(Xb\to a)$; the historical
+seven-template benchmark omitted the initial-position condition and is retained
+unchanged for reproducibility. We additionally check a five-constraint excerpt
+of the published university-admission model, covering payment, pre-enrolment,
+certificate upload, and enrolment, for 64 specifications in total. This is an
+excerpt of the example, not its full model or a log from an operational system.
+
+Each check explores the synchronous product of original RuleRunner and the
+canonical DFA over the declared alphabet. The first acceptance disagreement
+is a shortest final-language refutation and is replayed independently through
+both monitor interfaces; exhaustion without disagreement certifies agreement
+on that domain. Resource-limited products remain unresolved. We separately
+check nonempty satisfiability, so vacuous agreement of inconsistent constraint
+sets cannot be mistaken for useful applicability. These checks concern final
+language agreement only: permanent labels under a restricted alphabet require
+separate domain-specific reachability and are not inferred from this experiment.
+All products resolve and all specifications have a nonempty satisfying trace
+on both domains. There are \FollowupMultiFailures{} final-language refutations
+on arbitrary sets and \FollowupSingleFailures{} on single-event observations.
+For the published excerpt, the two-cell trace $\langle\{\mathit{pay}\},
+\{\mathit{pre}\}\rangle$ satisfies all five clauses, but original RuleRunner
+rejects it. Its next-containing at-most-one pre-enrolment clause suffices
+for this disagreement.
+The input strings retain the repository's derived implication and general
+negation syntax. To check that the published-example witness does not rely
+on those extensions, its literal-negation-only form replaces
+$G(\mathit{pay}\to X\mathit{pre})$ with
+$G(\neg\mathit{pay}\lor X\mathit{pre})$ and its at-most-one clause with
+$G(\neg\mathit{pre}\lor WX\,G(\neg\mathit{pre}))$, using Weak Next.
+The same witness is accepted by the canonical DFA and rejected by RuleRunner
+in this form too. This control respects the published construction's
+negation-normal-form assumption~\cite{perotti2015runtime}.
+
+A second check applies the actual bounded admission gate: language equivalence
+and prefix soundness of the event skeleton over all abstract event valuations,
+with a 30\,000-state product cap. It admits \FollowupBoundedAdmitted{} formulas,
+rejects \FollowupBoundedRejected{}, and leaves \FollowupBoundedUnresolved{}
+unresolved. Among the admitted specifications, \FollowupBoundedNewFailuresCovered{}
+have original-RuleRunner counterexamples; all their saved witnesses replay
+correctly through bounded CILP. This gate is conservative: rejection on an
+unrestricted abstract alphabet need not prove failure on reachable source
+events. The public compiler respects each rejection. The published excerpt's
+unbounded next-containing at-most-one clause remains outside bounded admission;
+progression CILP returns SATISFY on its two-event witness. This replay is an
+example of the general progression repair, not a new whole-language
+certificate for that neural implementation.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Composition & Formulas & \multicolumn{2}{c}{Final-language refutations} & Bounded & Unresolved \\
+\cmidrule(lr){3-4}
+& & Arbitrary sets & Single event & Admitted & \\
+\midrule
+\inputtablerows{generated/followup_corpus_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Declared composition corpus. Counts describe the supplied formulas,
+not the prevalence of errors in deployed workflows. Unresolved counts combine
+the two original-monitor domains; bounded admission has no unresolved cases.
+Bounded admission certifies the skeleton on its unrestricted abstract alphabet.}
+\label{tab:followup-corpus}
+\end{table}
+
+\subsection{Compact Recurrence versus Explicit States}
+
+For $\varphi_k=F(a\land X^k b)$, an exact symbolic circuit stores the last
+$k$ Boolean observations of $a$ and a sticky acceptance bit. A new cell
+satisfies the formula permanently precisely when its $b$ is true and the
+$a$ from $k$ cells earlier was true. Otherwise every finite prefix still has
+both satisfying and violating continuations. At END, the formula is false
+unless a pair has already been witnessed: incomplete Strong-Next obligations
+cannot be fulfilled. A circular byte buffer implements this recurrence without
+enumerating its possible contents.
+
+There are $2^k$ distinguishable pending histories: for any two different
+$k$-bit histories, choose a differing position and append a continuation
+with no new $a$ and a single $b$ at the offset that tests that position.
+One history accepts and the other rejects. An additional accepting sink gives
+$2^k+1$ states, matching the compiled minimal DFAs. This is an explicit-state
+count, not a lower bound on stored bits: the symbolic circuit uses $k$ buffer
+bytes, a cursor, and an acceptance bit. Thus the compactness belongs to
+factorization and is not exclusive to neural execution.
+
+We compare this deliberately hand-specialized circuit with a generic symbolic
+bounded-event pipeline, bounded flat CILP with default or exact readout,
+lazy progression, eager flat progression, and explicit guarded DFA. The generic
+symbolic pipeline uses the same bounded-island extraction, event evaluator,
+and cached certified RuleRunner skeleton as bounded CILP, without tensor
+lowering. It is a second control against attributing ordinary symbolic
+factorization to neural computation. The specialized circuit supports this
+family only and has substantially more prior structural information than a
+general compiler.
+
+The grid uses $k=1,2,4,6,8,10,12$, five fresh processes per cell, one Torch
+intra-op/inter-op thread, and paired seeds. Capacity streaming processes four
+predecoded traces of length 32 with independent Bernoulli-$0.15$ atom values;
+reset, all step calls, and END are timed with early termination disabled.
+Compilation and semantic checks are excluded from runtime. Directed witnesses,
+incorrect temporal offsets, short traces, and sampled prefixes are checked
+before timing against direct temporal-offset semantics. Five blocks follow
+warm-up and calibration to at least 10\,ms per block, with medians and
+worker-bootstrap intervals retained in the full summary. Native compilation
+uses cached skeleton admission, whose offline cost is distinct.
+
+Accounted persistent storage adds deduplicated Python object sizes (including
+guard closures) to unique tensor backing storage. Whole-process-tree RSS is
+sampled every 5\,ms during compilation and runtime, including MONA descendants;
+RSS includes the common Python/Torch environment and allocator effects.
+Compilation time includes the eager graph or exact-online head where present.
+The lazy progression runtime RSS includes its dynamic residual computation.
+The supervisor enforces a 1.5\,GB process-tree RSS limit and a 45\,s cell
+timeout. Exact-head measurements are capped at $k=4$ and eager-flat measurements
+at $k=6$; larger cells are recorded as unrun budget points, not OOM or timeout
+findings. Actual resource failures are separately retained.
+
+Figure~\ref{fig:followup-compact} presents the matched grid in the main text,
+including a native lifetime-cost model at $k=12$. The full CSV retains
+uncertainty intervals, failures, and deliberate grid caps. Persistent storage
+includes the graph/readout, not just recurrence. The lifetime model charges
+construction once and repeats complete measured-workload calls; it excludes
+offline certificate production and service startup and is not a new lifetime
+measurement. The analysis script and source hashes are retained with the
+derived cost curves.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}rlrrrrr@{}}
+\caption{Representative compactness cells. Storage is accounted KiB;
+compilation/runtime peaks are process-tree MiB. Native compilation and
+capacity streaming are milliseconds. Full grids and worker intervals are
+in \texttt{compact\_summary.csv}.}\label{tab:followup-compact}\\
+\toprule
+$k$ & Monitor & Compile & Storage & Compile RSS & Runtime RSS & ms/trace \\
+\midrule\endfirsthead
+\toprule
+$k$ & Monitor & Compile & Storage & Compile RSS & Runtime RSS & ms/trace \\
+\midrule\endhead
+\bottomrule\endfoot
+\inputtablerows{generated/followup_compact_rows.tex}
+\end{longtable}
+\endgroup
+
+At $k=12$, the explicit DFA has 4\,097 states. Bounded default CILP has
+\FollowupStorageRatio{} times less accounted storage and
+\FollowupCompileRatio{} times lower native compilation time in this grid,
+but \FollowupRuntimeRatio{} times higher capacity-streaming latency.
+Both symbolic factored baselines retain compact storage and outperform the
+bounded CILP runtime on this family. The result supports a compact
+construction and a setup/storage tradeoff, not a neural speed advantage
+or a capability unavailable to symbolic monitoring.
+
+\subsection{Event-Time Consequences of Delayed Decisions}
+
+We re-express all 8\,800 exhaustive RQ2 decision records on four explicit
+virtual clocks: 100\,ms periodic observations, 60\,s periodic observations,
+60\,s observations with 120\,s END grace, and 100\,ms observations with a
+60\,s gap before the second observation. These are illustrative acquisition
+scenarios, not measured sensor or process logs. If observation $i$ arrives at
+$\tau_i$ and END at $\tau_L$, the event-time delay is
+$\tau_{d_M}-\tau_{d_A}$. END coincides with the final observation unless a
+grace is explicitly specified, so a one-index END delay need not be a positive
+elapsed-time delay. The 35\,200 derived rows retain the clock parameters and
+decision indices. Computation time is excluded from these virtual delays and
+is measured separately.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Formula ID & Clock & Positive delays & p95 (s) & Maximum (s) \\
+\midrule
+\inputtablerows{generated/followup_arrival_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Default bounded readout on the exhaustive RQ2 traces. The exact-online
+readout has zero event-time delay on every trace and clock. The END-grace
+scenario is retained in the full artifact.}
+\label{tab:followup-arrivals}
+\end{table}
+
+A separate, satisfiable specification $G(a\to Xa)$ illustrates why delay can
+grow with trace length although the bounded horizon is one. The formula is
+satisfied by traces containing no $a$. Once $a$ occurs, it forces $a$ at every
+following position, including a final position whose Strong Next cannot hold;
+that prefix therefore has no satisfying finite continuation. On an all-$a$
+trace, the canonical/exact monitor rejects after the first observation, whereas
+the delayed event skeleton sees true implication events until END.
+This example highlights a finite-boundary modelling issue: using Weak Next
+would express a different, terminable persistence requirement.
+
+We measure matched default/exact streaming on lengths 8, 32, and 128,
+five fresh workers per length, including reset, steps until a definite label,
+and END when needed. Both readouts return the same final verdict; every exact
+decision index matches the canonical DFA. Table~\ref{tab:followup-directed}
+keeps event waiting, measured monitor computation, and persistent tensor
+storage separate. The virtual clocks neither sleep nor simulate inference
+queueing or deadlines; real deployment validation remains separate work.
+Across the fifteen fresh workers for this fixed formula, median native
+construction is \FollowupDefaultCompileMs{}\,ms for default readout and
+\FollowupExactCompileMs{}\,ms with the exact head. The head has six reachable
+states and increases persistent tensor backing from 1\,449 to 2\,217 bytes.
+These construction times include the head but exclude the cached skeleton
+certificate's offline production.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Length & \multicolumn{2}{c}{Default event delay (s)} &
+\multicolumn{2}{c}{Streaming (ms)} & \multicolumn{2}{c}{Tensors (KiB)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+& 100\,ms clock & 60\,s clock & Default & Exact & Default & Exact \\
+\midrule
+\inputtablerows{generated/followup_directed_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Directed $G(a\to Xa)$ workload. The exact readout's event-time delay
+is zero; END is assumed immediate after the final observation. Timing and
+storage entries are worker medians.}
+\label{tab:followup-directed}
+\end{table}

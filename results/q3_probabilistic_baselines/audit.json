@@ -1,0 +1,234 @@
+[
+  {
+    "formula": "F(a & X b)",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd",
+      "bounded_event_stream",
+      "offline_arithmetic_circuit",
+      "compiled_event_bdd"
+    ],
+    "stream_rejection": null,
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 1.6653345369377348e-16
+  },
+  {
+    "formula": "F(a & X X b)",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd",
+      "bounded_event_stream",
+      "offline_arithmetic_circuit",
+      "compiled_event_bdd"
+    ],
+    "stream_rejection": null,
+    "max_probability_error": 2.220446049250313e-16,
+    "max_gradient_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "G(a -> X b)",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd",
+      "bounded_event_stream",
+      "offline_arithmetic_circuit",
+      "compiled_event_bdd"
+    ],
+    "stream_rejection": null,
+    "max_probability_error": 2.0816681711721685e-17,
+    "max_gradient_error": 8.326672684688674e-17
+  },
+  {
+    "formula": "G(a -> WX b)",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd",
+      "bounded_event_stream",
+      "offline_arithmetic_circuit",
+      "compiled_event_bdd"
+    ],
+    "stream_rejection": null,
+    "max_probability_error": 5.551115123125783e-17,
+    "max_gradient_error": 1.1102230246251565e-16
+  },
+  {
+    "formula": "F(a & X(b | !c))",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b",
+      "c"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd",
+      "bounded_event_stream",
+      "offline_arithmetic_circuit",
+      "compiled_event_bdd"
+    ],
+    "stream_rejection": null,
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 2.220446049250313e-16
+  },
+  {
+    "formula": "F(!(X a) & b)",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd",
+      "bounded_event_stream",
+      "offline_arithmetic_circuit",
+      "compiled_event_bdd"
+    ],
+    "stream_rejection": null,
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 2.220446049250313e-16
+  },
+  {
+    "formula": "F(a & X a)",
+    "seed": 5401,
+    "atoms": [
+      "a"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd"
+    ],
+    "stream_rejection": "repeated atom 'a': independent event supports are not certified by this compiler",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "F(a | a)",
+    "seed": 5401,
+    "atoms": [
+      "a"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd"
+    ],
+    "stream_rejection": "repeated atom 'a': independent event supports are not certified by this compiler",
+    "max_probability_error": 1.1102230246251565e-16,
+    "max_gradient_error": 0.0
+  },
+  {
+    "formula": "G(a -> F b)",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd"
+    ],
+    "stream_rejection": "beta must be bounded: only Boolean operators, X and WX are allowed",
+    "max_probability_error": 2.220446049250313e-16,
+    "max_gradient_error": 3.3306690738754696e-16
+  },
+  {
+    "formula": "(F a) & (G a)",
+    "seed": 5401,
+    "atoms": [
+      "a"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd"
+    ],
+    "stream_rejection": "requires F beta or G beta",
+    "max_probability_error": 1.0408340855860843e-17,
+    "max_gradient_error": 1.3877787807814457e-17
+  },
+  {
+    "formula": "a U b",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd"
+    ],
+    "stream_rejection": "requires F beta or G beta",
+    "max_probability_error": 5.551115123125783e-17,
+    "max_gradient_error": 5.551115123125783e-17
+  },
+  {
+    "formula": "a R b",
+    "seed": 5401,
+    "atoms": [
+      "a",
+      "b"
+    ],
+    "batch": 3,
+    "length": 5,
+    "methods": [
+      "exact_factored_deepdfa",
+      "exact_sparse_dfa",
+      "compiled_time_bdd"
+    ],
+    "stream_rejection": "requires F beta or G beta",
+    "max_probability_error": 5.551115123125783e-17,
+    "max_gradient_error": 1.1102230246251565e-16
+  }
+]
