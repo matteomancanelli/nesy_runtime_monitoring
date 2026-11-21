@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from src.benchmarks.formulas import (
     GUARD_COMPLEXITY_SUITE,
     guard_complexity_formula,
@@ -73,6 +75,10 @@ def test_real_rq3_worker_emits_compilation_artifact_and_runtime() -> None:
     assert runtime[0].status is RunStatus.SUCCESS
 
 
+@pytest.mark.skipif(
+    not (Path(__file__).parent.parent / "results/rq3/rq3_manifest.json").exists(),
+    reason="results/rq3 archived at commit 831de90",
+)
 def test_checked_rq3_artifact_is_complete_and_model_validated() -> None:
     manifest = json.loads((ROOT / "results/rq3/rq3_manifest.json").read_text())
     assert manifest["schema_version"] == RQ3_SCHEMA_VERSION

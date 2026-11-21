@@ -1,0 +1,164 @@
+m6_p0_n4 root {'ok': True, 'graph_s': 0.1328898100000515, 'roots': 6, 'ref_prefix_mismatches': 0, 'wall_s': 1.882013784999799}
+m6_p0_n4 mona {'ok': True, 'compile_s': 0.05345747199953621, 'states': 6, 'wall_s': 0.27629435199924046}
+m6_p0_n4 lydia {'ok': True, 'compile_s': 0.005459799999698589, 'states': 6, 'wall_s': 0.03296689499984495}
+m6_p0_n4 agg {'ok': True, 'aggregate_states': 11, 'complete': True, 'wall_s': 1.6286675809997178}
+m6_p0_n8 root {'ok': True, 'graph_s': 0.22266718900027627, 'roots': 11, 'ref_prefix_mismatches': 0, 'wall_s': 2.436873745000412}
+m6_p0_n8 mona {'ok': True, 'compile_s': 0.11876117200063163, 'states': 10, 'wall_s': 0.33310711000012816}
+m6_p0_n8 lydia {'ok': True, 'compile_s': 0.007163478000620671, 'states': 10, 'wall_s': 0.03486144599992258}
+m6_p0_n8 agg {'ok': True, 'aggregate_states': 23, 'complete': True, 'wall_s': 1.5574627530004364}
+m6_p0_n16 root {'ok': True, 'graph_s': 0.4424484159999338, 'roots': 19, 'ref_prefix_mismatches': 0, 'wall_s': 3.8899291570005516}
+m6_p0_n16 mona {'ok': True, 'compile_s': 0.3474136000004364, 'states': 14, 'wall_s': 0.5663694529994245}
+m6_p0_n16 lydia {'ok': True, 'compile_s': 0.011206680999748642, 'states': 14, 'wall_s': 0.03741366299982474}
+m6_p0_n16 agg {'ok': True, 'aggregate_states': 80, 'complete': True, 'wall_s': 1.9045031149998977}
+m6_p0_n32 root {'ok': True, 'graph_s': 0.827347018999717, 'roots': 40, 'ref_prefix_mismatches': 0, 'wall_s': 6.375418307000473}
+m6_p0_n32 mona {'ok': True, 'compile_s': 0.8549711139994542, 'states': 29, 'wall_s': 1.06252245900032}
+m6_p0_n32 lydia {'ok': True, 'compile_s': 0.02599950900003023, 'states': 29, 'wall_s': 0.05340614400029153}
+m6_p0_n32 agg {'ok': True, 'aggregate_states': 136, 'complete': True, 'wall_s': 2.1479849229999672}
+m6_p0_n64 root {'ok': True, 'graph_s': 1.5811853670002165, 'roots': 63, 'ref_prefix_mismatches': 0, 'wall_s': 11.897707086000082}
+m6_p0_n64 mona {'ok': True, 'compile_s': 2.5878168650006046, 'states': 24, 'wall_s': 2.799218543999814}
+m6_p0_n64 lydia {'ok': True, 'compile_s': 0.05145909400016535, 'states': 24, 'wall_s': 0.07856097199965006}
+m6_p0_n64 agg {'ok': True, 'aggregate_states': 252, 'complete': True, 'wall_s': 3.7344960009995702}
+m6_p0_n69 root {'ok': True, 'graph_s': 2.076170770000317, 'roots': 65, 'ref_prefix_mismatches': 0, 'wall_s': 15.588896055999612}
+m6_p0_n69 mona {'ok': True, 'compile_s': 3.002754623999863, 'states': 24, 'wall_s': 3.258203443000639}
+m6_p0_n69 lydia {'ok': True, 'compile_s': 0.066408261000106, 'states': 24, 'wall_s': 0.09843727699990268}
+m6_p0_n69 agg {'ok': True, 'aggregate_states': 242, 'complete': True, 'wall_s': 3.852827470000193}
+m6_p1_n4 root {'ok': True, 'graph_s': 0.16581513300025108, 'roots': 9, 'ref_prefix_mismatches': 0, 'wall_s': 2.5392304879997027}
+m6_p1_n4 mona {'ok': True, 'compile_s': 0.09939870699963649, 'states': 7, 'wall_s': 0.32156913699964207}
+m6_p1_n4 lydia {'ok': True, 'compile_s': 0.007289703999958874, 'states': 7, 'wall_s': 0.03645190299994283}
+m6_p1_n4 agg {'ok': True, 'aggregate_states': 26, 'complete': True, 'wall_s': 1.5722855889998755}
+m6_p1_n8 root {'ok': True, 'graph_s': 0.22625439599960373, 'roots': 15, 'ref_prefix_mismatches': 0, 'wall_s': 2.9505015300001105}
+m6_p1_n8 mona {'ok': True, 'compile_s': 0.27424160200007464, 'states': 12, 'wall_s': 0.5113390050000817}
+m6_p1_n8 lydia {'ok': True, 'compile_s': 0.010199988000749727, 'states': 12, 'wall_s': 0.03962657100055367}
+m6_p1_n8 agg {'ok': True, 'aggregate_states': 57, 'complete': True, 'wall_s': 1.5908182080002007}
+m6_p1_n16 root {'ok': True, 'graph_s': 0.46680027000002156, 'roots': 23, 'ref_prefix_mismatches': 0, 'wall_s': 5.086833215999832}
+m6_p1_n16 mona {'ok': True, 'compile_s': 0.9435010659999534, 'states': 13, 'wall_s': 1.1867839690003166}
+m6_p1_n16 lydia {'ok': True, 'compile_s': 0.017264459999751125, 'states': 13, 'wall_s': 0.049102052000307594}
+m6_p1_n16 agg {'ok': True, 'aggregate_states': 76, 'complete': True, 'wall_s': 2.0159762790008244}
+m6_p1_n32 root {'ok': True, 'graph_s': 0.8603998059998048, 'roots': 41, 'ref_prefix_mismatches': 0, 'wall_s': 7.448065943000074}
+m6_p1_n32 mona {'ok': True, 'compile_s': 0.9612449279993598, 'states': 11, 'wall_s': 1.178291512999749}
+m6_p1_n32 lydia {'ok': True, 'compile_s': 0.03101069100011955, 'states': 11, 'wall_s': 0.05748870400020678}
+m6_p1_n32 agg {'ok': True, 'aggregate_states': 208, 'complete': True, 'wall_s': 2.2594381879998764}
+m6_p1_n64 root {'ok': True, 'graph_s': 1.7061395390001053, 'roots': 83, 'ref_prefix_mismatches': 0, 'wall_s': 13.505335654000191}
+m6_p1_n64 mona {'ok': True, 'compile_s': 1.2349021690006339, 'states': 14, 'wall_s': 1.4715600809995522}
+m6_p1_n64 lydia {'ok': True, 'compile_s': 0.0889859280005112, 'states': 14, 'wall_s': 0.11980347799999436}
+m6_p1_n64 agg {'ok': True, 'aggregate_states': 379, 'complete': True, 'wall_s': 3.7825097820004885}
+m6_p1_n128 root {'ok': True, 'graph_s': 3.5432043270002396, 'roots': 139, 'ref_prefix_mismatches': 0, 'wall_s': 27.933814500000153}
+m6_p1_n128 mona {'ok': True, 'compile_s': 0.9595044059997235, 'states': 12, 'wall_s': 1.239705074000085}
+m6_p1_n128 lydia {'ok': True, 'compile_s': 0.24144466699999612, 'states': 12, 'wall_s': 0.27832159399986267}
+m6_p1_n128 agg {'ok': True, 'aggregate_states': 666, 'complete': True, 'wall_s': 6.145994987000449}
+m6_p1_n138 root {'ok': True, 'graph_s': 4.4148720839993985, 'roots': 149, 'ref_prefix_mismatches': 0, 'wall_s': 33.673671898000066}
+m6_p1_n138 mona {'ok': True, 'compile_s': 0.6484906100004082, 'states': 10, 'wall_s': 0.9147327139999106}
+m6_p1_n138 lydia {'ok': True, 'compile_s': 0.27023258700046426, 'states': 10, 'wall_s': 0.30115934100012964}
+m6_p1_n138 agg {'ok': True, 'aggregate_states': 666, 'complete': True, 'wall_s': 6.23413439199976}
+m10_p0_n4 root {'ok': True, 'graph_s': 0.17350021499987633, 'roots': 10, 'ref_prefix_mismatches': 0, 'wall_s': 2.7255468809999}
+m10_p0_n4 mona {'ok': True, 'compile_s': 0.7956258490003165, 'states': 17, 'wall_s': 1.0657602649998807}
+m10_p0_n4 lydia {'ok': True, 'compile_s': 0.006995083000219893, 'states': 17, 'wall_s': 0.0407999489998474}
+m10_p0_n4 agg {'ok': True, 'aggregate_states': 27, 'complete': True, 'wall_s': 1.9158398520003175}
+m10_p0_n8 root {'ok': True, 'graph_s': 0.30575606299953506, 'roots': 20, 'ref_prefix_mismatches': 0, 'wall_s': 3.6701776189993325}
+m10_p0_n8 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.11214748900056}
+m10_p0_n8 lydia {'ok': True, 'compile_s': 0.01220149299933837, 'states': 289, 'wall_s': 0.048388631000307214}
+m10_p0_n8 agg {'ok': True, 'aggregate_states': 305, 'complete': True, 'wall_s': 2.1863776870004585}
+m10_p0_n16 root {'ok': True, 'graph_s': 0.5546855880002113, 'roots': 31, 'ref_prefix_mismatches': 0, 'wall_s': 4.971741407999616}
+m10_p0_n16 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.04699922700001}
+m10_p0_n16 lydia {'ok': True, 'compile_s': 0.021818828999130346, 'states': 637, 'wall_s': 0.05432636899968202}
+m10_p0_n16 agg {'ok': True, 'aggregate_states': 926, 'complete': True, 'wall_s': 2.3330918849997033}
+m10_p0_n32 root {'ok': True, 'graph_s': 1.0449915480003256, 'roots': 54, 'ref_prefix_mismatches': 0, 'wall_s': 9.021369711000261}
+m10_p0_n32 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p0_n32 lydia {'ok': True, 'compile_s': 0.046856598999511334, 'states': 422, 'wall_s': 0.0855051859998639}
+m10_p0_n32 agg {'ok': True, 'aggregate_states': 2266, 'complete': True, 'wall_s': 2.852437142999406}
+m10_p0_n64 root {'ok': True, 'graph_s': 2.035935985000833, 'roots': 86, 'ref_prefix_mismatches': 0, 'wall_s': 16.110918506000417}
+m10_p0_n64 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p0_n64 lydia {'ok': True, 'compile_s': 0.11663287099963782, 'states': 518, 'wall_s': 0.14890417000060552}
+m10_p0_n64 agg {'ok': True, 'aggregate_states': 4849, 'complete': True, 'wall_s': 4.0086037929995655}
+m10_p0_n128 root {'ok': True, 'graph_s': 4.23144603899982, 'roots': 144, 'ref_prefix_mismatches': 0, 'wall_s': 30.483961244000056}
+m10_p0_n128 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p0_n128 lydia {'ok': True, 'compile_s': 0.32261823099997855, 'states': 250, 'wall_s': 0.3590453980004895}
+m10_p0_n128 agg {'ok': True, 'aggregate_states': 25651, 'complete': True, 'wall_s': 8.86260044700066}
+m10_p0_n219 root {'ok': True, 'graph_s': 7.162042347999886, 'roots': 222, 'ref_prefix_mismatches': 0, 'wall_s': 49.9366546300007}
+m10_p0_n219 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p0_n219 lydia {'ok': True, 'compile_s': 0.6485887349999757, 'states': 280, 'wall_s': 0.6833156539996708}
+m10_p0_n219 agg {'ok': True, 'aggregate_states': 70902, 'complete': True, 'wall_s': 20.701915431999623}
+m10_p1_n4 root {'ok': True, 'graph_s': 0.1654187849999289, 'roots': 5, 'ref_prefix_mismatches': 0, 'wall_s': 2.6500314629993227}
+m10_p1_n4 mona {'ok': True, 'compile_s': 0.1185205390002011, 'states': 9, 'wall_s': 0.39295692999985476}
+m10_p1_n4 lydia {'ok': True, 'compile_s': 0.005959260000054201, 'states': 9, 'wall_s': 0.03945681599998352}
+m10_p1_n4 agg {'ok': True, 'aggregate_states': 12, 'complete': True, 'wall_s': 1.931385190000583}
+m10_p1_n8 root {'ok': True, 'graph_s': 0.29212908299996343, 'roots': 12, 'ref_prefix_mismatches': 0, 'wall_s': 3.510608549999233}
+m10_p1_n8 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.10867908299952}
+m10_p1_n8 lydia {'ok': True, 'compile_s': 0.008220688000619703, 'states': 85, 'wall_s': 0.037496910999834654}
+m10_p1_n8 agg {'ok': True, 'aggregate_states': 192, 'complete': True, 'wall_s': 1.8683215230003043}
+m10_p1_n16 root {'ok': True, 'graph_s': 0.5100457509997796, 'roots': 30, 'ref_prefix_mismatches': 0, 'wall_s': 5.285931364000135}
+m10_p1_n16 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.11407684299957}
+m10_p1_n16 lydia {'ok': True, 'compile_s': 0.023489901999710128, 'states': 290, 'wall_s': 0.0631106289993113}
+m10_p1_n16 agg {'ok': True, 'aggregate_states': 916, 'complete': True, 'wall_s': 2.6317959750003865}
+m10_p1_n32 root {'ok': True, 'graph_s': 1.1412385679996078, 'roots': 49, 'ref_prefix_mismatches': 0, 'wall_s': 9.98709705500005}
+m10_p1_n32 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p1_n32 lydia {'ok': True, 'compile_s': 0.043959798000287265, 'states': 82, 'wall_s': 0.08097304300008545}
+m10_p1_n32 agg {'ok': True, 'aggregate_states': 1183, 'complete': True, 'wall_s': 3.0951288299993394}
+m10_p1_n64 root {'ok': True, 'graph_s': 2.2866153400000258, 'roots': 89, 'ref_prefix_mismatches': 0, 'wall_s': 20.273819770000046}
+m10_p1_n64 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p1_n64 lydia {'ok': True, 'compile_s': 0.11505093699997815, 'states': 43, 'wall_s': 0.15184752799996204}
+m10_p1_n64 agg {'ok': True, 'aggregate_states': 9599, 'complete': True, 'wall_s': 4.821672973000204}
+m10_p1_n128 root {'ok': True, 'graph_s': 4.458981103999577, 'roots': 149, 'ref_prefix_mismatches': 0, 'wall_s': 39.415932887000054}
+m10_p1_n128 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p1_n128 lydia {'ok': True, 'compile_s': 0.3487333099992611, 'states': 34, 'wall_s': 0.38520929100013745}
+m10_p1_n128 agg {'ok': True, 'aggregate_states': 22607, 'complete': True, 'wall_s': 9.688026964000528}
+m10_p1_n235 root {'ok': True, 'graph_s': 8.442275381999934, 'roots': 241, 'ref_prefix_mismatches': 0, 'wall_s': 66.35856622899973}
+m10_p1_n235 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m10_p1_n235 lydia {'ok': True, 'compile_s': 0.6236720500000956, 'states': 80, 'wall_s': 0.6559132869997484}
+m10_p1_n235 agg {'ok': True, 'aggregate_states': 65056, 'complete': True, 'wall_s': 20.380950405000476}
+m16_p0_n4 root {'ok': True, 'graph_s': 0.16322606700032338, 'roots': 7, 'ref_prefix_mismatches': 0, 'wall_s': 2.3063167240006806}
+m16_p0_n4 mona {'ok': True, 'compile_s': 1.3064778170000864, 'states': 17, 'wall_s': 1.5655356990000655}
+m16_p0_n4 lydia {'ok': True, 'compile_s': 0.008135750000292319, 'states': 17, 'wall_s': 0.04364745699967898}
+m16_p0_n4 agg {'ok': True, 'aggregate_states': 24, 'complete': True, 'wall_s': 1.9404604060000565}
+m16_p0_n8 root {'ok': True, 'graph_s': 0.2850520770007279, 'roots': 14, 'ref_prefix_mismatches': 0, 'wall_s': 3.910889326999495}
+m16_p0_n8 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.23647052600063}
+m16_p0_n8 lydia {'ok': True, 'compile_s': 0.009746943999743962, 'states': 97, 'wall_s': 0.03632198800005426}
+m16_p0_n8 agg {'ok': True, 'aggregate_states': 172, 'complete': True, 'wall_s': 1.631578575000276}
+m16_p0_n16 root {'ok': True, 'graph_s': 0.44763703899934626, 'roots': 27, 'ref_prefix_mismatches': 0, 'wall_s': 4.581321130000106}
+m16_p0_n16 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.16846121300023}
+m16_p0_n16 lydia {'ok': True, 'compile_s': 0.019443941999270464, 'states': 1105, 'wall_s': 0.047605922000002465}
+m16_p0_n16 agg {'ok': True, 'aggregate_states': 3797, 'complete': True, 'wall_s': 2.00650378499995}
+m16_p0_n32 root {'ok': True, 'graph_s': 0.8554306890000589, 'roots': 51, 'ref_prefix_mismatches': 0, 'wall_s': 7.653674983999736}
+m16_p0_n32 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p0_n32 lydia {'ok': True, 'compile_s': 0.06859697999971104, 'states': 2809, 'wall_s': 0.09716925700013235}
+m16_p0_n32 agg {'ok': True, 'aggregate_states': 45049, 'complete': True, 'wall_s': 4.473131608000585}
+m16_p0_n64 root {'ok': True, 'graph_s': 1.6612789369992242, 'roots': 87, 'ref_prefix_mismatches': 0, 'wall_s': 14.94830052799989}
+m16_p0_n64 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p0_n64 lydia {'ok': True, 'compile_s': 1.3592017259998102, 'states': 15627, 'wall_s': 1.388399581000158}
+m16_p0_n64 agg {'ok': True, 'aggregate_states': 246686, 'complete': True, 'wall_s': 24.770824389000154}
+m16_p0_n128 root {'ok': True, 'graph_s': 3.281705208999483, 'roots': 152, 'ref_prefix_mismatches': 0, 'wall_s': 29.398712598999737}
+m16_p0_n128 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p0_n128 lydia {'ok': True, 'compile_s': 1.5397167129995069, 'states': 9259, 'wall_s': 1.5666435789999014}
+m16_p0_n128 agg {'ok': True, 'aggregate_states': 300007, 'complete': False, 'wall_s': 31.529080674999932}
+m16_p0_n372 root {'ok': False, 'status': 'error', 'wall_s': 11.14195523500075}
+m16_p0_n372 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p0_n372 lydia {'ok': True, 'compile_s': 6.272651993999716, 'states': 2186, 'wall_s': 6.299081049999586}
+m16_p0_n372 agg {'ok': False, 'status': 'error', 'wall_s': 11.137003603000267}
+m16_p1_n4 root {'ok': True, 'graph_s': 0.13740837200020906, 'roots': 8, 'ref_prefix_mismatches': 0, 'wall_s': 2.090168874000483}
+m16_p1_n4 mona {'ok': True, 'compile_s': 29.18102650899982, 'states': 17, 'wall_s': 29.39429271300014}
+m16_p1_n4 lydia {'ok': True, 'compile_s': 0.0056493379997846205, 'states': 17, 'wall_s': 0.03129251800055499}
+m16_p1_n4 agg {'ok': True, 'aggregate_states': 16, 'complete': True, 'wall_s': 1.5577853309996499}
+m16_p1_n8 root {'ok': True, 'graph_s': 0.24206204100028117, 'roots': 13, 'ref_prefix_mismatches': 0, 'wall_s': 3.0326035869993575}
+m16_p1_n8 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.10408521099998}
+m16_p1_n8 lydia {'ok': True, 'compile_s': 0.008537882000382524, 'states': 25, 'wall_s': 0.03506763699988369}
+m16_p1_n8 agg {'ok': True, 'aggregate_states': 24, 'complete': True, 'wall_s': 1.6608315479998055}
+m16_p1_n16 root {'ok': True, 'graph_s': 0.43485437799972715, 'roots': 27, 'ref_prefix_mismatches': 0, 'wall_s': 4.919937310000023}
+m16_p1_n16 mona {'ok': False, 'status': 'timeout', 'wall_s': 180.10542538700065}
+m16_p1_n16 lydia {'ok': True, 'compile_s': 0.018919336999715597, 'states': 565, 'wall_s': 0.044627395999668806}
+m16_p1_n16 agg {'ok': True, 'aggregate_states': 654, 'complete': True, 'wall_s': 1.7067013080004472}
+m16_p1_n32 root {'ok': True, 'graph_s': 0.8165889819993026, 'roots': 52, 'ref_prefix_mismatches': 0, 'wall_s': 8.230670623999686}
+m16_p1_n32 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p1_n32 lydia {'ok': True, 'compile_s': 0.0601660370002719, 'states': 1198, 'wall_s': 0.08635435899941513}
+m16_p1_n32 agg {'ok': True, 'aggregate_states': 5617, 'complete': True, 'wall_s': 2.437680216999979}
+m16_p1_n64 root {'ok': True, 'graph_s': 1.599870713999735, 'roots': 92, 'ref_prefix_mismatches': 0, 'wall_s': 16.264605060000576}
+m16_p1_n64 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p1_n64 lydia {'ok': True, 'compile_s': 0.3785462419991745, 'states': 16362, 'wall_s': 0.4053585199999361}
+m16_p1_n64 agg {'ok': True, 'aggregate_states': 300001, 'complete': False, 'wall_s': 27.700697467999817}
+m16_p1_n128 root {'ok': True, 'graph_s': 3.2315331559993865, 'roots': 164, 'ref_prefix_mismatches': 0, 'wall_s': 35.6321459210003}
+m16_p1_n128 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p1_n128 lydia {'ok': True, 'compile_s': 0.9281826839996938, 'states': 3421, 'wall_s': 0.9583311629994569}
+m16_p1_n128 agg {'ok': True, 'aggregate_states': 300003, 'complete': False, 'wall_s': 29.26472444599949}
+m16_p1_n484 root {'ok': False, 'status': 'error', 'wall_s': 13.68788026799939}
+m16_p1_n484 mona {'ok': False, 'status': 'skipped_after_two_smaller_failures'}
+m16_p1_n484 lydia {'ok': True, 'compile_s': 3.0825072090001413, 'states': 248, 'wall_s': 3.108994884999447}
+m16_p1_n484 agg {'ok': False, 'status': 'error', 'wall_s': 13.954137128999719}

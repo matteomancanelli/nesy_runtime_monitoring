@@ -45,7 +45,7 @@ default-allocated tensor dtype, isolates MONA scratch files, and supplies
 explicit empty/ragged/atom-free API shims. Dtype context is process-global;
 benchmarks use serial workers. Timed fixed-length, nonempty cases call the
 native batch path. Scope, measurement boundaries and current results are in
-[the comparison report](../docs/q3/Q3_NESYA_COMPARISON.md).
+[the evidence summary](../docs/EVIDENCE.md) (full report: `docs/q3/Q3_NESYA_COMPARISON.md` at commit `831de90`).
 
 Our experiments pair the reasoning engines on the paper's synthetic sensor
 tasks. They do not rerun NeSyA's complete driving/CAVIAR/DeepStochlog benchmark

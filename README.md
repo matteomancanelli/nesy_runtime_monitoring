@@ -1,24 +1,24 @@
 # Neuro-symbolic runtime monitoring
 
-Research workspace for a RuleRunner-focused LTLf monitoring paper and a
-companion automata/neural-execution line. Scientific statements in the code,
-notes and draft are working hypotheses to be checked against evidence.
+A research workspace on neural runtime monitors for LTLf. The work covers:
+- RuleRunner's defect and its repairs (bounded-event, progression);
+- root-factored progression networks;
+- probabilistic and soft inputs, compared with NeSyA, DeepDFA, T-ILR, ∂LTLf
+  and Winkler et al.
 
-Start with the [documentation index](docs/README.md). The completed scoped
-[Q3 capability report](docs/q3/Q3_CAPABILITIES.md) covers: satisfaction
-probabilities and confidence, upstream perceptor gradients, and compact
-streaming probabilistic monitoring. The paper draft is [latex/main.tex](latex/main.tex).
-The [focused sensor-contract extension](docs/q3/Q3_CONTRACT_EXTENSION.md) adds
-delay/length variation and learning limitations. The
-[official NeSyA comparison](docs/q3/Q3_NESYA_COMPARISON.md) now integrates
-that extension and matched baseline results into the draft. Its dependencies
-and pinned Git submodule are described in [third_party](third_party/README.md).
-The conference rewrite remains a later task.
+Start with the [ROADMAP](ROADMAP.md), then the [documentation index](docs/README.md).
 
-Use the Python 3.11 `nesy-monitoring` environment described in `environment.yml`.
-The exact automaton compiler requires MONA. Existing raw results and source
-archives are evidence checkpoints; retain them when starting new runs.
+| Path | Content |
+|---|---|
+| `src/` | Monitors: symbolic DFA, DeepDFA, RuleRunner (original, bounded, progression), the NeSyA adapter, and benchmark harnesses |
+| `tests/` | Unit and regression tests |
+| `experiments/` | Active drivers: RQ1 semantic gate, Declare pilot, fuzzy-versus-exact check |
+| `results/` | Frozen raw evidence ([index](results/README.md)) |
+| `docs/` | Roadmap companions and theory notes |
+| `scripts/` | Documentation link check, NeSyA setup |
+| `third_party/` | Official NeSyA submodule ([setup](third_party/README.md)) |
+| `overleaf/` | Paper draft |
 
-The [companion work area](deepdfa_paper/README.md) and
-[historical future-work fork](artur_future_work/README.md) have independent source
-trees. Their code and earlier results must not be mixed with parent artifacts.
+Use Python 3.11 in the `nesy-monitoring` conda environment
+(`environment.yml`). MONA is needed for ltlf2dfa, and Lydia for the Declare
+pilot. Material removed in the 2026-11-21 cleanup is at commit `831de90`.

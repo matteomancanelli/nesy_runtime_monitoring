@@ -1,97 +1,62 @@
-# Project guidance and navigation
+# Project guidance
 
-Updated 2026-10-05. Start with [the documentation index](docs/README.md).
-Repository prose is a working hypothesis; verify claims against proofs, code,
-tests and versioned evidence. The author's current instructions supersede
-inherited scope decisions.
+Updated 2026-11-21. **Read [ROADMAP.md](ROADMAP.md) first.** It is the steering
+document: contributions C1–C6, hypotheses H1–H10, work items, open decisions
+D1–D6, and paper outlines (ICML, IJCAI, workshop, journal). Numbers are in
+[docs/EVIDENCE.md](docs/EVIDENCE.md) and positioning in
+[docs/RELATED_WORK.md](docs/RELATED_WORK.md).
 
-## Current paper and completed work
+Repository prose is a working hypothesis. Verify claims against proofs, code,
+tests and frozen results. The author's current instructions supersede the
+roadmap. Venue, title and author order are author decisions.
 
-The RuleRunner paper asks which constructions preserve finite-trace semantics,
-what the repairs cost, and which probabilistic interfaces the repaired event
-organization supports. Original RuleRunner, bounded-event and progression
-repairs remain the core. Symbolic DFA and local exact automata representations
-are references; measured CPU steady-state speed favors symbolic DFA.
+## Working in a parallel session
 
-- [Crisp CPU integration](docs/paper/PAPER_FOLLOWUP.md) and
-  [Q1 follow-up](docs/paper/Q1_FOLLOWUP.md) are completed evidence checkpoints.
-- [Q3 capabilities](docs/q3/Q3_CAPABILITIES.md) are completed within their scoped
-  synthetic CPU model: confidence/alarms, upstream perceptor gradients and
-  compact streaming. [Semantics](docs/q3/Q3_CAPABILITY_SEMANTICS.md) state the
-  support and input-law assumptions. The draft includes this section/appendix.
-- [Official NeSyA](docs/q3/Q3_NESYA_COMPARISON.md): pinned clean submodule,
-  completed matched semantics, confidence, learning and CPU comparison.
-  This does not reproduce its entire original training suite. GPU and real-data
-  perception remain unmeasured; no field-wide superiority claim is supported.
-- [Focused contract extension](docs/q3/Q3_CONTRACT_EXTENSION.md): four families,
-  16 delay/length cells, 100 fits, exact audits and negative grounding outcomes.
-  Evidence is complete and summarized with NeSyA in the draft; the author
-  deferred the broader conference rewrite.
-  [Contribution positioning](docs/paper/CONTRIBUTION_POSITIONING.md) is advice,
-  not an exhaustive novelty audit or a completed independent scientific review.
-- Specification repair, learned rule weights and register explanations remain
-  deferred. [Thesis allocation](docs/thesis/THESIS_RESEARCH_NARRATIVE.md)
-  reserves Golog/DeepDFA generation/control and representation engineering for
-  the companion line. The thesis bridge is conceptual, not an integration result.
+- Take one workstream (WS-A … WS-F in ROADMAP §4) and stay inside it.
+- Write new experiments under `experiments/<name>/` and outputs under a new
+  `results/<name>/`. Never overwrite frozen results.
+- Do not edit ROADMAP.md or docs/EVIDENCE.md from a parallel session.
+  Write findings to `docs/reports/<WS>-<topic>.md`, with the verdict on each
+  hypothesis, the numbers, paths and caveats. The author merges them.
+- Put proofs in `docs/theory/`.
+- Archived material is at commit `831de90`. Restore it with
+  `git checkout 831de90 -- <path>`.
+- `other/` (the companion DeepDFA paper, the historical fork, old LaTeX),
+  `to_delete/` and `papers/` are not part of the active project. Do not mix
+  their code or results with the parent.
 
-## Technical references
+## Claim discipline
 
-- [RuleRunner handoff](docs/rulerunner/rulerunner_status.md),
-  [bounded-event construction](docs/rulerunner/bounded_event_rulerunner.md),
-  [progression analysis](docs/rulerunner/rulerunner_progression_analysis.md),
-  [shared-register limitation](docs/rulerunner/nested_temporal_limitation.md).
-- [Automata handoff](docs/automata/deepdfa_status_and_future_work.md).
-- [Crisp protocol/history](docs/experiments/EXPERIMENTAL_EVALUATION_PLAN.md).
-  RQ3 there means structural scaling, distinct from the discussion's Q3.
-- [Companion docs](deepdfa_paper/docs/README.md) and
-  [historical fork docs](artur_future_work/docs/README.md) retain independent
-  source trees and provenance. Do not mix their code/results with the parent.
-- [Previous detailed agent guidance](docs/archive/plans/agent_guidance_before_capabilities.md)
-  preserves old implementation walkthroughs and hypotheses. Its scope
-  restrictions, TODOs and test counts are historical.
+- **The original defect.** The shared-register defect is an instance-alignment
+  obstruction, not an impossibility theorem.
+- **Progression counts.** Raw residual counts are not minimal language classes.
+- **Kinds of verdict.**
+  - "Stop now" acceptance is not future success.
+  - Root-level permanent violation is sound but incomplete.
+  - Conservative permanent bounds are not canonical earliest masses.
+- **Gradients and probability.**
+  - Sign-activated CILP is exact on crisp inputs and has no useful gradients.
+  - The arithmetic extension requires independent Bernoulli atom/time inputs
+    and certified supports.
+  - Fuzzy (t-norm) values are not probabilities.
+- **Factorization.** It is not exclusive to neural networks (local automata,
+  progression). Disjoint cubes do not guarantee polynomial guard storage.
+- **Comparisons.**
+  - Compare with released implementations and attribute gaps to the
+    implementation, not the paradigm.
+  - Report Lydia alongside ltlf2dfa.
+  - Do not build improved competitors; controls belong in ablations.
+- **Hardware.** No GPU claim follows from runs on a CPU host. Bounded forward
+  state does not bound full-trace autograd storage.
 
-## Claim and artifact discipline
+## Environment and checks
 
-The original shared-register defect is an instance-alignment obstruction, not
-an impossibility theorem for all bounded syntax-indexed neural state. Progression
-raw residual counts need not equal minimal language classes. Certification,
-construction, final-only batching and streaming label costs are distinct.
-
-Published sign-activated CILP is exact on admitted crisp inputs and does not
-supply useful ordinary gradients. The arithmetic extension is separately
-proved; it requires independent Bernoulli atom/time inputs and certified event
-supports. Witness overlap and correlated inputs are different problems.
-Stop-now acceptance is not future success; conservative permanent bounds are
-not always canonical earliest masses. Bounded forward state does not bound
-ordinary full-trace autograd storage.
-
-NeSyA already supplies exact guard weighted counting and perceptor gradients.
-Circuits share probability factorization and compactness. The local ROBDD is a
-correctness/factorization control, not a SOTA efficiency baseline. Disjoint
-cubes do not guarantee polynomial guard storage; scan changes launch depth,
-not asymptotic arithmetic work. No GPU claim follows from requested-CUDA rows
-on a CPU host.
-
-Preserve raw records and source ZIPs. New experiment runs use new/empty output
-paths; regenerate only derived tables/figures from frozen records. Retain
-useful superseded ideas under [the archive](docs/archive/README.md). For
-replaced user LaTeX blocks, preserve the original as line comments labelled
-`Your old text`. `CHATGPT.md` is the chronological audit.
-
-## Environment and focused verification
-
-Use Python 3.11 in the `nesy-monitoring` environment from `environment.yml`;
-MONA is needed for exact automaton compilation. Start commands from the parent
-root. Companion/fork environments are independent.
+Use Python 3.11 in the `nesy-monitoring` environment (`environment.yml`). MONA
+is needed for ltlf2dfa and Lydia for the Declare pilot. Start commands from the
+repo root.
 
 ```bash
 python scripts/check_documentation_links.py
-python scripts/summarize_q3_capabilities.py --check
 python experiments/rq1_semantic_characterization.py --check
-python scripts/validate_paper_cpu_results.py
-python -m pytest -q tests/test_probabilistic_dependencies.py tests/test_q3_capabilities.py
+python -m pytest -q
 ```
-
-These are checks, not instructions to rerun timing/training grids. Consult the
-linked reports for measured environments, complete reproduction and limitations.
-Venue, final title and publication order remain author decisions.

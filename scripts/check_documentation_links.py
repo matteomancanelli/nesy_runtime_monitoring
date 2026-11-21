@@ -1,4 +1,4 @@
-"""Check local Markdown links in maintained project docs and companion indexes."""
+"""Check local Markdown links in the maintained project documentation."""
 
 from __future__ import annotations
 
@@ -11,10 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     documents = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")]
-    for area in ("deepdfa_paper", "artur_future_work"):
-        documents.extend((ROOT / area).glob("*.md"))
-        documents.extend((ROOT / area / "docs").glob("*.md"))
-    documents.append(ROOT / "results/README.md")
+    documents.extend((ROOT / "results").glob("*.md"))
+    documents.extend((ROOT / "experiments").rglob("*.md"))
     if (ROOT / "third_party/README.md").exists():
         documents.append(ROOT / "third_party/README.md")
     errors = []
