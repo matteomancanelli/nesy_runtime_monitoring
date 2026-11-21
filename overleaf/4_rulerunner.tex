@@ -4,35 +4,35 @@
 \subsection{Architecture}
 \label{sec:rulerunner-arch}
 
-A RuleRunner system is a tuple $\langle S,R_E,R_R \rangle$, where $S$ is the state of the system, $R_E$ is the set of \emph{evaluation rules}, and $R_R$ is the set of \emph{reactivation rules}. In details:
+A RuleRunner system is a tuple $\langle S,R_E,R_R \rangle$, where $S$ is the state of the system, $R_E$ is the set of \emph{evaluation rules}, and $R_R$ is the set of \emph{reactivation rules}. In detail:
 
 \begin{itemize}
-    \item The state $S$ contains observations, active rules, and truth evaluations. $R[\phi]$ denotes an active rule, while $[\phi]V$  denotes a three-valued truth evaluation, with $V \in \{T, F, ?\}$.
-    \item Evaluation rules are used to compute the truth value of a formula $\phi$ under verification, given the truth values of its direct subformulas $\psi_i$. They have the form $R[\phi],[\psi_1]V,...,[\psi_n]V \rightarrow [\phi]V$. For instance, $R[a \lor b], [a]T \rightarrow [a \lor b]T$, because the disjuction is evaluated to \emph{true} if one of the two disjuncts is true.
-    \item Reactivation rules are used when a formula $\phi$ is evaluated to undecided, i.e. $[\phi]?$, in which case that formula and its subformulas are scheduled to be monitored again at the next time point of the trace. They have the form $[\phi]? \rightarrow R[\phi],R[\psi_1],...,R[\psi_n]$. For instance, $[\Diamond b]? \rightarrow R[b],R[\Diamond b]$, because if $\Diamond b$ is undecided, we need to re-evaluate $b$ and $\Diamond b$ at the next step.
+    \item The state $S$ contains observations, active rules, and truth evaluations. $R[\varphi]$ denotes an active rule, while $[\varphi]V$  denotes a three-valued truth evaluation, with $V \in \{T, F, ?\}$.
+    \item Evaluation rules are used to compute the truth value of a formula $\varphi$ under verification, given the truth values of its direct subformulas $\psi_i$. They have the form $R[\varphi],[\psi_1]V,...,[\psi_n]V \rightarrow [\varphi]V$. For instance, $R[a \lor b], [a]T \rightarrow [a \lor b]T$, because the disjunction is evaluated to \emph{true} if one of the two disjuncts is true.
+    \item Reactivation rules are used when a formula $\varphi$ is evaluated to undecided, i.e. $[\varphi]?$, in which case that formula and its subformulas are scheduled to be monitored again at the next time step of the trace. They have the form $[\varphi]? \rightarrow R[\varphi],R[\psi_1],...,R[\psi_n]$. For instance, $[F b]? \rightarrow R[b],R[F b]$, because if $F b$ is undecided, we need to re-evaluate $b$ and $F b$ at the next step.
 \end{itemize}
 
 %\noindent
 %Note that evaluation rules are Horn clauses in implication form, and reactivation rules can be rewritten to be a set of Horn clauses as well.
 
 \noindent
-Both active rules and truth evaluations can be enriched by a \emph{qualifier}, such as $B$ (binary), $L$ (left) and $R$ (right), which provides additional information recording which operands within a formula/subformula are still being watched. For instance, $R[a \land \Diamond b], [a]T \rightarrow [a \land \Diamond b] ? R$, because if the left conjunct $a$ is true, it is still needed to check the truth value right conjunct $\Diamond b$ to assign a truth value to the conjunction.
+Both active rules and truth evaluations can be enriched by a \emph{qualifier}, such as $B$ (binary), $L$ (left) and $R$ (right), which provides additional information recording which operands within a formula/subformula are still being watched. For instance, $R[a \land F b], [a]T \rightarrow [a \land F b] ? R$, because if the left conjunct $a$ is true, it is still needed to check the truth value of the right conjunct $F b$ to assign a truth value to the conjunction.
 
 %$\mathsf{B}$ (both operands), and $\mathsf{L}$/$\mathsf{R}$ (only the left/right operand, after the other has been settled to its pinning value); the next operator switches to a monitoring mode $\mathsf{M}$ that mirrors its operand one time point later.
 
-Verification of a trace against a formula proceeds iteratively. At the beginning of each iteration (corresponding to the monitoring of a time point), the state $S$ contains a set of rule names corresponding to the subformulas to be checked at that time point. First, the procedure includes observations of the current time point in the state $S$ and fires the evaluation rules repeatedly incrementing the state itself until it reaches a fixpoint. In practice, this means computing the truth values of all subformulas $sub(\phi)$ of $\phi$ in a bottom-up way, from simple atoms to $\phi$ itself. If the root evaluates to true (resp. false), the monitor halts with verdict \textsc{satisfy} (resp.\ \textsc{violate}). Otherwise, the reactivation rules are fired, and the result constitute the state of the next iteration. Note that in this case the state is not expanded, but replaced by the result of reactivation rules. This is used to flush all the previous truth evaluation, which are to be computed from scratch at the new time point. The procedure terminates with a decided verdict because of special END-triggered evaluation rules, that returns either true or false if we consumed the whole trace.
-A RuleRunner system can be translated in a logic program, which in turn can be encoded in a Recurrent Neural Network with a single hidden layer, s.t. each evaluation and reactivation rule is a mapping from the input layer to the output one. For a detailed description of RuleRunner and verification algorithm see \cite{perotti2014neural,perotti2015runtime}.
+Verification of a trace against a formula proceeds iteratively. At the beginning of each iteration (corresponding to the monitoring of a time step), the state $S$ contains a set of rule names corresponding to the subformulas to be checked at that time step. First, the procedure includes observations of the current time step in the state $S$ and fires the evaluation rules repeatedly incrementing the state itself until it reaches a fixpoint. In practice, this means computing the truth values of all subformulas $sub(\varphi)$ of $\varphi$ in a bottom-up way, from simple atoms to $\varphi$ itself. If the root evaluates to true (resp. false), the monitor halts with verdict \textsc{satisfy} (resp.\ \textsc{violate}). Otherwise, the reactivation rules are fired, and the result constitutes the state of the next iteration. Note that in this case the state is not expanded, but replaced by the result of reactivation rules. This is used to flush all the previous truth evaluations, which are to be computed from scratch at the new time step. The procedure terminates with a decided verdict because of special END-triggered evaluation rules, which return either true or false if we consumed the whole trace.
+A RuleRunner system can be translated into a logic program, which in turn can be encoded in a Recurrent Neural Network with a single hidden layer, s.t. each evaluation and reactivation rule is a mapping from the input layer to the output one. For a detailed description of RuleRunner and verification algorithm see \cite{perotti2014neural,perotti2015runtime}.
 
 The rule system underlies two behaviorally-equivalent neural encodings, both of which we evaluate in Section~\ref{sec:experiments}. In the \emph{flat} encoding \cite{perotti2014neural}, the whole rule set is compiled into a single recurrent network following the standard CILP translation \cite{garcez1999cilp}: one hidden unit per rule, weights realizing each Horn clause, and the fixpoint of the evaluation phase recovered by iterating the forward pass until the fixpoint is met.
-In the \emph{structured} encoding \cite{perotti2015neural}, the same rules are instead grouped as one CILP subnetwork per parse-tree node, wired according to the syntax of $\varphi$. Operationally, we execute one bottom-up sweep of the evaluation modules and then fire every reactivation module independently, taking the union of their outputs as the recurrent state of the next cell. This is functionally equivalent to horizontally composing the modules into the single recurrent network of Figure~5 in \cite{perotti2015neural}. The modular form could be the substrate for \emph{local learning}: because parameters are attached to syntactically-local subnetworks, adaptation can be confined to the subtree responsible for a misclassification rather than diffused across a monolithic network. This is left for future work.
+In the \emph{structured} encoding \cite{perotti2015neural}, the same rules are instead grouped as one CILP subnetwork per parse-tree node, wired according to the syntax of $\varphi$. Operationally, we execute one bottom-up sweep of the evaluation modules and then fire every reactivation module independently, taking the union of their outputs as the recurrent state of the next time step. This is functionally equivalent to horizontally composing the modules into the single recurrent network of Figure~5 in \cite{perotti2015neural}. The modular form could be the substrate for \emph{local learning}: because parameters are attached to syntactically-local subnetworks, adaptation can be confined to the subtree responsible for a misclassification rather than diffused across a monolithic network. This is left for future work.
 
 
-\paragraph{The Nested-Temporal Limitation.}
+\paragraph{Shared-Register Conflation.}
 \label{sec:rulerunner-limitation}
 
-RuleRunner's defining design choice is to maintain \emph{a single shared state, with exactly one truth register per syntactic subformula}. This is what gives it a constant, compile-time rule count, a fixed-size network, and a non-branching state, and it is well suited to many flat temporal specifications. The problem is that the architecture \emph{assumes each subformula has exactly one live truth value per time point}, and this assumption is not always true. There are some formulas with nested temporal operators for which the outer operator spawns a fresh instance of its argument while a prior instance of the \emph{same} subformula is still resolving, and the two distinct live constraints are conflated onto the one shared object.
+RuleRunner's defining design choice is to maintain \emph{a single shared state, with exactly one truth register per syntactic subformula}. This is what gives it a constant, compile-time rule count, a fixed-size network, and a non-branching state, and it is well suited to many flat temporal specifications. The problem is that the architecture \emph{assumes each subformula has exactly one live truth value per time step}, and this assumption is not always true. When a temporal operator reinstalls a fresh instance of a subformula while a prior instance of the \emph{same} subformula is still resolving, the two distinct obligations are conflated onto the one shared register. As shown below, the issue is not temporal nesting per se, but the same subformula being needed at two different temporal offsets at once.
 
-Consider the two formulas $\varphi_1 = F(a \land b)$ and $\varphi_2 = F(a \land Xb)$, which differ only by a single next operator, monitored over the same trace $\boldsymbol{\sigma} = (\{a\}, \emptyset, \{b\})$. Neither formula is satisfied: $\varphi_1$ would require a time point where $a$ and $b$ hold \emph{together} (but $a$ occurs only at $t = 0$ and $b$ only at $t = 2$), and $\varphi_2$ would require a time point $t$ with $a \in \sigma_t$ and $b \in \sigma_{t+1}$ (but the only $a$ is at $t = 0$, and is not followed by a $b$ at $t = 1$). The correct verdict in both cases is therefore \textsc{violate}, but RuleRunner can provide the correct answer only for the first formula. In contrast, DFAs have no such limitation: Figure \ref{fig:counterexample-dfas} shows the DFAs for the two formulas; in both cases the verdict is \textsc{violate} because reading the trace over them does not lead to a terminal state.
+Consider the two formulas $\varphi_1 = F(a \land b)$ and $\varphi_2 = F(a \land Xb)$, which differ only by a single next operator, monitored over the same trace $\boldsymbol{\sigma} = (\{a\}, \emptyset, \{b\})$. Neither formula is satisfied: $\varphi_1$ would require a time step where $a$ and $b$ hold \emph{together} (but $a$ occurs only at $t = 0$ and $b$ only at $t = 2$), and $\varphi_2$ would require a time step $t$ with $a \in \sigma_t$ and $b \in \sigma_{t+1}$ (but the only $a$ is at $t = 0$, and is not followed by a $b$ at $t = 1$). The correct verdict in both cases is therefore \textsc{violate}, but RuleRunner can provide the correct answer only for the first formula. In contrast, DFAs have no such limitation: Figure \ref{fig:counterexample-dfas} shows the DFAs for the two formulas; in both cases the verdict is \textsc{violate} because reading the trace over them does not lead to a terminal state.
 
 \begin{figure}[t]
 \begin{minipage}[b]{0.38\textwidth}
@@ -117,17 +117,22 @@ $t$ & $\sigma_t$ & evaluation & reactivation\\
 \end{center}
 
 \noindent
-The divergence stems from RuleRunner's single shared state, which keeps exactly one truth register per syntactic subformula.
-The decisive step is the $F$ reactivation. At every time point, an $F$ that remains undecided reinstalls a fresh $R[Xb]$ that will defer again, while the previous time point's deferral is still resolving via $R[Xb]M$. As mentioned previously, the state is a single flat set of truth evaluations and rule names with no position index. A reinstalling operator can place, into that one set, a freshly-deferred instance of a subformula while a prior instance of the same subformula is still resolving. The two instances are indistinguishable, and the next evaluation pass conflates them, possibly holding contradictory values for one subformula at once. %In other words, the reactivation phase does not preserve the single-instance-per-subformula invariant across the whole formula.
+The divergence is caused by the $F$ reactivation. At every time step, an $F$ that remains undecided reinstalls a fresh $R[Xb]$ that will defer again, while the instance deferred at the previous time step is still resolving via $R[Xb]M$. Since the state is a flat set of truth evaluations and rule names with no position index, the two instances are indistinguishable, and the next evaluation pass conflates them, possibly holding contradictory values for one subformula at once. %In other words, the reactivation phase does not preserve the single-instance-per-subformula invariant across the whole formula.
 
 %The automata-based paradigms (Section~\ref{sec:symbolic} and Section~\ref{sec:deepdfa}) do not suffer from it, since a single canonical state machine never conflates concurrent obligations.
-The conflation cannot be repaired at the output layer. Consider $\varphi_2$ again, the two traces $\boldsymbol{\sigma}_A = (\{a\}, \emptyset, \{b\})$ (ground truth \textsc{violate}) and $\boldsymbol{\sigma}_B = (\emptyset, \{a\}, \{b\})$ (ground truth \textsc{satisfy}) for $\varphi_2$. After the second time point both present the \emph{identical} conflicted register $[Xb] = \{F, ?\}$, yet the correct resolutions are opposite: $\boldsymbol{\sigma}_A$ needs the $F$ to win, $\boldsymbol{\sigma}_B$ needs the $?$ to win. Any monitor whose decision is a function of the shared register alone must answer identically on both, so no priority order over the register can be correct on both traces. This means also that the identified limitation does not depend on the encoding of RuleRunner or on the implementation artifacts (see also the CILP encodings of $\varphi_1$ and $\varphi_2$ in Appendix~\ref{app:cilp-encoding}).
+As a result, RuleRunner returns \textsc{satisfy} on $\boldsymbol{\sigma}$, although the correct verdict is \textsc{violate}.
+
+The conflation cannot be repaired at the output layer. Consider $\varphi_2$ with the two traces $\boldsymbol{\sigma}_A = (\{a\}, \emptyset, \{b\})$ (ground truth \textsc{violate}) and $\boldsymbol{\sigma}_B = (\emptyset, \{a\}, \{b\})$ (ground truth \textsc{satisfy}). After two time steps, both runs carry the same set of active rules into the third one, namely
+\[
+\{R[F(a\land Xb)],\ R[a],\ R[Xb],\ R[a\land Xb],\ R[a\land Xb]R,\ R[Xb]M,\ R[b]\}.
+\]
+The pending $R[a\land Xb]R$ was installed at $t=0$ in $\boldsymbol{\sigma}_A$ and at $t=1$ in $\boldsymbol{\sigma}_B$, but nothing in the state records this difference. Since the remaining input $\{b\}$ is also the same, every monitor computing its verdict from the RuleRunner state, whatever its readout or priority order, returns the same verdict on both traces and is therefore wrong on one of them. This means also that the identified limitation does not depend on the encoding of RuleRunner or on implementation artifacts (see also the CILP encodings of $\varphi_1$ and $\varphi_2$ in Appendix~\ref{app:cilp-encoding}).
 
 
 \paragraph{A correct fragment.}
 The counterexample identifies the mechanism of failure, but not a syntactic
 boundary. Temporal nesting alone is neither necessary nor sufficient for observing the failure presented above. For example, it is easy to see that the formula $X(Xa)$ is handled correctly. Conversely, $(Xa)\land X(Xa)$ shares the subformula $Xa$ between two temporal offsets, and the issue arises again: on the trace
-$(\emptyset,\{a\})$, the original RuleRunner returns \textsc{satisfy}, whereas the correct verdict is \textsc{violate}. Note also that the equivalent rewriting $X(a\land Xa)$ is certified correct. This makes complicated to identify the maximal syntactic fragment of LTL$_f$ for which RuleRunner is correct. Still, we can provide a readable fragment with the following grammars:
+$(\emptyset,\{a\})$, the original RuleRunner returns \textsc{satisfy}, whereas the correct verdict is \textsc{violate}. Note also that the equivalent rewriting $X(a\land Xa)$ is handled correctly, as can be checked with the certifier introduced below. This makes it difficult to identify the maximal syntactic fragment of LTL$_f$ for which RuleRunner is correct. Still, we can provide a readable fragment with the following grammars:
 %
 \[
 \begin{array}{l}
@@ -146,11 +151,11 @@ by RuleRunner rules. Then $RR_\theta$ returns \textsc{satisfy} iff
 $\boldsymbol{\sigma}\models\theta$. Moreover, $RR_\theta$ is prefix-sound.
 \end{theorem}
 
-In general, if we want to check whether an LTL$_f$ formula $\varphi$ can be handled correctly by RuleRunner, we need a semantic certifier.  Let $RR_\varphi$ be the deterministic finite-state monitor induced by the original RuleRunner rules, and let $A_\varphi$ be a canonical DFA for $\varphi$. The class of formulas for which RuleRunner is correct is
+In general, if we want to check whether an LTL$_f$ formula $\varphi$ can be handled correctly by RuleRunner, we need a semantic certifier.  Let $RR_\varphi$ be the deterministic finite-state monitor induced by the original RuleRunner rules, and let $A_\varphi$ be the minimal DFA for $\varphi$. Since both monitors are finite-state, we can explore their synchronous product breadth-first and check, on every reachable product state, that (i) the two components agree on acceptance if the trace ended there (\emph{language equivalence}), and (ii) whenever $RR_\varphi$ emits a definite verdict, the DFA component is an accepting sink (for \textsc{satisfy}) or a trap (for \textsc{violate}) (\emph{prefix soundness}). A product state violating either condition yields a counterexample, and breadth-first exploration yields a shortest one. Membership in the class of formulas certified for RuleRunner,
 \[
-\C_{RR} = \{\varphi \mid \calL(RR_\varphi) = \calL(A_\varphi)\}
+\C_{RR} = \{\varphi \mid \calL(RR_\varphi) = \calL(A_\varphi) \text{ and } RR_\varphi \text{ is prefix-sound}\},
 \]
-Membership is decidable exactly. Both monitors have finite state, so we can perform a search over their synchronous product. A reachable product state whose two components disagree on final acceptance yields a counterexample; breadth-first exploration yields a shortest one.
+is therefore decidable exactly.
 
 \begin{corollary}
 \label{cor:rulerunner-certifier}
@@ -163,7 +168,7 @@ If $\varphi \in \F_{RR}$, then $\varphi \in \C_{RR}$.
 \subsection{Bounded-Horizon Formulas}
 \label{sec:rulerunner-bounded}
 
-Now we know that RuleRunner can fail in returning the right verdict and it is certainly correct only for a fragment of \ltlf formulas. In Section \ref{sec:rulerunner-progression} we will see how to modify RuleRunner in order to fix this problem and how much it costs. Before doing it, we want to investigate if there exists a way to enlarge the fragment of formulas we identified and still use the same RuleRunner construction, maintaining all its advantages. Inspired by \cite{finkbeiner2009monitor}\footnote{Their construction supports interval-indexed Until and uses strong/weak truncated-path contexts together with an extrapolation circuit to recover the Boolean value under their finite truncated-path semantics. We do not use interval-indexed Until because it would change the standard syntax and semantics of \ltlf, and it can always be rewritten using only the standard syntax, providing no real advantage but succinctness.}, we define bounded-horizon formulas and we present an encoding such that RuleRunner can handle this kind of formulas despite natively it cannot.
+Now we know that RuleRunner can fail in returning the right verdict and it is certainly correct only for a fragment of \ltlf formulas. In Section \ref{sec:rulerunner-progression} we will see how to modify RuleRunner in order to fix this problem and how much it costs. Before doing it, we want to investigate if there exists a way to enlarge the fragment of formulas we identified and still use the same RuleRunner construction, maintaining all its advantages. Inspired by \cite{finkbeiner2009monitor}\footnote{Their construction supports interval-indexed Until and uses strong/weak truncated-path contexts together with an extrapolation circuit to recover the Boolean value under their finite truncated-path semantics. We do not use interval-indexed Until because it would change the standard syntax and semantics of \ltlf, and it can always be rewritten using only the standard syntax, providing no real advantage but succinctness.}, we define bounded-horizon formulas and present an encoding that allows RuleRunner to handle formulas of this kind, which it cannot handle natively.
 
 \paragraph{Bounded Events and Derived Traces.}
 
@@ -178,11 +183,11 @@ h(G\varphi)=h(F\varphi)&=&\infty\\
 h(\varphi_1 U \varphi_2)=h(\varphi_1 R \varphi_2)&=&\infty
 \end{array}
 \]
-where $\circ\in\{\land,\lor,\to\}$. We say that if $\varphi$ has a bounded horizon if $h(\varphi) < \infty$.
+where $\circ\in\{\land,\lor,\to\}$. We say that $\varphi$ has a bounded horizon if $h(\varphi) < \infty$.
 
 Now, let $\varphi_1,\ldots,\varphi_m$ be the maximal non-atomic bounded subformulas of $\varphi$. The maximal event horizon is $H=\max_i h(\varphi_i)$, with $H=0$ when there are no such subformulas. We can replace each distinct $\varphi_i$ with a fresh event proposition $e_i$, obtaining a \emph{RuleRunner skeleton} $\mathsf{sk}(\varphi)$. This allows us to identify a new fragment of LTL$_f$ formulas defined by
 \[
-\F_{BE} = \{\varphi \mid sk(\varphi)\in\F_{RR}\}.
+\F_{BE} = \{\varphi \mid \mathsf{sk}(\varphi)\in\F_{RR}\}.
 \]
 It is immediate to see that $\F_{RR} \subsetneq \F_{BE}$. Here are some examples of formulas that are in $\F_{BE}$:
 \[
@@ -204,11 +209,11 @@ Intuitively, at every time step, the derived trace adds $e_i$ if the correspondi
 
 \begin{lemma}
 \label{lem:horizon-locality}
-Let $\varphi$ be a formula with $h(\varphi)=h<\infty$. Let $l=\min(t+h,last)$ and $\boldsymbol{w}=\boldsymbol{\sigma}[t..l]$. For every non-empty trace $\boldsymbol{\sigma}$ and every position $t\leq last$,
+Let $\varphi$ be a formula with $h(\varphi)=h<\infty$. For every non-empty trace $\boldsymbol{\sigma}$ and every position $t\leq last$, let $l=\min(t+h,last)$ and $\boldsymbol{w}=\boldsymbol{\sigma}[t,l]$. Then
 \[
 \boldsymbol{\sigma},t\models\varphi
 \,\text{ if and only if } \,
-\boldsymbol{w},0\models\varphi
+\boldsymbol{w},0\models\varphi.
 \]
 \end{lemma}
 
@@ -216,7 +221,7 @@ Now, we can use a streaming transducer with a buffer of $H+1$ as follows: while 
 
 \begin{theorem}
 \label{thm:rulerunner-bounded-correct}
-Let $\alpha = sk(\varphi)$. If $RR_\alpha$ is language-equivalent to $A_\alpha$, then for every finite trace $\boldsymbol{\sigma}$ the composition of the bounded-event transducer and $RR_\alpha$ returns \textsc{satisfy} iff $\boldsymbol{\sigma}\models\varphi$. Moreover, if $RR_\alpha$ is prefix-sound, then so is the composition.
+Let $\alpha = \mathsf{sk}(\varphi)$. If $RR_\alpha$ is language-equivalent to $A_\alpha$, then for every finite trace $\boldsymbol{\sigma}$ the composition of the bounded-event transducer and $RR_\alpha$ returns \textsc{satisfy} iff $\boldsymbol{\sigma}\models\varphi$. Moreover, if $RR_\alpha$ is prefix-sound, then so is the composition.
 \end{theorem}
 
 
@@ -229,17 +234,17 @@ For every $\varphi\in\F_{BE}$, the bounded-event RuleRunner returns the correct 
 \paragraph{Neural Realization.}
 The described pipeline can be compiled into a network of the same kind as standard RuleRunner's. Since the events are handled as ordinary observations, the flat and the structured CILP realizations of Section~\ref{sec:rulerunner-arch} are kept unchanged on $\widehat{\boldsymbol{\sigma}}$. The only differences are two new components, the buffer and the event circuit.
 
-The buffer stores the $H$ observations that the event circuit needs. It is a CILP-like recurrent network of the same kind as the others. In the input and output layers we have one unit per atom, and one unit per pair $(p,k)$, with $p\in\calP$ and $0\leq k<H$, recording whether $p$ held $k+1$ cells ago. Its rules are copies, such that the unit of $p$ in the current observation is copied into the unit of $(p,0)$, and the unit of $(p,k-1)$ into the unit of $(p,k)$. In this way, the buffer maintains a sliding window, where the oldest observation is dropped, and the current observation enters at age $0$. In this case we need no iteration to a fixpoint. As always, the pair units are then fed back as the layer's input at the next time point.
+The buffer stores the $H$ observations that the event circuit needs. It is a CILP-like recurrent network of the same kind as the others. In the input and output layers we have one unit per atom, and one unit per pair $(p,k)$, with $p\in\calP$ and $0\leq k<H$, recording whether $p$ held $k+1$ time steps ago. Its rules are copies, such that the unit of $p$ in the current observation is copied into the unit of $(p,0)$, and the unit of $(p,k-1)$ into the unit of $(p,k)$. In this way, the buffer maintains a sliding window, where the oldest observation is dropped, and the current observation enters at age $0$. In this case we need no iteration to a fixpoint. As always, the pair units are then fed back as the layer's input at the next time step.
 
-The event circuit evaluates the bounded subformulas over the window. For every parse-tree node $\psi$ of some $\varphi_i$ and every offset $k$ of the window we introduce the two registers $[\psi,k]T$ and $[\psi,k]F$, together with rules that mirror the operator of $\psi$: a Boolean connective combines the registers of its children at the same offset $k$, while $X\psi'$ and $W\psi'$ at offset $k$ read the registers of $\psi'$ at offset $k+1$. The registers of the atoms are clamped from the buffer, and the registers of each $\varphi_i$ at offset $0$ are the event flags of the emitted time point.
+The event circuit evaluates the bounded subformulas over the window. For every parse-tree node $\psi$ of some $\varphi_i$ and every offset $k$ of the window we introduce the two registers $[\psi,k]T$ and $[\psi,k]F$, together with rules that mirror the operator of $\psi$: a Boolean connective combines the registers of its children at the same offset $k$, while $X\psi'$ and $W\psi'$ at offset $k$ read the registers of $\psi'$ at offset $k+1$. The registers of the atoms are clamped from the buffer, and the registers of each $\varphi_i$ at offset $0$ are the event flags of the emitted time step.
 %
-Note that the whole window is available at once, so every node receives a definite value within the same time point and nothing is ever deferred. Note also that the offset $k$ is instead an explicit address, so two occurrences of the same subformula at different offsets are different registers. This is the distinction that the single shared register of Section~\ref{sec:rulerunner-limitation} cannot make.
+Note that the whole window is available at once, so every node receives a definite value within the same time step and nothing is ever deferred. Note also that the offset $k$ is instead an explicit address, so two occurrences of the same subformula at different offsets are different registers. This is the distinction that the single shared register of Section~\ref{sec:rulerunner-limitation} cannot make.
 
 As for the original RuleRunner, these rules can be grouped in two ways. The flat realization pools them into a single layer and iterates it to a fixpoint; the structured realization owns one layer per pair $(\psi,k)$ and fires them bottom-up in the parse tree. The result is still a fixed recurrent network, whose size depends only on $\varphi$ and $H$.
 
 \paragraph{Exact Online Extrapolation.}
 The theorem gives exact final verdicts and prefix-soundness, but it says nothing about when a verdict is emitted, and the delayed evaluation can be arbitrarily late.
-Consider $\varphi=G(Xa)$, which is unsatisfiable on every non-empty trace. The run over $A_\varphi$ ends up in a trap state after one cell. The skeleton of the formula is $Ge$ with $e\equiv Xa$, and the trace in which $e$ holds at every position satisfies $Ge$; the skeleton therefore stays undecided and reports \textsc{violate} only at the end of the trace (since $e$ is false at the last position of every possible trace by the semantics of Strong Next). Thus decision delay is not bounded by $H$; it can grow with trace length.
+Consider $\varphi=G(Xa)$, which is unsatisfiable on every non-empty trace. The run over $A_\varphi$ ends up in a trap state after one time step. The skeleton of the formula is $Ge$ with $e\equiv Xa$, and the trace in which $e$ holds at every position satisfies $Ge$; the skeleton therefore stays undecided and reports \textsc{violate} only at the end of the trace (since $e$ is false at the last position of every possible trace by the semantics of Strong Next). Thus decision delay is not bounded by $H$; it can grow with trace length.
 
 \begin{comment}
 We can recover exact timing by labelling the state of the pipeline as a whole, in the spirit of the
@@ -248,7 +253,7 @@ carried rule names, the truth registers it computed at the last derived time
 point, the observations still in the buffer, and the flags recording whether any input has been read and whether a verdict has already been emitted. Every component is finite and the
 pipeline is deterministic, so these states form a finite deterministic
 transition system. The essential point is that its transitions are labelled by
-observations and not by derived time points: a successor of $z$ exists only for
+observations and not by derived time steps: a successor of $z$ exists only for
 the derived continuations that some trace actually produces, which is precisely
 what the skeleton cannot see.
 
@@ -276,8 +281,7 @@ The compile-time cost includes enumerating the reachable composite states and
 compiling their definite-label rules. The observation buffer alone has up to
 $2^{|\calP|H}$ full-buffer patterns, but the reachable graph also depends on
 the skeleton and flags; its size is not determined by $H$ alone. The graph is
-not minimized. RQ1 measures 3--33 states on its admitted corpus, and RQ2
-reports the additional persistent tensor bytes (Section~\ref{sec:exp-representation}).
+not minimized.
 We evaluate the default and exact-online configurations separately. The head
 does not require translating the original formula to a DFA to compute its
 labels, but the skeleton's semantic certification uses a DFA offline.
@@ -294,7 +298,7 @@ If the skeleton is language-equivalent and prefix-sound, then after every non-em
 \subsection{Progression-Based Reactivation}
 \label{sec:rulerunner-progression}
 
-The counterexample of Section~\ref{sec:rulerunner-arch} should not be read as a failure of the RuleRunner idea as a whole. It isolates a more precise problem: the original construction carries information across time using registers addressed only by the syntactic subformulas of the input formula. The local evaluation rules are not the source of the error. Given the values of the direct subformulas at one time point, the extended truth tables compute the intended three-valued result. What fails is the reactivation phase: when the same subformula is reinstalled from different temporal contexts, the distinct residual meanings of that subformula are written into the same register.
+The counterexample of Section~\ref{sec:rulerunner-limitation} should not be read as a failure of the RuleRunner idea as a whole. It isolates a more precise problem: the original construction carries information across time using registers addressed only by the syntactic subformulas of the input formula. The local evaluation rules are not the source of the error. Given the values of the direct subformulas at one time step, the evaluation rules compute the intended three-valued result. What fails is the reactivation phase: when the same subformula is reinstalled from different temporal contexts, the distinct residual meanings of that subformula are written into the same register.
 
 The repair we consider keeps the two ingredients that make RuleRunner distinctive: a rule-based evaluation/reactivation cycle, and the possibility of translating the resulting rule system into a recurrent CILP-style network. The change is in what is carried across time. Instead of carrying only truth registers for subformulas of the original input formula, the repaired monitor carries residual formulas obtained by progression \cite{emerson90,bacchus&kabanza98}. The monitor still uses formula registers, and these registers are still associated with syntactic formulas; however, the relevant formulas are now taken from the residual closure of the input formula, not only from its original parse tree.
 
@@ -347,45 +351,47 @@ where $\mathsf{nf}$ is a semantics-preserving Boolean normalization discussed be
 %\textsc{undecided} longer than necessary.
 
 
-As in the original system, evaluating a formula at a time point is a bottom-up computation over a parse tree, with the only difference that here we consider the subformulas of the residual instead of $\varphi$. In detail, the RuleRunner state $S_t$ at time $t$ holds the observations of $\sigma_t$, the active rules $R[\psi]$, and the truth evaluations $[\psi]V$ for $\psi\in sub(\rho_t)\cup\{\rho_t\}$. What is carried across time is the residual alone. Note that the undecided subformulas $[\psi]?$ of $\rho_t$ are not reactivated as before, but flushed as every other truth evaluation: their pending contribution is already recorded in $\rho_{t+1}$.
+As in the original system, the evaluation phase is a bottom-up computation over a parse tree, now over $\psi\in sub(\rho_t)\cup\{\rho_t\}$ instead of $sub(\varphi)$. Its role is to decide whether the trace would satisfy $\varphi$ if it ended at time $t$: each $\psi$ is evaluated on $\sigma_t$ as if $t$ were the last time step, i.e., with the END semantics of the original RuleRunner ($X\psi$ is false, $W\psi$ is true, and $\psi_1U\psi_2$ and $\psi_1R\psi_2$ reduce to $\psi_2$). If the trace ends at $t$, the monitor returns \textsc{satisfy} iff $\rho_t$ evaluates to true, and \textsc{violate} otherwise; on the empty trace, it returns \textsc{satisfy} iff $\varepsilon\models\varphi$. The truth evaluations are then flushed: unlike in the original construction, undecided subformulas are not reactivated, since their pending contribution is already recorded in $\rho_{t+1}$. What is carried across time is the residual alone.
 
 The residual is carried not as a monolithic formula but in \emph{factored} form, as the set of its top-level conjuncts:
 \[
-\Sigma_t = \mathsf{split}_\wedge(\rho_t)
+\mathcal S_t = \mathsf{split}_\wedge(\rho_t)
 \]
 where $\mathsf{split}_\wedge(\top)=\emptyset$, $\mathsf{split}_\wedge(\chi_1\land\chi_2) = \mathsf{split}_\wedge(\chi_1)\cup\mathsf{split}_\wedge(\chi_2)$, and any formula whose top-level operator is not a conjunction is kept as a single element.
-We call \emph{roots} of a residual the elements in $\Sigma_t$.
+We call \emph{roots} of a residual the elements in $\mathcal S_t$.
 %
-Since progression distributes over conjunction, the elements of $\Sigma_t$ can be progressed independently and the results re-collected if needed; the conjunction of the collected roots is equivalent to $\rho_{t+1}$ above.
+Since progression distributes over conjunction, the elements of $\mathcal S_t$ can be progressed independently and the results re-collected if needed; the conjunction of the collected roots is equivalent to $\rho_{t+1}$ above.
 %
 The factorization reduces the size of the recurrent state. If we carry the whole residual, the monitor needs one register per reachable residual, i.e., a one-hot vector over $cl(\varphi)$. Let $\mathcal R_\varphi=\bigcup_{\rho\in cl(\varphi)}\mathsf{split}_\wedge(\rho)$ be the residual-root vocabulary. Carrying conjuncts instead gives a \emph{multi-hot} vector over $\mathcal R_\varphi$, and the gap can be exponential. For $\varphi = F a_1 \land \cdots \land F a_n$, the reachable residuals are all subsets of still-pending conjuncts, so $|cl(\varphi)| = 2^n$, whereas $|\mathcal R_\varphi|=n$. Note that this saving concerns the recurrent state only: exact early verdicts still require the reachable sets of roots to be classified, as discussed below.
 
-To summarize, the RuleRunner two-phase schema is repaired as follows:
+To summarize, a time step of the repaired RuleRunner consists of the two original phases followed by a verdict readout:
 
 \begin{enumerate}
     \item \textbf{Evaluation.}
-    The current roots and observation determine the guarded progression update. A root-local realization evaluates each active root separately; an aggregate realization recognizes the current reachable root set and observation jointly. Both compute the same residual semantics.
+    Every subformula of the active roots is evaluated bottom-up on $\sigma_t$ under the end-of-trace semantics. The conjunction of the root values is the verdict returned if the trace ends at $t$.
     \item \textbf{Reactivation.}
-    Each active root is progressed independently against $\sigma_t$. Each result is normalized and split into top-level conjuncts, and the emitted roots are conjuncted into the next state:
+    Each active root is progressed independently against $\sigma_t$. Each result is normalized and split into top-level conjuncts, and the emitted roots are conjoined into the next state. A root-local realization progresses each active root separately; an aggregate realization recognizes the current reachable root set and observation jointly. Both compute the same successor roots:
     \[
-        \Sigma_{t+1}
-        = \bigcup_{\chi\in\Sigma_t}
+        \mathcal S_{t+1}
+        = \bigcup_{\chi\in\mathcal S_t}
           \mathsf{split}_\wedge\!\left(
              \mathsf{nf}(\mathsf{prog}(\chi,\sigma_t))
           \right),
         \qquad
-        \rho_{t+1}=\bigwedge_{\chi\in\Sigma_{t+1}}\chi.
+        \rho_{t+1}=\bigwedge_{\chi\in\mathcal S_{t+1}}\chi.
     \]
+    \item \textbf{Early verdict.}
+    If $\mathcal S_{t+1}$ is a reachable root set classified as an accepting sink (resp.\ trap), the monitor halts with \textsc{satisfy} (resp.\ \textsc{violate}). This classification is computed at compile time in the eager realization (see below), and it does not feed back into the recurrence.
 \end{enumerate}
 
 \noindent
-Note both phases can operate on the set of roots directly, without the need to reconstruct the residual $\rho_{t+1}$ at every step.
+Note that all three steps operate on the set of roots directly, without the need to reconstruct the residual $\rho_{t+1}$ at every step.
 
-%Note that the reactivation phase is local to each root: the clauses of a root $\chi$ test only $R[\chi]$ and the atoms occurring in $\chi$, and emit $R[\eta]$ for every $\eta\in\mathsf{split}_\wedge(\mathsf{nf}(\mathsf{prog}(\chi,\sigma_t)))$. No clause needs to recognize the whole set $\Sigma_t$, nor to simplify across roots: for example, $\{a,\neg a\}$ already denotes an unsatisfiable conjunction even if it is not rewritten to $\{\bot\}$. The only global component is the verdict readout. To label traps and accepting sinks exactly, the reachable sets of roots are enumerated at compilation time and classified by reachability, as for DFAs (Sec.~\ref{...}). This readout determines the online verdict only, and does not feed back into the recurrence.
+%Note that the reactivation phase is local to each root: the clauses of a root $\chi$ test only $R[\chi]$ and the atoms occurring in $\chi$, and emit $R[\eta]$ for every $\eta\in\mathsf{split}_\wedge(\mathsf{nf}(\mathsf{prog}(\chi,\sigma_t)))$. No clause needs to recognize the whole set $\mathcal S_t$, nor to simplify across roots: for example, $\{a,\neg a\}$ already denotes an unsatisfiable conjunction even if it is not rewritten to $\{\bot\}$. The only global component is the verdict readout. To label traps and accepting sinks exactly, the reachable sets of roots are enumerated at compilation time and classified by reachability, as for DFAs (Sec.~\ref{...}). This readout determines the online verdict only, and does not feed back into the recurrence.
 
-Finally, the normalization $\mathsf{nf}$ is what keeps the construction finite. This is not required for semantic soundness, but, if we don't use it, raw syntax may grow without bound. For instance, repeated failure of $\psi$ in $F\psi$ would produce $\bot\lor F\psi$, then $\bot\lor(\bot\lor F\psi)$, and so on. $\mathsf{nf}$ treats temporal subformulas as opaque atoms and simplifies the Boolean structure (e.g., flattening, removing repetitions, and absorbing $\top$ and $\bot$). It removes the unbounded growth and makes the formula easier to read and interpret; as a side effect, it can also exposes more top-level conjuncts to $\mathsf{split}_\wedge$. Note that this normal form is deliberately syntactic, since it does not perform a semantic equivalence check. Language-equivalent residuals may therefore remain distinct, and $|cl(\varphi)|$ is in general larger than the number of states of the minimal DFA. Residual progression itself remains semantically correct with any semantics-preserving normalization.
+Finally, the normalization $\mathsf{nf}$ is what keeps the construction finite. This is not required for semantic soundness, but, if we don't use it, raw syntax may grow without bound. For instance, repeated failure of $\psi$ in $F\psi$ would produce $\bot\lor F\psi$, then $\bot\lor(\bot\lor F\psi)$, and so on. $\mathsf{nf}$ treats temporal subformulas as opaque atoms and simplifies the Boolean structure (e.g., flattening, removing repetitions, and absorbing $\top$ and $\bot$). It removes the unbounded growth and makes the formula easier to read and interpret; as a side effect, it can also expose more top-level conjuncts to $\mathsf{split}_\wedge$. Note that this normal form is deliberately syntactic, since it does not perform a semantic equivalence check. Language-equivalent residuals may therefore remain distinct, and $|cl(\varphi)|$ can be larger than the number of states of the minimal DFA. Residual progression itself remains semantically correct with any semantics-preserving normalization.
 
-Now, we can prove that the repaired construction of RuleRunner is sound and complete.
+The repaired schema admits two realizations, discussed in detail below: an \emph{eager} one, which compiles in advance the rules of every reachable root into a fixed rule system, and a \emph{lazy} one, which progresses only the current residual at run time. For the eager realization, we can prove that the repaired RuleRunner is sound and complete.
 
 \begin{theorem}
 \label{thm:rulerunner-progression-correct}
@@ -397,12 +403,12 @@ Let $\varphi$ be an \ltlf formula. With semantics-preserving progression and a f
 One may wonder whether the new RuleRunner construction comes with a cost. It does, and where the cost is paid depends on how the monitor is realized.
 
 In the \emph{eager} realization, $\mathcal R_\varphi$ and its syntactic closure $sub(\mathcal R_\varphi)=\bigcup_{\chi\in\mathcal R_\varphi}sub(\chi)$ are computed once, and all corresponding evaluation and progression rules are compiled into a fixed finite rule system. Using the CILP translation, we can then map it to a recurrent network like for the original RuleRunner, either as a single flat or a structured network.
-The price is paid mainly in the recurrent state: it has one register per root, i.e. $|\mathcal R_\varphi|$ registers instead of the $|sub(\varphi)|$ of the original construction, and $|\mathcal R_\varphi|$ can be exponential in the worst case. Reactivation rules are also no longer per-operator templates: since $\mathsf{prog}(\chi,\sigma_t)$ depends on the atoms $\calP_\chi$ occurring in $\chi$, the rules of a root encode a guarded transition over valuations of $\calP_\chi$, exactly as the edges of a symbolic automaton do (see\ Sec.~\ref{sec:deepdfa}). Finally, exact early verdicts require deciding $\rho_t\equiv\top$ and $\rho_t\equiv\bot$, and similarly to what happens in automata-based monitors, we can enumarate the reachable sets of roots at compilation time and classifying them by reachability. This is optional: without it the monitor halts when the whole trace is consumed, which is still sound, but may emit a verdict later than necessary.
+The price is paid mainly in the recurrent state: it has one register per root, i.e. $|\mathcal R_\varphi|$ registers instead of the $|sub(\varphi)|$ of the original construction, and $|\mathcal R_\varphi|$ can be exponential in the worst case. Reactivation rules are also no longer per-operator templates: since $\mathsf{prog}(\chi,\sigma_t)$ depends on the atoms $\calP_\chi$ occurring in $\chi$, the rules of a root encode a guarded transition over valuations of $\calP_\chi$, exactly as the edges of a symbolic automaton do (see\ Sec.~\ref{sec:deepdfa}). Finally, exact early verdicts require deciding $\rho_t\equiv\top$ and $\rho_t\equiv\bot$, and similarly to what happens in automata-based monitors, we can enumerate the reachable sets of roots at compilation time and classify them by reachability. This is optional: without it the monitor halts when the whole trace is consumed, which is still sound, but may emit a verdict later than necessary.
 
 In the \emph{lazy} realization, only the current residual is progressed against
 the observation, without enumerating all valuations or reachable root sets. 
 The cost per time step is therefore linear in the size of $\rho_t$, which, however, can be larger than $\varphi$.
-What we loose here is that we cannot encode the monitor as a fixed recurrent network, since the rule set is no longer fixed, but dynamically generated. Instead, we can use a sequence of distinct feedforward neural networks, one per time step. This means that cross-trace batching is lost, since traces in a batch hold different residuals and share no weight matrix.
+What we lose here is that we cannot encode the monitor as a fixed recurrent network, since the rule set is no longer fixed, but dynamically generated. Instead, we can use a sequence of distinct feedforward neural networks, one per time step. This means that cross-trace batching is lost, since traces in a batch hold different residuals and share no weight matrix.
 
 
 \paragraph{The counterexample revisited.}
@@ -419,8 +425,8 @@ $}
 \]
 
 \noindent
-For trace $\boldsymbol{\sigma}_A$, the residual $(b\land F\top)\lor F(a \land Xb)$ appears after the first time step. The marker $F\top$ records that the pending $b$ obligation requires another cell. At the second time step, $b$ is false, so the disjunct disappears and the residual becomes $F(a \land Xb)$ again. After the last time step the same eventuality remains, and it is false on the empty suffix. Hence the verdict is \textsc{violate}, as expected.
+For trace $\boldsymbol{\sigma}_A$, the residual $(b\land F\top)\lor F(a \land Xb)$ appears after the first time step. The marker $F\top$ records that the pending $b$ obligation requires another time step. At the second time step, $b$ is false, so the disjunct disappears and the residual becomes $F(a \land Xb)$ again. After the last time step the same eventuality remains, and it is false on the empty suffix. Hence the verdict is \textsc{violate}, as expected.
 %
-For trace $\boldsymbol{\sigma}_B$, the residual $(b\land F\top)\lor F(a \land Xb)$ appears one step later, immediately before the time step containing $b$. At the last time step, $b$ holds and $F\top$ progresses to true because that cell exists. Hence the residual becomes $\top$ and the verdict is \textsc{satisfy}.
+For trace $\boldsymbol{\sigma}_B$, the residual $(b\land F\top)\lor F(a \land Xb)$ appears one step later, immediately before the time step containing $b$. At the last time step, $b$ holds and $F\top$ progresses to true because that time step exists. Hence the residual becomes $\top$ and the verdict is \textsc{satisfy}.
 
-This is exactly the information lost by the original construction. The repaired monitor does not try to store two incompatible truth evaluations in the single register $[Xb]$. Instead, it stores the residual formula $(b\land F\top)\lor F(a\land Xb)$, and it occurs at different time points in the two traces.
+This is exactly the information lost by the original construction. The repaired monitor does not try to store two incompatible truth evaluations in the single register $[Xb]$. Instead, it stores the residual formula $(b\land F\top)\lor F(a\land Xb)$, and it occurs at different time steps in the two traces.

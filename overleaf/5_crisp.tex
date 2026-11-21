@@ -11,12 +11,12 @@ The evaluated constructions have different structural costs and semantic admissi
 \begin{itemize}
     \item \textbf{Symbolic DFA: state-space blow-up.} The \ltlf-to-DFA translation is doubly exponential in the worst case, so the compiled automaton (and hence the compile-time cost and memory) can explode.
     \item \textbf{DeepDFA: explicit transition cost.} The transition tensor is indexed by the full alphabet $2^{|\calP|}$. A factored backend can replace that unconditional tensor by disjoint guard cubes, which is often compact but remains exponential in the worst case, and the evaluated dense and factored backends retain a dense $|Q|^2$ matrix update (see Section~\ref{sec:deepdfa-alphabet}).
-    \item \textbf{RuleRunner: temporal-instance conflation.} The one-register-per-subformula state can merge evaluations of the same subformula originating at different temporal offsets, so it can return wrong verdicts (Section~\ref{sec:rulerunner-arch}). Bounded-future instances admit a fixed pipeline repair (Section~\ref{sec:rulerunner-bounded}), and full \ltlf completeness is recovered through the residual vocabulary of progression (Section~\ref{sec:rulerunner-progression}).
+    \item \textbf{RuleRunner: shared-register conflation.} The one-register-per-subformula state can merge evaluations of the same subformula originating at different temporal offsets, so it can return wrong verdicts (Section~\ref{sec:rulerunner-limitation}). Bounded-future instances admit a fixed pipeline repair (Section~\ref{sec:rulerunner-bounded}), and full \ltlf completeness is recovered through the residual vocabulary of progression (Section~\ref{sec:rulerunner-progression}). The repairs are not free of blow-up: the exact-online bounded readout enumerates composite states whose buffer alone has up to $2^{|\calP|H}$ contents, and the progression root vocabulary $\mathcal R_\varphi$, as well as the reachable root sets classified for exact early verdicts, can be exponential in the worst case.
 \end{itemize}
 %
 Note that the state-space blow-up is not exclusive to the symbolic paradigm: DeepDFA is compiled from the \emph{same} minimal DFA, so it inherits $|Q|$, and suffers the same doubly-exponential worst case.
 
-The three RuleRunner constructions should not be seen as competing alternatives; instead, they provide a routing order based on semantic admission. Try the original construction when exact certification establishes language equivalence and prefix soundness; otherwise try the bounded-event construction with a certified skeleton, and use progression for the remaining formulas. The grammars $\F_{RR}$ and $\F_{BE}$ give sufficient conditions, while certification can admit formulas outside them. Note that this order is not a monotone cost hierarchy, since each construction contributes different costs. For instance, the persistent tensor counts in Section~\ref{sec:exp-representation} include cases where progression is smaller than bounded monitoring. Figure~\ref{fig:ladder} summarizes admission routing, not an automatic selection of the fastest or smallest monitor.
+The three RuleRunner constructions should not be seen as competing alternatives; instead, they provide a routing order based on semantic admission. Try the original construction when exact certification establishes language equivalence and prefix soundness; otherwise try the bounded-event construction with a certified skeleton, and use progression for the remaining formulas. The grammars $\F_{RR}$ and $\F_{BE}$ give sufficient conditions, while certification can admit formulas outside them. Note that this order is not a monotone cost hierarchy, since each construction contributes different costs. For instance, progression allocates smaller persistent tensors than bounded monitoring on every formula admitted by both (Table~\ref{tab:cost-repairs}). Figure~\ref{fig:ladder} summarizes admission routing, not an automatic selection of the fastest or smallest monitor.
 
 \begin{figure}[t]
 \centering
@@ -24,14 +24,14 @@ The three RuleRunner constructions should not be seen as competing alternatives;
                     rung/.append style={font=\scriptsize},
                     autorung/.append style={font=\scriptsize}]
   \node[font=\small] (phi) {$\varphi$};
-  \node[rung, right=of phi]  (rr) {Original\\RuleRunner};
+  \node[rung, right=8mm of phi]  (rr) {Original\\RuleRunner};
   \node[rung, right=of rr]   (be) {Bounded-event\\RuleRunner};
-  \node[rung, right=of be]   (pr) {Progression\\RuleRunner};
+  \node[rung, right=21mm of be]   (pr) {Progression\\RuleRunner};
   \node[right=of pr, font=\scriptsize, align=center] (out) {complete\\ \ltlf monitor};
 
   \draw[flow] (phi) -- (rr);
-  \draw[flow] (rr) -- node[gate, above] {$\varphi\notin\F_{RR}$} (be);
-  \draw[flow] (be) -- node[gate, above] {$\varphi\notin\F_{BE}$} (pr);
+  \draw[flow] (rr) -- node[gate, above] {$\varphi\notin\C_{RR}$} (be);
+  \draw[flow] (be) -- node[gate, above] {$\mathsf{sk}(\varphi)\notin\C_{RR}$} (pr);
   \draw[flow] (pr) -- (out);
 
   \node[autorung, below=8mm of be, text width=46mm]
@@ -39,7 +39,7 @@ The three RuleRunner constructions should not be seen as competing alternatives;
   \draw[flow, dashed] (phi) |- (dfa);
   \draw[flow, dashed] (dfa) -| (out);
 \end{tikzpicture}
-\caption{The construction ladder. A formula enters at the cheapest rung; a failed admission test moves it up.}
+\caption{The construction ladder. A formula enters at the original construction, and a failed admission test moves it to the next rung. The order reflects semantic admission, not increasing cost or decreasing speed.}
 \label{fig:ladder}
 \end{figure}
 
@@ -107,7 +107,7 @@ subformulas of $\varphi$. \\
 certification against a DFA is an offline admission cost. \\
 \end{tabular}}
 
-\caption{Properties of the crisp RuleRunner implementations and automata baseline. ``Fixed network'' means the compiled monitor is a single recurrent network with weights independent of the trace, which is what makes cross-trace batching possible; ``syntax-indexed'' means a register of the recurrent state names the subformula whose obligation it carries, so a verdict exhibits a witness.}
+\caption{Properties of the crisp RuleRunner implementations and automata baseline. ``Fixed network'' means the compiled monitor is a single recurrent network with weights independent of the trace, which is what makes cross-trace batching possible; ``syntax-indexed'' means a register of the recurrent state names the subformula whose obligation it carries.}
 \label{tab:capability}
 \end{table}
 
@@ -123,7 +123,12 @@ already issue. We examine this delay on four formulas by enumerating all traces 
 %
 For each trace, let $d_A$ and $d_M$ be the first observation indices
 at which the reference DFA and the bounded-event monitor issue a
-definite verdict. We measure the delay as $\ell=d_M-d_A$. The measure therefore includes a separate finalization step and does not directly express elapsed time.
+definite verdict, where observations are indexed $0,\ldots,L-1$ and the end-of-trace verdict is assigned index $L$ when no earlier verdict exists. We measure the delay as $\ell=d_M-d_A$. The measure therefore includes the finalization step and counts indices, not elapsed time.
+%
+The results show that, for $F(a\land Xb)$, every decision matches the reference DFA on the enumerated traces, while for the other formulas some decisions are delayed.
+The largest discrepancy occurs for $G(Xa)$. As discussed in Section~\ref{sec:rulerunner-bounded}, Strong Next makes this formula unsatisfiable on every non-empty finite trace. The reference DFA rejects after the first observation, while the bounded monitor can remain undecided until the trace ends. 
+As expected, the exact-online correction eliminates delayed decisions
+on every enumerated trace.
 
 \begin{table}[t]
 \centering\small
@@ -144,62 +149,231 @@ $H$ is the event horizon.}
 \label{tab:rq2-delay}
 \end{table}
 
-The results show that, for $F(a\land Xb)$, every decision matches the reference DFA on the enumerated traces, while for the other formulas some decisions are delayed.
-The largest discrepancy occurs for $G(Xa)$. As discussed in Section~\ref{sec:rulerunner-bounded}, Strong Next makes this formula undecided on every non-empty finite trace. The reference DFA rejects after the first observation, while the bounded monitor can remain undecided until the trace ends. 
-As expected, the exact-online correction eliminates delayed decisions
-on every enumerated trace.
+\subsection{Computational Costs}
+\label{sec:crisp-costs}
 
-\paragraph{Representation Counts and the Price of Exact Timing.}
-RQ1 also records the minimal DFA state count $|Q|$, the progression-root
-vocabulary $|\mathcal R_\varphi|$, the reachable aggregate progression states,
-and the reachable composite states classified by the bounded exact-online
-head (Table~\ref{tab:rq1-details}). These count different objects.
-A small root vocabulary does not bound the aggregate graph, rule count,
-or allocated tensor storage. Likewise, the composite-state count is the
-graph explored for the head, not the number of hidden readout units: the
-implementation emits rules for definite labels only.
+\paragraph{Setup.}
+All measurements are taken on CPU (Intel Core i7-12700H under WSL2), with Torch 2.6.0 and \texttt{ltlf2dfa} 1.0.2, using MONA 1.4-18 for DFA compilation. Each workload is executed by five fresh worker processes with matched trace seeds, and we report medians, with 95\% percentile-bootstrap intervals over workers where relevant.
+%
+We measure construction and execution separately. Construction (native compilation) includes DFA synthesis for the symbolic and DeepDFA monitors. Execution covers complete traces or batches processed by an already-constructed monitor, from input decoding to verdict. Combining the two aspects, we estimate the total native cost of processing $K$ complete batches of size $b$ with a monitor $M$ as
+\(
+C_M+K\,T_M(b),
+\)
+where $C_M$ is the construction time of $M$ and $T_M(b)$ its execution time per batch.
+\textcolor{red}{TODO: rerun all cost experiments under one protocol (same $L$, batch sizes, input format, Python version, and threads). Currently: repairs $L=32$, $b=1,64$; streaming $L=32$; automata comparison $L=64$, $b=1,32,128$ (deployment $b=1,64$), Python 3.10, 10 threads; compactness $L=32$, $b=4$, 1 thread. The same monitor on the same formula has different construction times in Tables~\ref{tab:cost-repairs} and~\ref{tab:cpu-automata} (e.g., O: 42.5 vs 57.5\,ms).}
 
-For admitted formulas the bounded head graph contains between 3 and 33 states.
-For $a\,U\,(b\land Xc)$ it has 33 states, versus 5 minimal DFA states;
-for $G(Xa)$ the counts are 5 and 2. The graph includes the delayed buffer
-and skeleton state and is not minimized as a language recognizer. Its size
-is a measured cost of this construction, not evidence of an unavoidable
-lower bound for exact timing.
+\paragraph{The cost of the repairs.}
+We compare the flat implementations of the RuleRunner constructions on seven formulas. Each construction is run on the formulas it admits, on traces of length $L=32$ drawn from a uniform Bernoulli distribution, with batch sizes $b=1$ and $b=64$ and early termination disabled. %Bounded construction uses cached skeleton certificates, whose offline generation takes 83--86\,ms per formula.
+%
+Table~\ref{tab:cost-repairs} shows that the repairs do not form a uniform cost hierarchy. Where the original construction is admitted, bounded monitoring pays for its buffer and derived-trace circuit with about twice the construction time and a 3--5$\times$ slowdown in batch execution, while the exact-online readout only adds construction time and storage. Progression, instead, is built in about the same time as the original construction and has the lowest execution time on every formula, despite supporting all of \ltlf. It also allocates smaller persistent tensors than bounded monitoring on every formula admitted by both.
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{Bounded, flat} & Progression \\
-\cmidrule(lr){2-3}
-Formula & Default & Exact head & Flat, eager \\
+& & Construction & \multicolumn{2}{c}{Execution} & Storage \\
+\cmidrule(lr){4-5}
+Formula & Monitor & (ms) & $b=1$ (ms/trace) & $b=64$ ($\mu$s/trace) & (bytes) \\
 \midrule
-\inputtablerows{generated/rq2_storage_rows.tex}
+$X(Xa)$ & O & 40.0 & 4.57 & 96.4 & --- \\
+ & B & 88.4 & 4.88 & 502.8 & 640 \\
+ & B+ & 111.5 & 4.88 & 493.5 & 1\,340 \\
+ & P & 44.8 & 2.52 & 54.6 & 552 \\
+\midrule
+$F((a\land b)\lor((a\land c)\lor(a\land d)))$ & O & 42.5 & 4.75 & 271.9 & --- \\
+ & B & 89.7 & 5.43 & 885.6 & 2\,916 \\
+ & B+ & 109.5 & 5.28 & 852.8 & 3\,196 \\
+ & P & 44.7 & 2.46 & 68.8 & 704 \\
+\midrule
+$F(a\land Xb)$ & B & 88.2 & 5.39 & 557.8 & 1\,308 \\
+ & B+ & 109.9 & 5.54 & 554.7 & 1\,836 \\
+ & P & 45.9 & 2.67 & 61.9 & 396 \\
+\midrule
+$(Xa)\land X(Xa)$ & B & 89.0 & 5.18 & 633.0 & 2\,200 \\
+ & B+ & 108.5 & 5.00 & 656.5 & 3\,212 \\
+ & P & 46.8 & 2.51 & 55.4 & 552 \\
+\midrule
+$G(Xa)$ & B & 91.4 & 5.21 & 506.9 & 961 \\
+ & B+ & 109.1 & 5.11 & 505.0 & 1\,949 \\
+ & P & 45.8 & 2.90 & 58.4 & 320 \\
+\midrule
+$a\,U\,(b\land Xc)$ & B & 90.5 & 5.34 & 621.6 & 5\,366 \\
+ & B+ & 118.7 & 5.08 & 610.8 & 13\,154 \\
+ & P & 46.7 & 2.47 & 64.2 & 1\,432 \\
+\midrule
+$G(a\to Fb)$ & P & 44.2 & 2.45 & 59.3 & 356 \\
 \bottomrule
 \end{tabular}
-\caption{Persistent allocated tensor bytes from RQ2. Each entry agrees across
-five compilation records. Dashes denote rejected bounded skeletons.
-The four-atom eventuality is the IJCNN control.}
-\label{tab:rq2-storage}
+\caption{Construction and execution costs of the flat RuleRunner implementations (medians over five workers). O: original; B: bounded default; B+: bounded with exact-online readout; P: eager progression. Missing combinations fail admission. Storage counts the persistent tensor bytes (compiled network tensors and retained state and buffer tensors).} %Batch execution returns final verdicts only, so B+ stores the exact-online readout without evaluating it.}
+\label{tab:cost-repairs}
 \end{table}
 
-Table~\ref{tab:rq2-storage} quantifies the storage added by exact timing in
-the evaluated flat implementations. For $a\,U\,(b\land Xc)$ the count rises
-from 5\,366 to 13\,154 bytes; progression uses 1\,432 bytes. These are bytes
-of persistent tensor storage, including compiled network tensors and retained
-state/buffer tensors. They exclude Python graph objects, host process memory,
-temporary batch tensors, and compilation peaks. They therefore support a
-representation comparison, not a total-memory claim. In particular, a more
-general semantic construction need not have larger tensors on each formula:
-the proposed routing order is not a measured cost hierarchy.
+% \paragraph{Exact timing in streaming execution.}
+% Since batch execution returns final verdicts only, it never evaluates the exact-online readout. To measure the price and the benefit of exact timing, we run the six bounded-admitted formulas in streaming mode: each of five workers processes 16 paired traces of length 32, feeding the monitor one observation at a time until a definite verdict, and finalizing at the end of the trace if needed. 
+% %We also time the readout alone on saved pipeline states. 
+% Every exact-online decision matches the reference DFA, and both readouts return the same final verdicts.
+% %
+% Table~\ref{tab:streaming} shows both sides of the tradeoff. When the two readouts consume the same observations, the exact readout only adds work, e.g., on $X(Xa)$, the streaming time rises from 0.32 to 0.56\,ms per trace. When it decides earlier, the saved observations can outweigh this cost: on random traces for $G(Xa)$, the time falls from 0.53 to 0.21\,ms, and on the directed all-$a$ workload, where the default readout consumes all 32 observations and the exact one stops after the first, from 8.28 to 0.21\,ms. 
+% %Note that $G(Xa)$ is unsatisfiable, so this compares two bounded implementations and says nothing about symbolic DFA or about typical application traces. 
+% Evaluating the readout alone costs between 57 and 85\,$\mu$s per state. Exact timing also has a storage price, since storage grows from 5\,366 to 13\,154 bytes (Table~\ref{tab:cost-repairs}).
+% %on the admitted formulas of the semantic corpus, the readout is compiled from a composite graph of 3 to 33 states. For $a\,U\,(b\land Xc)$, this graph has 33 states against 5 minimal DFA states, and storage grows from 5\,366 to 13\,154 bytes (Table~\ref{tab:cost-repairs}). %Since the graph includes the buffer and skeleton state and is not minimized, its size is a cost of this construction, not a lower bound for exact timing.
+%
+% \begin{table}[t]
+% \centering\small
+% \setlength{\tabcolsep}{4pt}
+% \begin{tabular}{@{}lrrrr@{}}
+% \toprule
+% & \multicolumn{2}{c}{Streaming (ms/trace)} & Readout & Observations/trace \\
+% \cmidrule(lr){2-3}
+% Formula & Default & Exact & ($\mu$s/state) & default/exact \\
+% \midrule
+% $X(Xa)$ & 0.32 & 0.56 & 56.9 & 3.00/3.00 \\
+% $F((a\land b)\lor((a\land c)\lor(a\land d)))$ & 0.65 & 0.82 & 57.2 & 2.12/2.12 \\
+% $F(a\land Xb)$ & 0.96 & 1.53 & 68.9 & 4.31/4.31 \\
+% $(Xa)\land X(Xa)$ & 0.34 & 0.45 & 57.3 & 3.00/2.50 \\
+% $a\,U\,(b\land Xc)$ & 0.57 & 1.02 & 85.1 & 2.75/2.38 \\
+% $G(Xa)$ & 0.53 & 0.21 & 66.4 & 2.94/1.00 \\
+% $G(Xa)$, all $a$ & 8.28 & 0.21 & 70.1 & 32.00/1.00 \\
+% \bottomrule
+% \end{tabular}
+% \caption{Streaming execution of bounded monitoring with the default and the exact-online readout (medians over five workers).}
+% %Traces are uniform Bernoulli with probability $0.5$, except for the directed all-$a$ workload on $G(Xa)$. Observation counts exclude finalization. Readout times are measured in isolation and are not incremental estimates of the streaming overhead.}
+% \label{tab:streaming}
+% \end{table}
+% End of your old text.
 
-As an automata reference, the existing RQ3 family $F(a\land X^k b)$ has
-$|Q|=2^k+1$ at $k=2,4,6,8,10$. Its two atoms keep the alphabet fixed, exposing
-state growth rather than alphabet growth. The dense float32 transition tensor
-uses $4\cdot 2^2\cdot |Q|^2$ bytes, reaching 16\,810\,000 bytes at $k=10$;
-the stored factored cube tensors use 61\,464 bytes at that point
-(Table~\ref{tab:rq3-states}). The evaluated factored backend still constructs
-dense $|Q|\times|Q|$ transition matrices during execution. These persistent
-counts neither establish its peak execution memory nor compare RuleRunner on
-this family: that RQ3 panel contains symbolic DFA and DeepDFA only.
+\paragraph{Exact timing in streaming execution.}
+Bounded monitoring can emit its verdicts in two ways. By default (B), the verdict is that of the skeleton, which can come later than the verdict of the minimal DFA. With exact-online extrapolation (B+), an additional classifier labels the whole state of the pipeline, i.e., skeleton, buffer, and flags, and emits a verdict as soon as the minimal DFA does (Theorem~\ref{thm:rulerunner-bounded-online}). Since batch execution returns final verdicts only, it cannot show this difference. We therefore run the six formulas admitted by bounded monitoring in streaming mode: each of five runs feeds the same 16 traces of length 32 to both configurations, one observation at a time, until a definite verdict or the end of the trace. Every B+ verdict matches the reference DFA, and B and B+ return the same final verdicts.
+
+Table~\ref{tab:streaming} shows that exact timing pays off only when it decides earlier. When both configurations read the same number of observations, B+ only adds the cost of its classifier, e.g., from 0.32 to 0.56\,ms per trace on $X(Xa)$. When B+ decides earlier, the saved observations outweigh this cost. Since $G(Xa)$ is unsatisfiable, B+ rejects every trace after the first observation, whereas B waits for an observation without $a$. On random traces, the time falls from 0.53 to 0.21\,ms; on $\{a\}^{32}$, where B can only reject at the end of the trace, it falls from 8.28 to 0.21\,ms. Exact timing also has a storage price: on $a\,U\,(b\land Xc)$, the persistent tensors grow from 5\,366 to 13\,154 bytes (Table~\ref{tab:cost-repairs}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Observations/trace} & \multicolumn{2}{c}{Time (ms/trace)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Formula & B & B+ & B & B+ \\
+\midrule
+$X(Xa)$ & 3.00 & 3.00 & 0.32 & 0.56 \\
+$F((a\land b)\lor((a\land c)\lor(a\land d)))$ & 2.12 & 2.12 & 0.65 & 0.82 \\
+$F(a\land Xb)$ & 4.31 & 4.31 & 0.96 & 1.53 \\
+$(Xa)\land X(Xa)$ & 3.00 & 2.50 & 0.34 & 0.45 \\
+$a\,U\,(b\land Xc)$ & 2.75 & 2.38 & 0.57 & 1.02 \\
+$G(Xa)$ & 2.94 & 1.00 & 0.53 & 0.21 \\
+$G(Xa)$ on $\{a\}^{32}$ & 32.00 & 1.00 & 8.28 & 0.21 \\
+\bottomrule
+\end{tabular}
+\caption{Streaming execution of bounded monitoring with default (B) and exact-online (B+) verdicts: observations read before a definite verdict and time per trace (medians over five runs). Traces are drawn from a uniform Bernoulli distribution, except in the last row, where every observation is $\{a\}$.}
+\label{tab:streaming}
+\end{table}
+
+%Note that, in general, an early verdict does not imply that a tensor batch stops computing. In the evaluated RuleRunner and DeepDFA batch implementations, decided traces are masked but still processed, and the bounded pipeline evaluates the derived windows of the whole batch before monitoring the skeleton. The symbolic monitor, instead, stops the walk of each decided trace. On 64 traces of length 64, i.e., 4\,096 offered time steps, the symbolic DFA processes 64 time steps for $a$ (1.6\%), 192 for $X(Xa)$ (4.7\%), and 2\,773 for IJCNN-4 (67.7\%), whereas every tensor configuration processes all of them. These are implementation-level counts, not an intrinsic limitation of neural monitoring, but they show that a speed comparison must distinguish when a verdict becomes available from how much work is actually done.
+
+%To isolate the effect of the formula structure, we compare balanced and left-deep forms of the IJCNN family $F\bigl(\bigvee_{i=1}^{n-1}(a_0\land a_i)\bigr)$ \cite{perotti2014neural} with $n=4,8,16,32$ atoms. With the original flat encoding at $B=64$ and $n=32$, the left-deep form is $2.31\times$ slower [1.94, 3.37], whereas with the structured encoding it is only $1.08\times$ slower [0.80, 1.27]. This is consistent with more fixpoint iterations on a deeper dependency chain, which the bottom-up sweep of the structured encoding avoids. Since the structured encoding pays for many small module calls, this is not an overall advantage, but it shows that formula depth alone is an incomplete predictor of runtime.
+
+% \paragraph{Comparison with automata-based monitors.}
+% We compare seven configurations, i.e., symbolic DFA, dense and cube-factored DeepDFA, and the four flat RuleRunner variants, on $a$, $X(Xa)$, and IJCNN-4 with $L=64$. In \emph{capacity} mode, every time step is executed, at $B=1,32,128$; in \emph{deployment} mode, early termination is enabled, at $B=1,64$, on traces stratified to include early, late, and end-of-trace verdicts. Inputs are given as Boolean arrays, and, in capacity mode, also as predecoded observations, for a total of 24 matched workloads. Table~\ref{tab:cpu-automata} and Figure~\ref{fig:rulerunner-cpu-costs} report the results on IJCNN-4.
+%
+% \begin{table}[t]
+% \centering\small
+% \setlength{\tabcolsep}{4pt}
+% \begin{tabular}{@{}lrrrr@{}}
+% \toprule
+% & Construction & \multicolumn{3}{c}{Execution (ms/trace)} \\
+% \cmidrule(lr){3-5}
+% Monitor & (ms) & Capacity $B=1$ & Capacity $B=128$ & Deployment $B=64$ \\
+% \midrule
+% DFA & 114.1 & 0.137 & 0.133 & 0.121 \\
+% D-D & 115.5 & 1.312 & 0.156 & 0.221 \\
+% D-C & 116.8 & 2.401 & 0.170 & 0.240 \\
+% O & 57.5 & 8.347 & 0.430 & 0.882 \\
+% B & 126.4 & 8.925 & 2.478 & 2.108 \\
+% B+ & 159.6 & 9.149 & 2.516 & 2.891 \\
+% P & 57.2 & 4.396 & 0.167 & 0.187 \\
+% \bottomrule
+% \end{tabular}
+% \caption{Construction and execution costs on IJCNN-4 with Boolean-array inputs (medians over five workers). DFA: symbolic DFA; D-D and D-C: dense and cube-factored DeepDFA; other codes as in Table~\ref{tab:cost-repairs}. Construction excludes offline admission.}
+% \label{tab:cpu-automata}
+% \end{table}
+%
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\textwidth]{figures/rulerunner_cpu_costs.pdf}
+% \caption{CPU costs on IJCNN-4 in capacity mode, $L=64$. (a) Construction; (b) execution cost per trace at $B=1,32,128$; (c) estimated construction-inclusive cost over complete batches at $B=128$. Symbolic DFA and DeepDFA include DFA synthesis in (a) and (c). Points are medians, and bars and shaded bands give 95\% worker-bootstrap intervals. Offline admission and process startup are excluded.}
+% \label{fig:rulerunner-cpu-costs}
+% \end{figure}
+% %
+% %Symbolic DFA has the lowest median execution time in all 24 workloads. The gap depends on the workload: on IJCNN-4, original RuleRunner is about $61\times$ slower than symbolic DFA at $B=1$ and $3.2\times$ slower at $B=128$, progression $32\times$ and $1.25\times$, and dense DeepDFA $9.6\times$ and $1.2\times$. Removing input decoding changes the symbolic time at $B=128$ by a factor of 2.24, against 1.95 for dense DeepDFA and 1.38 for original RuleRunner, so the input interface matters, but it does not reverse the ordering. These results hold for the tested implementations and workloads, and are not an impossibility result for tensor implementations in general.
+% %
+%
+% %\paragraph{Construction-inclusive costs.}
+% The execution ranking does not determine the total cost of a short-lived monitor. Original and progression RuleRunner are built in about half the time of symbolic DFA, since they need no DFA synthesis. For one batch of 128 traces of IJCNN-4, the estimated total cost is 131.2\,ms for symbolic DFA, 112.5\,ms for original RuleRunner, and 78.6\,ms for progression RuleRunner. As batches accumulate, the faster execution of symbolic DFA amortizes its construction (Figure~\ref{fig:rulerunner-cpu-costs}c). At $B=128$, original RuleRunner remains cheaper only before 191 traces [167, 213], i.e., for a single complete batch, and progression before 1\,691 traces [1\,285, 2\,010], i.e., for 13 complete batches; at $B=1$, these thresholds fall to about 7 and 13 traces. Bounded monitoring and DeepDFA do not share this cheaper construction. These estimates exclude admission: original RuleRunner requires a justification such as membership in $\F_{RR}$, and bounded certificates are an additional offline cost, whereas progression needs neither certification nor a DFA translation of the original formula.
+%
+% Considering median execution time, construction time, and persistent process memory growth, only symbolic DFA and progression RuleRunner lie on the Pareto front for IJCNN-4 at $B=128$: the former has lower latency, the latter cheaper construction. Overall, no evaluated RuleRunner configuration beats symbolic DFA in steady-state CPU latency, and exact timing saves no work in the current tensor batch implementations. The contribution of the repairs is semantic, with the measured construction, storage, and decision-cost tradeoffs reported above.
+% End of your old text.
+
+\paragraph{Comparison with automata-based monitors.}
+We compare the flat RuleRunner constructions with symbolic DFA (DFA) and with dense and cube-factored DeepDFA (D-D and D-C) on $F((a\land b)\lor((a\land c)\lor(a\land d)))$, which all of them admit. Traces have length $L=64$ and are given as Boolean arrays. We run two modes: in \emph{capacity} mode, early termination is disabled and every time step is executed, with $b=1,32,128$; in \emph{deployment} mode, each trace stops at its first definite verdict, with $b=1,64$, on traces stratified to include early, late, and end-of-trace verdicts. Table~\ref{tab:cpu-automata} and Figure~\ref{fig:rulerunner-cpu-costs} report the results.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Construction (ms) & \multicolumn{3}{c}{Execution (ms/trace)} \\
+\cmidrule(lr){3-5}
+Monitor &  & Cap. ($b=1$) & Cap. ($b=128$) & Depl. ($b=64$) \\
+\midrule
+DFA & 114.1 & 0.137 & 0.133 & 0.121 \\
+D-D & 115.5 & 1.312 & 0.156 & 0.221 \\
+D-C & 116.8 & 2.401 & 0.170 & 0.240 \\
+O & 57.5 & 8.347 & 0.430 & 0.882 \\
+B & 126.4 & 8.925 & 2.478 & 2.108 \\
+B+ & 159.6 & 9.149 & 2.516 & 2.891 \\
+P & 57.2 & 4.396 & 0.167 & 0.187 \\
+\bottomrule
+\end{tabular}
+\caption{Construction and execution costs on $F((a\land b)\lor((a\land c)\lor(a\land d)))$ (medians over five runs).}
+\label{tab:cpu-automata}
+\end{table}
+
+%\begin{figure}[t]
+%\centering
+%\includegraphics[width=\textwidth]{figures/rulerunner_cpu_costs.pdf}
+%\caption{CPU costs on $F((a\land b)\lor((a\land c)\lor(a\land d)))$ in capacity mode. Points are medians, and bars and shaded bands give 95\% worker-bootstrap intervals.}
+%\label{fig:rulerunner-cpu-costs}
+%\end{figure}
+
+%Symbolic DFA has the lowest execution time in every mode and batch size. The gap is large on single traces and shrinks with the batch size: from $b=1$ to $b=128$, the original construction goes from $61\times$ to $3.2\times$ slower than symbolic DFA, progression from $32\times$ to $1.25\times$, and dense DeepDFA from $9.6\times$ to $1.2\times$.
+Symbolic DFA has the lowest execution time in every mode and batch size.
+The execution ranking, however, does not determine the total cost. In particular, the original RuleRunner construction and the progression-based version are built in about half the time of symbolic DFA, since they need no DFA synthesis. For one batch of 128 traces, the estimated total cost is 131.2\,ms for symbolic DFA, 112.5\,ms for the original construction, and 78.6\,ms for progression. As batches accumulate, the faster execution of symbolic DFA amortizes its construction (Figure~\ref{fig:rulerunner-cpu-costs}c): at $b=128$, the original construction remains cheaper only up to 191 traces, i.e., a single batch, and progression up to 1\,691 traces, i.e., 13 batches; at $b=1$, these thresholds fall to about 7 and 13 traces. Bounded monitoring and DeepDFA do not share this cheaper construction.
+
+Considering execution time, construction time, and persistent process memory growth, only symbolic DFA and progression lie on the Pareto front at $b=128$: the former has lower latency, the latter cheaper construction. Overall, no evaluated RuleRunner construction beats symbolic DFA in steady-state CPU latency.
+
+%\paragraph{Workflow specifications.}
+%To test the constructions beyond the targeted corpus, we check 63 declared compositions of workflow constraints and one excerpt of a published university-admission model. Original RuleRunner yields final-language counterexamples on 44 of these 64 specifications when observations are arbitrary sets of propositions, and on 43 when exactly one event occurs at each time step. Bounded monitoring admits 36 specifications, including 16 with counterexamples for the original construction, whose counterexamples are all monitored correctly after the repair. The admission excerpt requires progression, since its skeleton fails bounded admission. These are counts on a constructed corpus, not estimates of prevalence in deployed workflows.
+
+% Your old text:
+% \paragraph{Compactness.}
+% The family $F(a\land X^k b)$ has a fixed two-atom alphabet, but its minimal DFA has $2^k+1$ states. The dense transition tensor of DeepDFA therefore grows to 16.8\,MB at $k=10$, while the stored cube-factored guards take 61\,KB, although the factored backend still builds dense $|Q|\times|Q|$ matrices during execution. Its language can instead be tracked by a buffer of the last $k$ observations and a sticky acceptance bit, as done by the bounded-event construction (with $H=k$) and by symbolic factored monitors. At $k=12$, bounded RuleRunner with the default readout has $40.9\times$ less storage and $107.5\times$ faster construction than the explicit DFA, but $329.5\times$ higher streaming latency (Figure~\ref{fig:followup-compact}). For one call on four traces of length 32, its estimated construction-inclusive cost is 0.135\,s against 8.966\,s for the explicit DFA. However, symbolic factored monitors achieve the same compactness with faster execution: the advantage comes from the factorization, not from neural computation, and the reversal holds against an explicit DFA, not against every symbolic representation.
+%
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\textwidth]{figures/rulerunner_delay_costs.pdf}
+% \caption{CPU costs on $F(a\land X^k b)$, length 32, four predecoded traces per call. (a) Storage; (b) construction; (c) execution; (d) estimated construction-inclusive cost at $k=12$ over complete calls. Shading gives 95\% worker-bootstrap intervals. Bounded construction uses cached admission, and offline certification and process startup are excluded. Curves end at the recorded grid limits ($k\le4$ for the exact-online readout, $k\le6$ for eager progression). Original RuleRunner is excluded because it is incorrect on this family.}
+% \label{fig:followup-compact}
+% \end{figure}
+% End of your old text.
+
+\paragraph{Compactness.}
+The formulas above have small minimal DFAs. The family $F(a\land X^k b)$ shows the opposite case: with only two atoms, its minimal DFA has $2^k+1$ states. The dense transition tensor of DeepDFA therefore grows to 16.8\,MB at $k=10$, against 61\,KB for the stored cube-factored guards, although the factored backend still builds dense $|Q|\times|Q|$ matrices during execution. Bounded monitoring, instead, tracks this language with a buffer of the last $k$ observations ($H=k$) and a sticky acceptance bit. We run it in streaming mode on calls of $b=4$ predecoded traces of length $L=32$. At $k=12$, compared with symbolic DFA, B needs $40.9\times$ less storage and $107.5\times$ less construction time, but has $329.5\times$ higher latency; for one call, its construction-inclusive cost is 0.135\,s against 8.966\,s (Figure~\ref{fig:followup-compact}). %This advantage comes from the factorization, not from neural computation: a symbolic monitor with the same buffer achieves the same compactness with faster execution.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/rulerunner_delay_costs.pdf}
+\caption{CPU costs on $F(a\land X^k b)$, with calls of $b=4$ predecoded traces of length $L=32$. Shading gives 95\% worker-bootstrap intervals. Curves end at the recorded grid limits ($k\le4$ for B+, $k\le6$ for P). O is excluded because it is incorrect on this family.}
+\label{fig:followup-compact}
+\end{figure}
