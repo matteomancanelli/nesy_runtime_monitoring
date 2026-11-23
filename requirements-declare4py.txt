@@ -1,0 +1,2 @@
+# Declare4Py, isolated: used only to mine Declare models for experiments/winkler_pm.
+declare4py==2.2.0

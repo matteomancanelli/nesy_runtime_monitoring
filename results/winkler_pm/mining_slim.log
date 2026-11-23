@@ -1,0 +1,20 @@
+data/winkler_pm/raw/bpic2020_travel_permit_data/PermitLog.xes.gz: 7065 traces, 86581 events -> data/winkler_pm/slim/bpic2020_travel_permit_data.xes.gz
+data/winkler_pm/slim/bpic2020_travel_permit_data.xes.gz s=0.2: 7065 traces, 55 constraints, parse 1.8s mine 4.9s
+Computing discovery ...
+data/winkler_pm/slim/bpic2020_travel_permit_data.xes.gz s=0.8: 7065 traces, 55 constraints, parse 1.8s mine 4.5s
+{"log": "bpic2020_travel_permit_data", "status_rc": 0, "wall_s": 11, "input": "slim"}
+data/winkler_pm/raw/bpic2017_loan/BPI Challenge 2017.xes.gz: 31509 traces, 1202267 events -> data/winkler_pm/slim/bpic2017_loan.xes.gz
+data/winkler_pm/slim/bpic2017_loan.xes.gz s=0.2: 31509 traces, 523 constraints, parse 27.1s mine 397.3s
+Computing discovery ...
+data/winkler_pm/slim/bpic2017_loan.xes.gz s=0.8: 31509 traces, 478 constraints, parse 27.1s mine 332.2s
+{"log": "bpic2017_loan", "status_rc": 0, "wall_s": 716, "input": "slim"}
+data/winkler_pm/raw/bpic2018_cap/BPI Challenge 2018.xes.gz: 43809 traces, 2514266 events -> data/winkler_pm/slim/bpic2018_cap.xes.gz
+data/winkler_pm/slim/bpic2018_cap.xes.gz s=0.2: 43809 traces, 616 constraints, parse 53.2s mine 1452.3s
+Computing discovery ...
+data/winkler_pm/slim/bpic2018_cap.xes.gz s=0.8: 43809 traces, 534 constraints, parse 53.2s mine 1197.7s
+{"log": "bpic2018_cap", "status_rc": 0, "wall_s": 2552, "input": "slim"}
+data/winkler_pm/raw/bpic2019_purchase/BPI_Challenge_2019.xes: 251734 traces, 1595923 events -> data/winkler_pm/slim/bpic2019_purchase.xes.gz
+data/winkler_pm/slim/bpic2019_purchase.xes.gz s=0.2: 251734 traces, 25 constraints, parse 36.4s mine 72.1s
+Computing discovery ...
+data/winkler_pm/slim/bpic2019_purchase.xes.gz s=0.8: 251734 traces, 20 constraints, parse 36.4s mine 69.2s
+{"log": "bpic2019_purchase", "status_rc": 0, "wall_s": 168, "input": "slim"}

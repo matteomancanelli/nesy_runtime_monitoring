@@ -1,0 +1,91 @@
+{
+  "seeds": [
+    10
+  ],
+  "sizes": [
+    4,
+    8,
+    16
+  ],
+  "label_rates": [
+    0.0,
+    0.2
+  ],
+  "channels": [
+    "clean",
+    "fixed_20",
+    "gaussian_moderate",
+    "gaussian_high"
+  ],
+  "jobs": 1,
+  "split_sizes": {
+    "train": 800,
+    "validation": 200,
+    "test": 1000
+  },
+  "h7_symbol_rates": {
+    "clean": 0.0,
+    "fixed_05": 0.05,
+    "fixed_10": 0.1,
+    "fixed_20": 0.2
+  },
+  "h7_ambiguous_confidence": 0.65,
+  "gaussian_strengths": {
+    "gaussian_moderate": [
+      1.5,
+      4.0
+    ],
+    "gaussian_high": [
+      0.5,
+      2.8
+    ]
+  },
+  "ambiguity_threshold": 0.75,
+  "confidence_bins": [
+    0.0,
+    0.1,
+    0.2,
+    0.30000000000000004,
+    0.4,
+    0.5,
+    0.6000000000000001,
+    0.7000000000000001,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "penalties": [
+    0.01,
+    0.002,
+    0.0
+  ],
+  "gate_thresholds": [
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "optimizer": {
+    "maxiter": 1200,
+    "maxfun": 40000,
+    "maxls": 50,
+    "ftol": 1e-10,
+    "gtol": 0.0001,
+    "maxcor": 15
+  },
+  "candidate_raw_count": 438,
+  "candidate_count": 378,
+  "activities": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.11.15",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "torch": "2.6.0+cu124"
+}

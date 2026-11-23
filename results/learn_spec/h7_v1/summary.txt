@@ -1,0 +1,75 @@
+
+Clean (30 paired conditions)
+Method | Exact | Precision | Recall | Clean acc. | Argmax acc. | Belief acc. | Language eq. | Capped
+strict_miner | 0.00 | 52.58 | 100.00 | 99.95 | 99.95 | 99.95 | 18 | 0
+support_miner | 0.00 | 52.58 | 100.00 | 99.95 | 99.95 | 99.95 | 18 | 0
+oracle_support_miner | 0.00 | 52.58 | 100.00 | 99.95 | 99.95 | 99.95 | 18 | 0
+hard_gates | 26.67 | 89.91 | 77.92 | 99.82 | 99.82 | 99.82 | 15 | 0
+soft_gates | 26.67 | 89.91 | 77.92 | 99.82 | 99.82 | 99.82 | 15 | 0
+soft_gates - support_miner, exact_recovery: 26.67% [13.33%, 43.33%]
+soft_gates - support_miner, clean_accuracy: -0.12% [-0.23%, -0.02%]
+soft_gates - support_miner, argmax_accuracy: -0.12% [-0.23%, -0.02%]
+soft_gates - hard_gates, exact_recovery: 0.00% [0.00%, 0.00%]
+soft_gates - hard_gates, clean_accuracy: 0.00% [0.00%, 0.00%]
+soft_gates - hard_gates, argmax_accuracy: 0.00% [0.00%, 0.00%]
+
+Label only (60 paired conditions)
+Method | Exact | Precision | Recall | Clean acc. | Argmax acc. | Belief acc. | Language eq. | Capped
+strict_miner | 0.00 | 17.05 | 4.38 | 52.07 | 52.07 | 52.07 | 0 | 0
+support_miner | 0.00 | 24.35 | 85.21 | 85.16 | 85.16 | 85.16 | 0 | 0
+oracle_support_miner | 0.00 | 24.35 | 85.21 | 85.16 | 85.16 | 85.16 | 0 | 0
+hard_gates | 15.00 | 80.50 | 76.98 | 99.50 | 99.50 | 99.50 | 18 | 0
+soft_gates | 15.00 | 80.50 | 76.98 | 99.50 | 99.50 | 99.50 | 18 | 0
+soft_gates - support_miner, exact_recovery: 15.00% [5.00%, 25.00%]
+soft_gates - support_miner, clean_accuracy: 14.34% [12.60%, 16.13%]
+soft_gates - support_miner, argmax_accuracy: 14.34% [12.60%, 16.13%]
+soft_gates - hard_gates, exact_recovery: 0.00% [0.00%, 0.00%]
+soft_gates - hard_gates, clean_accuracy: 0.00% [0.00%, 0.00%]
+soft_gates - hard_gates, argmax_accuracy: 0.00% [0.00%, 0.00%]
+
+Symbols only (90 paired conditions)
+Method | Exact | Precision | Recall | Clean acc. | Argmax acc. | Belief acc. | Language eq. | Capped
+strict_miner | 0.00 | 6.70 | 2.08 | 51.65 | 51.64 | 51.56 | 0 | 0
+support_miner | 0.00 | 23.92 | 74.17 | 83.00 | 73.62 | 69.80 | 0 | 0
+oracle_support_miner | 0.00 | 52.58 | 100.00 | 99.95 | 82.52 | 75.70 | 54 | 0
+hard_gates | 15.56 | 74.38 | 58.75 | 94.24 | 81.85 | 79.78 | 21 | 0
+soft_gates | 12.22 | 74.22 | 54.65 | 93.71 | 81.61 | 80.46 | 19 | 0
+soft_gates - support_miner, exact_recovery: 12.22% [5.56%, 18.89%]
+soft_gates - support_miner, clean_accuracy: 10.71% [9.16%, 12.26%]
+soft_gates - support_miner, argmax_accuracy: 7.98% [7.10%, 8.79%]
+soft_gates - hard_gates, exact_recovery: -3.33% [-8.89%, 2.22%]
+soft_gates - hard_gates, clean_accuracy: -0.53% [-1.69%, 0.75%]
+soft_gates - hard_gates, argmax_accuracy: -0.24% [-0.74%, 0.35%]
+
+Label and symbols (180 paired conditions)
+Method | Exact | Precision | Recall | Clean acc. | Argmax acc. | Belief acc. | Language eq. | Capped
+strict_miner | 0.00 | 3.24 | 0.42 | 50.44 | 50.43 | 50.41 | 0 | 0
+support_miner | 0.00 | 19.58 | 64.38 | 75.24 | 68.20 | 64.69 | 0 | 0
+oracle_support_miner | 0.00 | 24.35 | 85.21 | 85.16 | 72.13 | 66.08 | 0 | 0
+hard_gates | 7.22 | 63.46 | 44.06 | 87.56 | 78.42 | 77.64 | 16 | 0
+soft_gates | 8.33 | 67.94 | 47.40 | 90.97 | 80.26 | 79.36 | 16 | 0
+soft_gates - support_miner, exact_recovery: 8.33% [3.89%, 13.33%]
+soft_gates - support_miner, clean_accuracy: 15.72% [14.17%, 17.33%]
+soft_gates - support_miner, argmax_accuracy: 12.07% [10.52%, 13.68%]
+soft_gates - hard_gates, exact_recovery: 1.11% [-2.22%, 4.44%]
+soft_gates - hard_gates, clean_accuracy: 3.40% [2.40%, 4.41%]
+soft_gates - hard_gates, argmax_accuracy: 1.85% [1.39%, 2.31%]
+
+Exact recovery counts by noise and size (soft/hard/support)
+0% | 0% | 5/5/0 | 2/2/0 | 1/1/0
+0% | 5% | 6/7/0 | 0/0/0 | 0/0/0
+0% | 10% | 5/5/0 | 0/0/0 | 0/0/0
+0% | 20% | 0/2/0 | 0/0/0 | 0/0/0
+10% | 0% | 5/5/0 | 0/0/0 | 0/0/0
+10% | 5% | 3/4/0 | 0/0/0 | 0/0/0
+10% | 10% | 3/5/0 | 0/0/0 | 0/0/0
+10% | 20% | 3/1/0 | 0/0/0 | 0/0/0
+20% | 0% | 4/4/0 | 0/0/0 | 0/0/0
+20% | 5% | 5/3/0 | 0/0/0 | 0/0/0
+20% | 10% | 1/0/0 | 0/0/0 | 0/0/0
+20% | 20% | 0/0/0 | 0/0/0 | 0/0/0
+
+Plant identifiability on the combined clean training and validation traces
+n=4: 1/40 rules have no isolated violation. 6/40 rules in 3/10 plants have a one-rule replacement that preserves every label.
+n=8: 2/80 rules have no isolated violation. 13/80 rules in 7/10 plants have a one-rule replacement that preserves every label.
+n=16: 5/160 rules have no isolated violation. 32/160 rules in 9/10 plants have a one-rule replacement that preserves every label.

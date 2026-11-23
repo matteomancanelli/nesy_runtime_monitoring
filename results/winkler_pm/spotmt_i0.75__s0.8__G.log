@@ -1,0 +1,20 @@
+bpic2011_hospital__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.007086762998369522, 'states': 1, 'wall_s': 0.03888087299128529}
+bpic2012_loan__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.004950322996592149, 'states': 1, 'wall_s': 0.036172007996356115}
+bpic2013_closed_problems__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.004696595002315007, 'states': 1, 'wall_s': 0.032831543998327106}
+bpic2013_incidents__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.004829983998206444, 'states': 1, 'wall_s': 0.033145519002573565}
+bpic2013_open_problems__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.004668736000894569, 'states': 1, 'wall_s': 0.035065531003056094}
+bpic2015_m1__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 9.723491076001665, 'states': 1, 'wall_s': 9.75413758099603}
+bpic2015_m2__i0.75__s0.8__G spotmt {'ok': False, 'status': 'timeout', 'wall_s': 180.0941193710023}
+bpic2015_m3__i0.75__s0.8__G spotmt {'ok': False, 'status': 'timeout', 'wall_s': 180.10262708300434}
+bpic2015_m4__i0.75__s0.8__G spotmt {'ok': False, 'status': 'timeout', 'wall_s': 180.05994729300437}
+bpic2015_m5__i0.75__s0.8__G spotmt {'ok': False, 'status': 'timeout', 'wall_s': 180.11375812299957}
+bpic2017_loan__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 2.1665438130003167, 'states': 1, 'wall_s': 2.2955684879998444}
+bpic2018_cap__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.845256716987933, 'states': 1, 'wall_s': 0.8852741750015412}
+bpic2019_purchase__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.00952186799258925, 'states': 1, 'wall_s': 0.049846291993162595}
+bpic2020_domestic_declarations__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.008786783990217373, 'states': 1, 'wall_s': 0.04728408499795478}
+bpic2020_international_declarations__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.4646623400039971, 'states': 1, 'wall_s': 0.5038371150003513}
+bpic2020_prepaid_travel_costs__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.011017953991540708, 'states': 1, 'wall_s': 0.04707188199972734}
+bpic2020_request_for_payment__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.00785222499689553, 'states': 1, 'wall_s': 0.043476054997881874}
+bpic2020_travel_permit_data__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.16252213399275206, 'states': 1, 'wall_s': 0.19713364499330055}
+road_traffic_fines__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.005473541998071596, 'states': 2, 'wall_s': 0.04347750901069958}
+sepsis__i0.75__s0.8__G spotmt {'ok': True, 'compile_s': 0.01234999300504569, 'states': 1, 'wall_s': 0.04961206800362561}

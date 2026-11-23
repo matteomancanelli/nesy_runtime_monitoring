@@ -1,0 +1,393 @@
+diff --git a/ROADMAP.md b/ROADMAP.md
+index ff4a0af..74e959f 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -1,6 +1,6 @@
+ # Roadmap: neural runtime monitors for LTLf
+ 
+-Version 2026-11-21. This is the steering document for the project and for
++Version 2026-11-23. This is the steering document for the project and for
+ parallel agent sessions. Revise it when a hypothesis is resolved or a decision
+ is taken. Record the outcome here and the numbers in
+ [docs/EVIDENCE.md](docs/EVIDENCE.md). Related work and positioning details are
+@@ -23,9 +23,14 @@ The repaired, *root-factored* progression network has two key properties:
+ - Its local circuit for the exact crisp "stop now" verdict is linear in
+   the number of constraints when each constraint has bounded compiled size.
+   The pilot's padded tensors can grow quadratically.
+-- It is a network, so it can take soft or perceptual inputs and, Artur's
+-  direction, its specification can be made learnable while staying readable
+-  as rules.
++- It is a network, so it can take soft or perceptual inputs. When its
++  soft verdicts are exact is characterized in C4.
++
++Two practical headlines were tested on 2026-11-22 and did not hold under fair
++controls (§4.1): released DFA tools build every rebuilt real Declare model the
++root network builds (H1), and learned gates do not beat a matched symbolic
++selector (H7b). Learnability (Artur's direction) is therefore not a
++contribution of this paper unless H8 changes that (D1, D2).
+ 
+ Three neighbours each solve a different problem:
+ - **NeSyA:** an exact automaton combined with weighted model counting.
+@@ -42,10 +47,10 @@ its verdicts are exact.
+ |---|---|---|
+ | C1 | **Diagnosis.** Original RuleRunner has an instance-alignment defect (not an impossibility result). Refuted on 44/64 corpus formulas, including a published model excerpt. | [E] |
+ | C2 | **Repairs with proofs and costs.** Bounded-event construction: exact on an admitted fragment, compact on `F(a & X^k b)`. Progression construction: all of LTLf. Symbolic DFA remains fastest on crisp CPU throughput. | [E] |
+-| C3 | **Root factorization.** The factored residual of separately compiled conjuncts is the union of their active root sets at each prefix. The local circuit gives exact crisp "stop now" verdicts and has linear size when the per-constraint compilations have bounded size. The pilot's padded tensor counts can grow quadratically. The stop-now pilot builds on models where ltlf2dfa/MONA fails and on synthetic families where Lydia runs out of memory. | Theory [E], pilot measurements [P]. [Proofs](docs/theory/root_factorization.md) · [Evidence](docs/EVIDENCE.md#c3-root-factored-progression-network-e--p) |
+-| C4 | **Exactness map for probabilistic inputs.** The RuleRunner extension is exact on a certified fragment and matches official NeSyA to 5.6e-16, at about 20,000× lower forward-plus-backward cost at delay 8. ∂LTLf's product semantics is exact only on read-once formulas. Together these form a hierarchy: none / root-level / gate-level independence. | NeSyA part [E]; fuzzy part [P]→[H] |
+-| C5 | **Learnable specification (Artur).** Gated rule modules learn a conjunctive specification from labelled traces and can be read back as LTLf/Declare. This should scale with the number of constraints, where DeepDFA would need about 2ⁿ states. | [H], no evidence yet |
+-| C6 | **Streaming separation.** Exact probability over prefixes is finite-state (DFA belief). Product-fuzzy prefix semantics seems to need state that grows with trace length. | [H] |
++| C3 | **Root factorization.** For separately compiled conjuncts, the root-local residual is exact: the crisp "stop now" verdict equals the conjunction's verdict at every prefix. The local circuit is additive in per-constraint compiled size, hence linear for templates of bounded size and guard width (Declare). The pilot's padded tensors grow quadratically; this is a storage artifact (about 16k circuit parameters against 1.13 M stored nonzeros at 484 constraints). On 41 mined pilot models ltlf2dfa/MONA built 17 and Lydia all 41 (≤6.3 s, ≤16,362 states). On 80 rebuilt real-log Winkler models Spot MTDFA built 80, Lydia 79 and the root network 80 (77 within 600 s), with 0 stop-now mismatches: **no model where only the root network builds** (H1). An advantage remains only on synthetic independent-obligation families (inline runs, 1.5 GB cap). A proposition, not a headline (D4). | Theory [E]; pilot [P]; H1 rebuild [E]. [Proofs](docs/theory/root_factorization.md) · [Evidence](docs/EVIDENCE.md#c3-root-factored-progression-network-e--p) |
++| C4 | **Exactness map for probabilistic inputs.** The RuleRunner extension is exact on a certified fragment under independent Bernoulli inputs and matches official NeSyA to 5.6e-16, at about 20,000× lower forward-plus-backward cost at delay 8 (that formula and implementation). Under the Bernoulli law, ∂LTLf's product value equals the probability iff its constant-folded unrolling is read-once (T3). The map is joint belief ⊇ {certified fragment, read-once unrollings}, and the last two are incomparable (`a U b`; `F(a & X a)`). On Declare only the joint level is exact: products of exact per-root probabilities err almost as much as fuzzy values (0.18 vs 0.21). Our extension admits 0/10 ∂LTLf benchmark formulas and assumes the Bernoulli law, so it is not exact on single-stream (categorical) Declare. | NeSyA part [E]; fuzzy measurements [E]; T3 proof sketch [P] |
++| C5 | **Learnable specification (Artur).** As tested, gate learning is sparse noisy-AND selection over a library of frozen per-constraint monitor features; the same features come from symbolic local automata. A matched discriminative symbolic selector recovers at least as many planted sets (45/330 vs 35/330 for each gate variant), and with the same soft inputs it matches soft gates (−0.3 points, interval −0.9 to +0.2). No method recovers a 16-rule plant. | **Not supported** (H7b). Negative paragraph or future work; H8 untested |
++| C6 | **Streaming separation.** Exact probability over prefixes is finite-state (DFA belief). Product-fuzzy prefix semantics seems to need state that grows with trace length. | [H]; unreviewed sketch in [DIRECTION-codex §2](docs/reports/DIRECTION-codex.md) |
+ 
+ What we must **not** claim:
+ - That factorization is exclusively neural. Lazy progression, local automata
+@@ -57,6 +62,13 @@ What we must **not** claim:
+ - That sign-activated CILP has useful gradients.
+ - That the "stop now" verdict means future success.
+ - That fuzzy values are probabilities.
++- That the root network builds real Declare models that DFA tools cannot
++  (H1: Spot MTDFA 80/80, Lydia 79/80 on the rebuild).
++- That learned gates select specifications better than symbolic search (H7b).
++- Any soft-input Declare result without naming the input law (Bernoulli or
++  categorical).
++- That the root union is a substantive theorem: it holds by definition. The
++  substance is the residual invariant and the size accounting.
+ 
+ ## 3. Artur's email (2026-11): how it reshapes the plan
+ 
+@@ -99,6 +111,12 @@ Assessment:
+   ICML itself. The candidates are in [RELATED_WORK §4](docs/RELATED_WORK.md#4-benchmark-candidates).
+   The survey is task WS-E.
+ 
++**Update 2026-11-23.** WS-E found no existing benchmark for recovering a hidden
++Declare specification. H7b found no advantage of gates over a matched symbolic
++selector, so point 3 now cuts against us: the symbolic controller wins or ties.
++H8 (joint perception with anchors) is the only untested route, and a matched
++two-stage baseline is expected to win there too.
++
+ ## 4. Hypotheses to test
+ 
+ Each row says what the result decides. Workstreams (WS) can run as parallel
+@@ -117,6 +135,24 @@ sessions.
+ | H9 | DeepDFA's learning degrades as n grows when the target needs 2ⁿ states; gated modules do not | n disjoint responses, n=2..12, same data budget | 2–3 days | ICML headline experiment | D |
+ | H10 | A vectorized root network (grouped or block-sparse matmul) reaches usable throughput | Remove the Python loop over modules; compare with batched Lydia-DFA lookup | 1–2 days | Whether we can report any timing for C3 | F |
+ 
++### 4.1 Verdicts (2026-11-23)
++
++Headline numbers recomputed from raw data by the dashboard session.
++
++| ID | Verdict | Key numbers | Report |
++|---|---|---|---|
++| H1 | **Not supported** on the rebuild | 0/120 models where only the root network builds; Spot MTDFA 80/80, Lydia 79/80 plain; 0 stop-now mismatches over 40,931–55,414 prefixes per setting. Not Winkler's instances (unreleased) | [WS-A](docs/reports/WS-A-winkler-pm.md) |
++| H2 | **Refuted as stated, refined** | Boundary is read-once unrolling: 2320/2320 cells at L≤10; incomparable with the certified fragment | [WS-B](docs/reports/WS-B-fuzzy-vs-exact.md) |
++| H3 | **Supported, moderate** | Medians 0.001–0.01, worst 0.3–0.65; 1–3% of final acceptance decisions flip at τ=0.9/0.95 on synthetic perturbations | [WS-B](docs/reports/WS-B-fuzzy-vs-exact.md) |
++| H4 | Open | — | — |
++| H5 | **Supported** | 0/10 ∂LTLf benchmark formulas admitted | [WS-B](docs/reports/WS-B-fuzzy-vs-exact.md) |
++| H6 | **Supported, coverage near zero** | Bernoulli: 0/58 corpus, 1/41 mined; categorical: 0 | [WS-B](docs/reports/WS-B-fuzzy-vs-exact.md) |
++| H7 | **Partially supported [P], superseded by H7b** | Gains only over a positive-support miner; exact-set metric unfair to miners | [REVIEW §2.5](docs/reports/REVIEW-WS-C-WS-D.md) |
++| H7b | **Not supported** | Exact sets 45/330 symbolic vs 35/330 hard gates and 35/330 soft gates; soft symbolic ≈ soft gates | [WS-D-h7b](docs/reports/WS-D-h7b.md) |
++| H8 | Untested | Only remaining ICML route | [WS-E](docs/reports/WS-E-benchmarks.md) |
++| H9 | Deprioritized | A pruned miner solves the proposed setting | [REVIEW §2.6](docs/reports/REVIEW-WS-C-WS-D.md) |
++| H10 | Open, optional | Quadratic storage is a layout artifact | [REVIEW §1.3](docs/reports/REVIEW-WS-C-WS-D.md) |
++
+ ## 5. Work items
+ 
+ **Theory (WS-C).** Each item should yield a short note under `docs/theory/` with
+@@ -124,39 +160,46 @@ the proof and its assumptions.
+ 
+ | ID | Item |
+ |---|---|
+-| T1 | **Proved [E].** Root union for separately compiled constraints, additive local circuit size, linear size under bounded per-constraint compilation, and exact crisp "stop now" verdicts. [Proof](docs/theory/root_factorization.md#t1-root-union-and-size) |
+-| T2 | **Proved [E].** Exact individual-root labels over the shared continuation alphabet give exact permanent satisfaction and sound but incomplete permanent violation. This covers single-event traces and one-hot input alphabets. [Proof and minimal counterexample](docs/theory/root_factorization.md#t2-permanent-verdicts-from-individual-roots) |
+-| T3 | Product-fuzzy semantics equals the probability on read-once unrollings. Characterize the gap. Relate it to our certified fragment (H2). |
++| T1 | **Proved [E].** Root union for separately compiled constraints (a definitional lemma), additive local circuit size, linear size under bounded per-constraint compilation and bounded guard width (the bound hides a 2^k factor in guard atoms; k ≤ 2 for Declare), and exact crisp "stop now" verdicts via the residual invariant. [Proof](docs/theory/root_factorization.md#t1-root-union-and-size) |
++| T2 | **Proved [E].** Exact individual-root labels over the shared continuation alphabet give exact permanent satisfaction and sound but incomplete permanent violation. This covers single-event traces and one-hot input alphabets. Individual-root labels depend on the deployment alphabet, including activities outside the root. The structured aggregate head is exact for unrestricted valuations and only sound on one-hot inputs. Root-level incompleteness is the conflict limitation of local automata (Maggi et al. 2011); example: response(a,b) ∧ not_succession(c,b) after ⟨c,a⟩. [Proof and minimal counterexample](docs/theory/root_factorization.md#t2-permanent-verdicts-from-individual-roots) |
++| T3 | **Proof sketch [P]** ([note](docs/theory/fuzzy_exactness.md)): under the Bernoulli law, product value = probability on all inputs iff the constant-folded unrolling is read-once; otherwise they differ almost everywhere. To do: full proof; fix the read-once checker, which also counts clashes in discarded subtrees ([DIRECTION-codex §2](docs/reports/DIRECTION-codex.md)); categorical converse (open); novelty check against read-once lineage and dissociation results in probabilistic databases. |
+ | T4 | Streaming separation (H4). |
+-| T5 | Exactness hierarchy: joint belief (NeSyA) ⊇ root-independent ⊇ gate-independent (fuzzy). For each level: assumptions, state size, cost. |
++| T5 | Exactness map, restated after H2: joint belief (NeSyA) ⊇ {certified fragment, read-once unrollings}, the last two incomparable; root-independent factorization is near-empty on Declare (H6). For each region: input law, state size, cost. |
+ | T6 | If C5 proceeds: expressivity of the gated parameterization and extraction soundness (gates at 0/1 give an exact LTLf formula). |
+ 
+ **Empirics.** Use new output folders. Never overwrite frozen results.
+ 
+ | ID | Item |
+ |---|---|
+-| E1 | Winkler PM replication (H1). Report ltlf2dfa *and* Lydia/Spot. |
+-| E2 | Fuzzy-versus-exact harness (H2, H3, H5, H6). |
++| E1 | **Done (negative).** Winkler PM rebuild (H1), with ltlf2dfa, Lydia, Spot 2.12 and Spot 2.16.3 MTDFA. |
++| E2 | **Done.** Fuzzy-versus-exact harness (H2, H3, H5, H6). |
+ | E3 | Synthetic DFA-wall families as a proper script, replacing inline pilots: n disjoint responses, `G(a→X^k b)`, and `F(a∧X^k b)` as the negative case. |
+-| E4 | Learnable specification: H7 → H9 → H8, in that order. |
+-| E5 | Benchmark survey (WS-E). Pick one or two perception benchmarks; LTLZinc is the default candidate. |
+-| E6 | Vectorized root network (H10). |
++| E4 | Learnable specification: H7 and H7b done (negative). H8 only if D1 stays open; H9 deprioritized. |
++| E5 | **Done.** Benchmark survey (WS-E): no existing hidden-Declare-recovery benchmark; LTLZinc is released (CC BY-NC-SA) and pinned. |
++| E6 | Vectorized root network with a sparse per-module layout (H10, D9). |
++| E7 | Independent DFA replay (Lydia/Spot) of the frozen root stop-now bits on the 41 pilot models and the satisfiable PM subset; separate build and monitoring costs. Closes REVIEW E2. |
+ 
+ ## 6. Open decisions
+ 
+ | ID | Decision | Depends on | Suggested gate |
+ |---|---|---|---|
+-| D1 | ICML track (learnable monitors) or IJCAI track (correct constructions + exactness map) | H7 (and H9) | Decide by about 2026-12-10. Both deadlines are usually in January; check the 2027 calls |
+-| D2 | Bring adaptation/learnability into this paper, against the July supervisor decision | Team (Artur, supervisors), H7 | With D1 |
+-| D3 | Probabilistic part: paragraph or hierarchy section | H2, H3, H6 | After WS-B |
+-| D4 | C3 as a headline or a proposition | H1, H10 | After WS-A |
+-| D5 | Whether to run a learning benchmark against ∂LTLf | H5 | After WS-B |
++| D1 | ICML track (learnable monitors) or IJCAI track (correct constructions + exactness map) | H7b negative; H8 untested | Decide by 2026-12-10. IJCAI 2027: abstract 2027-01-04, paper 2027-01-11 AoE, 7 body pages; ICML 2027: 01-14 / 01-22 AoE (calls checked 2026-11-23). Evidence now supports IJCAI |
++| D2 | Bring adaptation/learnability into this paper, against the July supervisor decision | Team (Artur, supervisors), H7b | With D1. Evidence: no advantage found |
++| D3 | Probabilistic part: paragraph or hierarchy section | H2, H3, H6 done | Open between a section (SUMMARY) and a compact subsection (DIRECTION-codex) |
++| D4 | C3 as a headline or a proposition | H1 done (negative) | Proposition, with synthetic families as scope and real data as correctness at scale |
++| D5 | Whether to run a learning benchmark against ∂LTLf | H5 done (0/10) | No; a fair exact comparator there is joint categorical belief, not our extension |
+ | D6 | Venue, title, author order | Author decision | — |
++| D7 | Ask Winkler et al. for their PM instances | Author action | Their 28% Lydia failure rate is not reproduced |
++| D8 | Run H8 | D1 | Only if D1 stays open; timebox to 2026-12-10 |
++| D9 | Sparse layout and vectorization (H10) | Whether the paper reports root sizes or timings | — |
+ 
+ ## 7. Paper outlines
+ 
+ ### 7.1 ICML version (requires H7 positive; H9 strongly desired)
+ 
++Status 2026-11-23: H7b is negative, so this outline has no supporting result.
++It is viable only if H8 beats a matched two-stage baseline.
++
+ Working title: *Neural monitors that are temporal specifications: correct
+ compilation and learnable rules for LTLf*.
+ 
+@@ -198,8 +241,10 @@ costs and probabilistic interfaces*.
+ Expected contributions:
+ 1. Diagnosis (C1) and two proved repairs with measured costs (C2).
+ 2. Root factorization with a linear-size local circuit for constraints of
+-   bounded compiled size and proved verdict guarantees (C3). Evaluation
+-   on real Declare models is planned under H1.
++   bounded compiled size and proved verdict guarantees (C3). On 80 rebuilt
++   real-log Declare models it is correct at every prefix; released DFA tools
++   (Spot MTDFA, Lydia) also build them, so this is correctness at scale, not a
++   construction win.
+ 3. An exactness hierarchy for soft inputs. It places RuleRunner, NeSyA and
+    ∂LTLf in one picture, with a certified fragment, an official NeSyA
+    comparison and the measured fuzzy gap (C4, possibly C6).
+@@ -243,9 +288,10 @@ The IJCAI content plus:
+   probabilities separate. Keep crisp and soft settings separate.
+ - Experiments write to new output paths. Raw records are frozen; only derived
+   tables are regenerated.
+-- Parallel sessions report in `docs/reports/<WS>-<topic>.md`. The author
+-  merges verdicts into §4 and §6 here and the numbers into
+-  [docs/EVIDENCE.md](docs/EVIDENCE.md).
++- Parallel sessions report in `docs/reports/<WS>-<topic>.md`. The dashboard
++  session proposes the merge of verdicts into §4 and §6 here and of numbers
++  into [docs/EVIDENCE.md](docs/EVIDENCE.md); the author approves it. Session
++  status is in [docs/sessions/BOARD.md](docs/sessions/BOARD.md).
+ - Material removed in the 2026-11-21 cleanup is at commit `831de90`. Restore
+   it with `git checkout 831de90 -- <path>`. See
+   [docs/EVIDENCE.md](docs/EVIDENCE.md#archived-material).
+diff --git a/docs/EVIDENCE.md b/docs/EVIDENCE.md
+index e059306..e05bee2 100644
+--- a/docs/EVIDENCE.md
++++ b/docs/EVIDENCE.md
+@@ -5,7 +5,8 @@ Numbers behind the [roadmap](../ROADMAP.md) claims. Each entry is marked:
+ - **[P]**: a pilot, measured once, not yet a protocol.
+ 
+ The hardware for the [E] timings was an Intel i7-12700H CPU with one thread.
+-There are no GPU claims.
++The 2026-11 workstream runs (WS-A, WS-B, WS-D) used the same host under WSL2
++with 7 GB RAM, CPU only. There are no GPU claims.
+ 
+ ## C1: the original RuleRunner defect [E]
+ 
+@@ -52,12 +53,18 @@ There are no GPU claims.
+ ## C3: root-factored progression network [E] / [P]
+ 
+ **T1 [E].** Separately initialized root-local residuals combine by union
+-at every prefix. The local circuit size is additive in per-constraint
++at every prefix. This union holds by definition of the factored successor;
++the substantive results are the residual invariant (exact stop-now) and the
++size accounting. The local circuit size is additive in per-constraint
+ compiled size and is `O(n)` for `n` constraints with uniformly bounded
+-compilations, as in the fixed Declare template library. The circuit's
++compilations and bounded guard width (the bound hides a `2^k` factor in
++guard atoms; `k ≤ 2` in Declare), as in the fixed Declare template library. The circuit's
+ crisp "stop now" verdict is exact. The pilot stores dense tensors padded
+ to shared widths. Both its dense entry count and its nonzero entry
+-count, which includes output biases, can grow quadratically.
++count, which includes output biases, can grow quadratically. This is a
++layout artifact: a circuit that stores only used connections needs about
++6.4k, 12.0k and 15.9k parameters at 219, 372 and 484 constraints, against
++1.13 M stored nonzeros at 484 ([REVIEW §1.3](reports/REVIEW-WS-C-WS-D.md#13-is-the-quadratic-tensor-growth-an-artifact-yes-here-is-how-to-fix-it)).
+ [Proof and size example](theory/root_factorization.md#t1-root-union-and-size)
+ 
+ **T2 [E].** Exact individual-root validity and satisfiability tests
+@@ -65,6 +72,10 @@ over the shared continuation alphabet give exact permanent satisfaction
+ and sound but incomplete permanent violation. After one event,
+ `X true` and `WX false` emit `F true` and `G false`. The first requires a
+ nonempty continuation and the second requires the empty continuation.
++Root labels depend on the deployment alphabet, including activities outside
++the root (`G(a | b)` is valid over one-hot `{a,b}`, not over one-hot
++`{a,b,c}`). A Declare instance of the incompleteness:
++`response(a,b) ∧ not_succession(c,b)` after `⟨c, a⟩`.
+ [Proof and minimal counterexample](theory/root_factorization.md#t2-permanent-verdicts-from-individual-roots)
+ 
+ ### Declare pilot [P]
+@@ -88,21 +99,29 @@ worker had a 600 s timeout.
+ | Root network | 41/41 | ≤495 roots, ≤5.81 M dense entries, ≤1.13 M nonzero entries including biases, ≤15.3 s |
+ 
+ **Stop-now agreement.**
+-- 0 mismatches against per-constraint progression, on 92,177 prefixes.
+-- 0 mismatches against the MONA DFA, on 32,825 prefixes.
++- 0 mismatches against per-constraint progression, on 92,177 prefixes. This
++  reference shares `prog` and `simplify` with the network, so it is not
++  independent.
++- 0 mismatches against the MONA DFA, on 32,825 prefixes. This independent
++  check covers only the 17 models MONA built: all 13 six-activity models (up
++  to 138 constraints) and four 4-constraint models. Independent replay on the
++  rest is task E7.
+ 
+-**Compiled vocabulary.** Rebuilding all 41 models gave exact key-set
+-equality with the per-constraint root unions. The 219-constraint
++**Compiled vocabulary (consistency check, not evidence for T1).** Rebuilding
++all 41 models gave exact key-set equality with the per-constraint root unions,
++which confirms the builder is deterministic. The 219-constraint
+ 10-activity model had 222 roots, and the 138-constraint 6-activity
+ model had 149. Across all 17 templates and both activity orders for
+ binary templates, the maximum was six roots per constraint.
+ [WS-C audit](reports/WS-C-theory.md#evidence-and-checks)
+ 
+-**Aggregate reachability.** The separate one-hot search counted 70,902
+-aggregate root sets on one 10-activity model and exceeded 300,000 sets
+-on each of the two largest 16-activity models before reaching its cap.
+-The standard structured monitor uses aggregate reachability for its
+-exact permanent verdict head.
++**Aggregate reachability.** The one-hot search reached 70,902 aggregate
++root sets on a 219-constraint 10-activity model and hit its 300,000-set cap
++on five 16-activity models (64–484 constraints). Lydia's minimal DFA for the
++largest has 248 states, so these counts measure the root-set
++representation, not language classes. The standard structured head
++enumerates unrestricted valuations: it is exact there, sound but possibly
++late on one-hot inputs, and would need at least these many sets.
+ [Pilot search](../experiments/declare_pilot/measure.py) · [Structured monitor](../src/monitors/progression/structured.py)
+ 
+ **Synthetic families.** These were run inline; script task E3.
+@@ -116,6 +135,44 @@ exact permanent verdict head.
+ **Cost per step.** High, because of a Python loop over modules: about 188 ms
+ per step at batch 240 with 235 constraints (H10).
+ 
++### Winkler PM rebuild (H1) [E]
++
++[WS-A report](reports/WS-A-winkler-pm.md) · [Code](../experiments/winkler_pm/) · [Frozen results](../results/winkler_pm/)
++
++A rebuild from the paper's description, not a replication: Winkler et al.
++released no instances. All 20 IEEE Task Force XES logs (BPIC 2014/2016
++excluded, CSV only), Declare4Py 2.2.0 at min support 0.2 and 0.8, with
++`itemsets_support` 0.75 (primary; 7.5 / 18 propositions against Winkler's
++7 / 24) and 0.9. 100 random traces per log; 2000 formula/trace pairs per
++setting. Translation checked against Declare4Py's checker: 2,327,400
++verdicts, 0 disagreements. Caps as in the pilot (root 600 s; DFA tools 180 s
++and 2.5 GB). Spot 2.16.3 built from the pinned release tarball.
++
++Models built, plain conjunction (20 per setting):
++
++| Setting | Root | ltlf2dfa/MONA | Lydia | Spot 2.12 | Spot 2.16.3 MTDFA |
++|---|---|---|---|---|---|
++| i0.75, s0.2 (primary) | 17 | 10 | 20 | 10 | 20 |
++| i0.75, s0.8 | 20 | 12 | 19 | 10 | 20 |
++| i0.9, s0.2 | 20 | 18 | 20 | 18 | 20 |
++| i0.9, s0.8 | 20 | 18 | 20 | 18 | 20 |
++
++- Models built by the root network and by no DFA tool: 0 of 80 (and 0 of 40
++  in the literal `G(⋀ψ)` sensitivity form).
++- The three root misses finish with a longer cap (construction ≤74 s;
++  monitoring 275–782 s). Peak root memory 0.7–1.1 GB.
++- Stop-now: 0 mismatches over 40,931–55,414 prefixes per setting, against
++  per-constraint progression (not independent of our code; see E7).
++- Lydia's one failure (bpic2015_m5, s0.8, 1249 constraints) persists at
++  5 GB (4.4 GB peak); Spot MTDFA builds it in 16 s with 209 states.
++- ltlf2dfa failures are its hard-coded 30 s MONA timeout; Spot 2.12 failures
++  are its compiled-in 32-acceptance-set limit. Both are implementation
++  limits.
++- At min support 0.2, 18/20 (i0.75) and 14/20 (i0.9) models are
++  unsatisfiable. DFA tools and ProgMon report permanent violation at the
++  first event; the stop-now output only says "not accepted" at every prefix.
++- Winkler et al.'s 28% Lydia failure rate is not reproduced.
++
+ ## C4: probabilistic inputs [E] / [P]
+ 
+ - **Semantics and admission.** Independent Bernoulli atom/time inputs.
+@@ -147,13 +204,69 @@ per step at batch 240 with 235 constraints (H10).
+   such. Attribute it to that.
+ - **Capabilities** (confidence and alarms, perceptor gradients, compact
+   streaming): [results/q3_capabilities](../results/q3_capabilities/) [E].
+-- **Fuzzy versus exact** [P]. Script:
+-  [experiments/fuzzy_vs_exact.py](../experiments/fuzzy_vs_exact.py).
+-  Inputs are independent and random; the fuzzy side is ∂LTLf's product
+-  semantics.
+-  - `F a` matches the probability (error about 1e-14).
+-  - `G(a → F b)` reaches an error of 0.33 at L=8. At p=0.5 the fuzzy value is
+-    0.579 against an exact 0.667.
++- **Fuzzy versus exact** [E] for measurements, [P] for T3.
++  [WS-B report](reports/WS-B-fuzzy-vs-exact.md) · [Code](../experiments/fuzzy_exact/) · [Frozen results](../results/fuzzy_exact/) · [T3 sketch](theory/fuzzy_exactness.md).
++  The fuzzy side is ∂LTLf's product semantics, reimplemented and
++  cross-checked against the pinned DiffLTLf evaluator to 1.2e-15 on 168
++  formulas. Ground truth is MONA DFA forward belief (Bernoulli law) or an
++  exact forward pass over the product of per-root DFAs (categorical law).
++  - **T3 / H2.** The read-once flag of the folded unrolling predicts the gap
++    on 2320/2320 cells at L ≤ 10 (614 read-once, gap ≤ 1e-12; 1706 not,
++    gap > 1e-12). The certified fragment and the read-once class are
++    incomparable: `F(a & X a)` is certified and not read-once (fuzzy gap
++    0.20); `a U b` is read-once and not certified. The read-once checker also
++    counts clashes in discarded subtrees; a corrected check agrees with all
++    3,248 frozen flags ([DIRECTION-codex §2](reports/DIRECTION-codex.md)).
++  - **H3.** On mined conjunctions under the categorical law (18/41 models
++    within the 50k joint-support cap), the mean per-model max error at
++    ε = 0.05 is 0.207 for fuzzy and 0.184 for the product of exact per-root
++    probabilities; at ε = 0.1, 0.263 and 0.241. Fuzzy flips 2.7% (max 9.5%)
++    of acceptance decisions at τ = 0.9. On the 8 templates, 1–3% of final
++    acceptance decisions flip at τ = 0.9/0.95. Inputs are synthetic
++    perturbations, not calibrated classifier outputs.
++  - **H5.** 0/10 ∂LTLf benchmark formulas admitted (nested temporal
++    operators, atoms shared across conjuncts, categorical input law).
++  - **H6.** Multi-root formulas with pairwise disjoint root supports:
++    Bernoulli 0/58 corpus, 1/41 mined, 6/7 ∂LTLf benchmark; categorical 0 in
++    every set.
++  - Under the categorical law our Bernoulli-law monitor is not exact on
++    single-stream Declare (errors up to 0.13 at L = 10). This is a law
++    mismatch, not a bug.
++  - The earlier one-formula pilot (`experiments/fuzzy_vs_exact.py`;
++    `G(a → F b)`, error 0.33 at L = 8) is superseded.
++
++## C5: learnable specification (not supported) [P]
++
++[H7 report](reports/WS-D-learnable-spec.md) · [H7b report](reports/WS-D-h7b.md) · [Review](reports/REVIEW-WS-C-WS-D.md#part-2-ws-d-learnable-specification) · [H7 results](../results/learn_spec/h7_v1/) · [H7b results](../results/learn_spec_b/h7b_v1/)
++
++What is learned: gates over 378 frozen per-constraint verdict features
++(six activities), score `∏[1 − gᵢ(1 − pᵢ)]`, i.e. sparse noisy-AND
++selection. 10 workflows × n ∈ {4, 8, 16} planted rules, 800/200/1000
++traces, label flips {0, 10, 20}% and symbol noise.
++
++- **H7** (vs an in-house positive-support miner). Exact set recovery is not a
++  fair endpoint: a redundancy-pruned miner matches gates on clean data
++  (6–9/30 vs 8/30). Under noise, gates are language-equivalent where the
++  miner never is (soft gates 53/330 noisy conditions, 43 of them at n = 4)
++  and more accurate under label noise. Verdict: partially supported.
++- **H7b** (matched discriminative symbolic selector, same library, labels,
++  sparsity and validation; 0 of 5,940 gate fits at the iteration cap, 86
++  with projected gradient > 1e-3). Exact recovery on the 330 noisy
++  conditions:
++
++  | n | Hard symbolic | Hard gates | Soft gates |
++  |---|---|---|---|
++  | 4 | 42 | 35 | 35 |
++  | 8 | 3 | 0 | 0 |
++  | 16 | 0 | 0 | 0 |
++
++  Symbolic exceeds hard gates by 3.0 points (interval 0.3 to 6.7). Under
++  calibrated high-ambiguity Gaussian perception, soft inputs help gates by
++  5–7 accuracy points, and a symbolic selector given the same soft inputs
++  matches them (−0.3 points, −0.9 to +0.2). Identifiability caps recovery: a
++  planted rule can be swapped without changing any label in 3/10, 7/10 and
++  9/10 plants at n = 4, 8, 16. 10 workflow clusters; intervals are
++  pilot-scale.
+ 
+ ## Archived material
+ 

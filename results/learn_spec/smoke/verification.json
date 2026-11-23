@@ -1,0 +1,26 @@
+{
+  "crisp_traces_per_module": 258,
+  "soft_exhaustive_cases": 3,
+  "gradient_check": "passed",
+  "plant_audits": [
+    {
+      "seed": 0,
+      "size": 4,
+      "extracted_conjunctions": 5,
+      "crisp_checks": 80
+    },
+    {
+      "seed": 0,
+      "size": 8,
+      "extracted_conjunctions": 6,
+      "crisp_checks": 96
+    },
+    {
+      "seed": 0,
+      "size": 16,
+      "extracted_conjunctions": 6,
+      "crisp_checks": 96
+    }
+  ],
+  "wall_seconds": 44.98357307900005
+}

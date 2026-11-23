@@ -1,0 +1,258 @@
+{
+ "bpic2011_hospital": {
+  "doi": "10.4121/uuid:d9769f3d-0ab0-4fb8-803b-0d1120ffcf54",
+  "article": "12716513",
+  "files": [
+   {
+    "name": "Hospital_log.xes.gz",
+    "size": 2384410,
+    "md5": "482adef27906fb3f0b66989798edd987"
+   }
+  ]
+ },
+ "bpic2012_loan": {
+  "doi": "10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f",
+  "article": "12689204",
+  "files": [
+   {
+    "name": "BPI_Challenge_2012.xes.gz",
+    "size": 3342406,
+    "md5": "74c7ba9aba85bfcb181a22c9d565e5b5"
+   }
+  ]
+ },
+ "bpic2013_incidents": {
+  "doi": "10.4121/uuid:500573e6-accc-4b0c-9576-aa5468b10cee",
+  "article": "12693914",
+  "files": [
+   {
+    "name": "BPI_Challenge_2013_incidents.xes.gz",
+    "size": 1322247,
+    "md5": "d4809bd55e3e1c15b017ab4e58228297"
+   }
+  ]
+ },
+ "bpic2013_open_problems": {
+  "doi": "10.4121/uuid:3537c19d-6c64-4b1d-815d-915ab0e479da",
+  "article": "12688556",
+  "files": [
+   {
+    "name": "BPI_Challenge_2013_open_problems.xes.gz",
+    "size": 68697,
+    "md5": "9663e544a2292edf1fe369747736e7b4"
+   }
+  ]
+ },
+ "bpic2013_closed_problems": {
+  "doi": "10.4121/uuid:c2c3b154-ab26-4b31-a0e8-8f2350ddac11",
+  "article": "12714476",
+  "files": [
+   {
+    "name": "BPI_Challenge_2013_closed_problems.xes.gz",
+    "size": 186515,
+    "md5": "4f9c35942f42cb90d911ee4936bbad87"
+   }
+  ]
+ },
+ "bpic2014_change": {
+  "doi": "10.4121/uuid:d5ccb355-ca67-480f-8739-289b9b593aaf",
+  "skipped": "published only as CSV"
+ },
+ "bpic2014_incident": {
+  "doi": "10.4121/uuid:3cfa2260-f5c5-44be-afe1-b70d35288d6d",
+  "skipped": "published only as CSV"
+ },
+ "bpic2014_interaction": {
+  "doi": "10.4121/uuid:3d5ae0ce-198c-4b5c-b0f9-60d3035d07bf",
+  "skipped": "published only as CSV"
+ },
+ "bpic2014_incident_activity": {
+  "doi": "10.4121/uuid:86977bac-f874-49cf-8337-80f26bf5d2ef",
+  "skipped": "published only as CSV"
+ },
+ "bpic2015_m1": {
+  "doi": "10.4121/uuid:a0addfda-2044-4541-a450-fdcc9fe16d17",
+  "article": "12709154",
+  "files": [
+   {
+    "name": "BPIC15_1.xes",
+    "size": 41227060,
+    "md5": "6c8a04d566eef571cf0aaf7b6f70310b"
+   }
+  ]
+ },
+ "bpic2015_m2": {
+  "doi": "10.4121/uuid:63a8435a-077d-4ece-97cd-2c76d394d99c",
+  "article": "12697349",
+  "files": [
+   {
+    "name": "BPIC15_2.xes",
+    "size": 34423078,
+    "md5": "f271dc579cee2c067bf2d8d2b8b45162"
+   }
+  ]
+ },
+ "bpic2015_m3": {
+  "doi": "10.4121/uuid:ed445cdd-27d5-4d77-a1f7-59fe7360cfbe",
+  "article": "12718370",
+  "files": [
+   {
+    "name": "BPIC15_3.xes",
+    "size": 46768886,
+    "md5": "7fee0bd0bfb8169cb2f91f2c77d2598e"
+   }
+  ]
+ },
+ "bpic2015_m4": {
+  "doi": "10.4121/uuid:679b11cf-47cd-459e-a6de-9ca614e25985",
+  "article": "12697898",
+  "files": [
+   {
+    "name": "BPIC15_4.xes",
+    "size": 36998010,
+    "md5": "fac8a0d1d7ee074c2780bc75b9154c6a"
+   }
+  ]
+ },
+ "bpic2015_m5": {
+  "doi": "10.4121/uuid:b32c6fe5-f212-4286-9774-58dd53511cf8",
+  "article": "12713285",
+  "files": [
+   {
+    "name": "BPIC15_5.xes",
+    "size": 46039768,
+    "md5": "25fbd274fa1cd1c447bab98e22816359"
+   }
+  ]
+ },
+ "bpic2016_clicks_not_logged_in": {
+  "doi": "10.4121/uuid:9b99a146-51b5-48df-aa70-288a76c82ec4",
+  "skipped": "published only as CSV"
+ },
+ "bpic2016_clicks_logged_in": {
+  "doi": "10.4121/uuid:01345ac4-7d1d-426e-92b8-24933a079412",
+  "skipped": "published only as CSV"
+ },
+ "bpic2016_questions": {
+  "doi": "10.4121/uuid:2b02709f-9a84-4538-a76a-eb002eacf8d1",
+  "skipped": "published only as CSV"
+ },
+ "bpic2016_messages": {
+  "doi": "10.4121/uuid:c3f3ba2d-e81e-4274-87c7-882fa1dbab0d",
+  "skipped": "published only as CSV"
+ },
+ "bpic2016_complaints": {
+  "doi": "10.4121/uuid:e30ba0c8-0039-4835-a493-6e3aa2301d3f",
+  "skipped": "published only as CSV"
+ },
+ "bpic2017_loan": {
+  "doi": "10.4121/uuid:5f3067df-f10b-45da-b98b-86ae4c7a310b",
+  "article": "12696884",
+  "files": [
+   {
+    "name": "BPI Challenge 2017.xes.gz",
+    "size": 29658747,
+    "md5": "10b37a2f78e870d78406198403ff13d2"
+   }
+  ]
+ },
+ "bpic2018_cap": {
+  "doi": "10.4121/uuid:3301445f-95e8-4ff0-98a4-901f1f204972",
+  "article": "12688355",
+  "files": [
+   {
+    "name": "BPI Challenge 2018.xes.gz",
+    "size": 158270992,
+    "md5": "66e54ddaa6b50d81a0166766d6f7a5d4"
+   }
+  ]
+ },
+ "bpic2019_purchase": {
+  "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "article": "12715853",
+  "files": [
+   {
+    "name": "BPI_Challenge_2019.xes",
+    "size": 728558522,
+    "md5": "4eb909242351193a61e1c15b9c3cc814"
+   }
+  ]
+ },
+ "bpic2020_prepaid_travel_costs": {
+  "doi": "10.4121/uuid:52fb97d4-4588-43c9-9d04-3604d4613b51",
+  "article": "12696722",
+  "files": [
+   {
+    "name": "PrepaidTravelCost.xes.gz",
+    "size": 370047,
+    "md5": "b6ab8ee749e2954f09a4fef030960598"
+   }
+  ]
+ },
+ "bpic2020_travel_permit_data": {
+  "doi": "10.4121/uuid:52fb97d4-4588-43c9-9d04-3604d4613b51",
+  "article": "12718178",
+  "files": [
+   {
+    "name": "PermitLog.xes.gz",
+    "size": 1938192,
+    "md5": "b6e9ff00d946f6ad4c91eb6fb550aee4"
+   }
+  ]
+ },
+ "bpic2020_international_declarations": {
+  "doi": "10.4121/uuid:52fb97d4-4588-43c9-9d04-3604d4613b51",
+  "article": "12687374",
+  "files": [
+   {
+    "name": "InternationalDeclarations.xes.gz",
+    "size": 1581144,
+    "md5": "1ec65e046f70bb399cc6d2c154cd615a"
+   }
+  ]
+ },
+ "bpic2020_domestic_declarations": {
+  "doi": "10.4121/uuid:52fb97d4-4588-43c9-9d04-3604d4613b51",
+  "article": "12692543",
+  "files": [
+   {
+    "name": "DomesticDeclarations.xes.gz",
+    "size": 933930,
+    "md5": "6a78c39491498363ce4788e0e8ca75ef"
+   }
+  ]
+ },
+ "bpic2020_request_for_payment": {
+  "doi": "10.4121/uuid:52fb97d4-4588-43c9-9d04-3604d4613b51",
+  "article": "12706886",
+  "files": [
+   {
+    "name": "RequestForPayment.xes.gz",
+    "size": 696896,
+    "md5": "2eb4dd20e70b8de4e32cc3c239bde7f2"
+   }
+  ]
+ },
+ "road_traffic_fines": {
+  "doi": "10.4121/uuid:270fd440-1057-4fb9-89a9-b699b47990f5",
+  "article": "12683249",
+  "files": [
+   {
+    "name": "Road_Traffic_Fine_Management_Process.xes.gz",
+    "size": 3454978,
+    "md5": "dc4cae9a592938af92932ca6c043baeb"
+   }
+  ]
+ },
+ "sepsis": {
+  "doi": "10.4121/uuid:915d2bfb-7e84-49ad-a286-dc35f063a460",
+  "article": "12707639",
+  "files": [
+   {
+    "name": "Sepsis Cases - Event Log.xes.gz",
+    "size": 202508,
+    "md5": "b5671166ac71eb20680d3c74616c43d2"
+   }
+  ]
+ }
+}

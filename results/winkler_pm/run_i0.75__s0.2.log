@@ -1,0 +1,100 @@
+bpic2011_hospital__i0.75__s0.2 root {'ok': True, 'graph_s': 0.8429922930008615, 'roots': 57, 'ref_prefix_mismatches': 0, 'wall_s': 54.633512335996784}
+bpic2011_hospital__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.04563351800607052, 'states': 1, 'wall_s': 0.3463092200036044}
+bpic2011_hospital__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.051995376001286786, 'states': 1, 'wall_s': 0.09334326100361068}
+bpic2011_hospital__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.03084934600337874, 'states': 1, 'wall_s': 0.07215893499960657}
+bpic2011_hospital__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 25, 'complete': True, 'wall_s': 2.711103401998116}
+bpic2012_loan__i0.75__s0.2 root {'ok': True, 'graph_s': 0.487251122998714, 'roots': 34, 'ref_prefix_mismatches': 0, 'wall_s': 10.38711142000102}
+bpic2012_loan__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.0899729840020882, 'states': 4, 'wall_s': 0.4454493739976897}
+bpic2012_loan__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.024415007996140048, 'states': 4, 'wall_s': 0.06843155300157377}
+bpic2012_loan__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.02797310300229583, 'states': 4, 'wall_s': 0.07279298999492312}
+bpic2012_loan__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 7, 'complete': True, 'wall_s': 2.453555193002103}
+bpic2013_closed_problems__i0.75__s0.2 root {'ok': True, 'graph_s': 0.5880391109967604, 'roots': 44, 'ref_prefix_mismatches': 0, 'wall_s': 4.908942807996937}
+bpic2013_closed_problems__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.04571604199736612, 'states': 1, 'wall_s': 0.31677462800143985}
+bpic2013_closed_problems__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.02605585299897939, 'states': 1, 'wall_s': 0.06413525900279637}
+bpic2013_closed_problems__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.01662833300360944, 'states': 1, 'wall_s': 0.0569867250014795}
+bpic2013_closed_problems__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 12, 'complete': True, 'wall_s': 2.337641418998828}
+bpic2013_incidents__i0.75__s0.2 root {'ok': True, 'graph_s': 0.49341497299610637, 'roots': 42, 'ref_prefix_mismatches': 0, 'wall_s': 5.942914307001047}
+bpic2013_incidents__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.04253318799601402, 'states': 1, 'wall_s': 0.3229710189989419}
+bpic2013_incidents__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.02149234800162958, 'states': 1, 'wall_s': 0.05993077300081495}
+bpic2013_incidents__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.018733980003162287, 'states': 1, 'wall_s': 0.059985218998917844}
+bpic2013_incidents__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 18, 'complete': True, 'wall_s': 2.151651760999812}
+bpic2013_open_problems__i0.75__s0.2 root {'ok': True, 'graph_s': 0.1871108679988538, 'roots': 18, 'ref_prefix_mismatches': 0, 'wall_s': 3.2264299420057796}
+bpic2013_open_problems__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.04225104099896271, 'states': 1, 'wall_s': 0.3785053079991485}
+bpic2013_open_problems__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.009159528999589384, 'states': 1, 'wall_s': 0.06862051699863514}
+bpic2013_open_problems__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.023635823003132828, 'states': 1, 'wall_s': 0.07775295500323409}
+bpic2013_open_problems__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 4, 'complete': True, 'wall_s': 2.0608445899997605}
+bpic2015_m1__i0.75__s0.2 root {'ok': True, 'graph_s': 19.144502838003973, 'roots': 847, 'ref_prefix_mismatches': 0, 'wall_s': 373.36213463199965}
+bpic2015_m1__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.591121003002627}
+bpic2015_m1__i0.75__s0.2 lydia {'ok': True, 'compile_s': 5.457243142998777, 'states': 1, 'wall_s': 5.488759016996482}
+bpic2015_m1__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 0.08809976799966535, 'wall_s': 0.12199798799701966}
+bpic2015_m1__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 300003, 'complete': False, 'wall_s': 74.79956844200206}
+bpic2015_m2__i0.75__s0.2 root {'ok': False, 'status': 'timeout', 'wall_s': 600.3506041529981}
+bpic2015_m2__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.5440728379981}
+bpic2015_m2__i0.75__s0.2 lydia {'ok': True, 'compile_s': 20.845476378999592, 'states': 1, 'wall_s': 20.878074615000514}
+bpic2015_m2__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 7.317058938999253, 'wall_s': 7.356116307004413}
+bpic2015_m2__i0.75__s0.2 agg {'ok': False, 'status': 'error', 'wall_s': 71.24537139900349}
+bpic2015_m3__i0.75__s0.2 root {'ok': True, 'graph_s': 30.35539881099976, 'roots': 1472, 'ref_prefix_mismatches': 0, 'wall_s': 580.0231593179997}
+bpic2015_m3__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.54435498899693}
+bpic2015_m3__i0.75__s0.2 lydia {'ok': True, 'compile_s': 14.438688966998598, 'states': 1, 'wall_s': 14.472239380003884}
+bpic2015_m3__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 2.083220941000036, 'wall_s': 2.1242961719981395}
+bpic2015_m3__i0.75__s0.2 agg {'ok': False, 'status': 'error', 'wall_s': 67.12105398799758}
+bpic2015_m4__i0.75__s0.2 root {'ok': False, 'status': 'timeout', 'wall_s': 600.1242374249996}
+bpic2015_m4__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.54239044499991}
+bpic2015_m4__i0.75__s0.2 lydia {'ok': True, 'compile_s': 22.216772542997205, 'states': 1, 'wall_s': 22.24819695900078}
+bpic2015_m4__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 22.122543492994737, 'wall_s': 22.1636651680019}
+bpic2015_m4__i0.75__s0.2 agg {'ok': False, 'status': 'error', 'wall_s': 67.28228115199454}
+bpic2015_m5__i0.75__s0.2 root {'ok': False, 'status': 'timeout', 'wall_s': 600.0954215080055}
+bpic2015_m5__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.592578488998697}
+bpic2015_m5__i0.75__s0.2 lydia {'ok': True, 'compile_s': 32.146596231999865, 'states': 1, 'wall_s': 32.18237636300182}
+bpic2015_m5__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 117.89706734400534, 'wall_s': 117.93561047399999}
+bpic2015_m5__i0.75__s0.2 agg {'ok': False, 'status': 'error', 'wall_s': 78.76014545000362}
+bpic2017_loan__i0.75__s0.2 root {'ok': True, 'graph_s': 9.785354028994334, 'roots': 609, 'ref_prefix_mismatches': 0, 'wall_s': 207.05598556400219}
+bpic2017_loan__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.356299915998534}
+bpic2017_loan__i0.75__s0.2 lydia {'ok': True, 'compile_s': 2.1200257270029397, 'states': 1, 'wall_s': 2.1547288029978517}
+bpic2017_loan__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 0.08322806399519322, 'wall_s': 0.12160662999667693}
+bpic2017_loan__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 300001, 'complete': False, 'wall_s': 40.1797131600033}
+bpic2018_cap__i0.75__s0.2 root {'ok': True, 'graph_s': 15.047911036002915, 'roots': 865, 'ref_prefix_mismatches': 0, 'wall_s': 390.39601079699787}
+bpic2018_cap__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.396044324996183}
+bpic2018_cap__i0.75__s0.2 lydia {'ok': True, 'compile_s': 4.612535699998261, 'states': 1, 'wall_s': 4.647336826994433}
+bpic2018_cap__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 0.24363736899977084, 'wall_s': 0.27912933299376164}
+bpic2018_cap__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 300005, 'complete': False, 'wall_s': 45.32554982199508}
+bpic2019_purchase__i0.75__s0.2 root {'ok': True, 'graph_s': 2.0321129639996798, 'roots': 147, 'ref_prefix_mismatches': 0, 'wall_s': 21.903714050000417}
+bpic2019_purchase__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.10885380599938799, 'states': 1, 'wall_s': 0.3497819359981804}
+bpic2019_purchase__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.1841769770035171, 'states': 1, 'wall_s': 0.2168002889957279}
+bpic2019_purchase__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.02867642600176623, 'states': 1, 'wall_s': 0.06938216299749911}
+bpic2019_purchase__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 54, 'complete': True, 'wall_s': 3.428186787998129}
+bpic2020_domestic_declarations__i0.75__s0.2 root {'ok': True, 'graph_s': 3.0923344640032155, 'roots': 213, 'ref_prefix_mismatches': 0, 'wall_s': 16.63060947500344}
+bpic2020_domestic_declarations__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.1474236860012752, 'states': 1, 'wall_s': 0.38187555599870393}
+bpic2020_domestic_declarations__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.32967161999840755, 'states': 1, 'wall_s': 0.3624479810023331}
+bpic2020_domestic_declarations__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.021520673006307334, 'states': 1, 'wall_s': 0.07244082399847684}
+bpic2020_domestic_declarations__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 231, 'complete': True, 'wall_s': 4.456857654004125}
+bpic2020_international_declarations__i0.75__s0.2 root {'ok': True, 'graph_s': 9.703219349001301, 'roots': 597, 'ref_prefix_mismatches': 0, 'wall_s': 75.59197967799992}
+bpic2020_international_declarations__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.391824523998366}
+bpic2020_international_declarations__i0.75__s0.2 lydia {'ok': True, 'compile_s': 2.184168886997213, 'states': 1, 'wall_s': 2.230924766001408}
+bpic2020_international_declarations__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 0.06354111700056819, 'wall_s': 0.10089540400076658}
+bpic2020_international_declarations__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 300001, 'complete': False, 'wall_s': 45.65841601300053}
+bpic2020_prepaid_travel_costs__i0.75__s0.2 root {'ok': True, 'graph_s': 3.938911258999724, 'roots': 267, 'ref_prefix_mismatches': 0, 'wall_s': 26.432286356997793}
+bpic2020_prepaid_travel_costs__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.1943262400018284, 'states': 1, 'wall_s': 0.4289033310051309}
+bpic2020_prepaid_travel_costs__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.4717156709957635, 'states': 1, 'wall_s': 0.5032616590033285}
+bpic2020_prepaid_travel_costs__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.03501762099767802, 'states': 1, 'wall_s': 0.0729347360029351}
+bpic2020_prepaid_travel_costs__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 1312, 'complete': True, 'wall_s': 5.234336785004416}
+bpic2020_request_for_payment__i0.75__s0.2 root {'ok': True, 'graph_s': 2.9091776510031195, 'roots': 204, 'ref_prefix_mismatches': 0, 'wall_s': 15.48865793999721}
+bpic2020_request_for_payment__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.1360540099994978, 'states': 1, 'wall_s': 0.38127952400100185}
+bpic2020_request_for_payment__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.2983464799981448, 'states': 1, 'wall_s': 0.332035398001608}
+bpic2020_request_for_payment__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.023870269003964495, 'states': 1, 'wall_s': 0.06254109599831281}
+bpic2020_request_for_payment__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 255, 'complete': True, 'wall_s': 4.319907481003611}
+bpic2020_travel_permit_data__i0.75__s0.2 root {'ok': True, 'graph_s': 8.471130145000643, 'roots': 525, 'ref_prefix_mismatches': 0, 'wall_s': 70.25642767799582}
+bpic2020_travel_permit_data__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.35966909900162}
+bpic2020_travel_permit_data__i0.75__s0.2 lydia {'ok': True, 'compile_s': 1.731708779996552, 'states': 1, 'wall_s': 1.766625636999379}
+bpic2020_travel_permit_data__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 0.04457326700503472, 'wall_s': 0.0965089059973252}
+bpic2020_travel_permit_data__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 300001, 'complete': False, 'wall_s': 54.94923414799996}
+road_traffic_fines__i0.75__s0.2 root {'ok': True, 'graph_s': 0.07795236299716635, 'roots': 8, 'ref_prefix_mismatches': 0, 'wall_s': 1.8883913870013203}
+road_traffic_fines__i0.75__s0.2 mona {'ok': True, 'compile_s': 0.03784407799685141, 'states': 3, 'wall_s': 0.31241853599931346}
+road_traffic_fines__i0.75__s0.2 lydia {'ok': True, 'compile_s': 0.0056438079991494305, 'states': 3, 'wall_s': 0.041572579997591674}
+road_traffic_fines__i0.75__s0.2 spot {'ok': True, 'compile_s': 0.0102457660032087, 'states': 3, 'wall_s': 0.052470754002570175}
+road_traffic_fines__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 3, 'complete': True, 'wall_s': 1.5508027629985008}
+sepsis__i0.75__s0.2 root {'ok': True, 'graph_s': 8.284638691999135, 'roots': 518, 'ref_prefix_mismatches': 0, 'wall_s': 73.63453613000456}
+sepsis__i0.75__s0.2 mona {'ok': False, 'status': 'error', 'wall_s': 30.34759703700547}
+sepsis__i0.75__s0.2 lydia {'ok': True, 'compile_s': 1.6977036520038382, 'states': 1, 'wall_s': 1.7317388379960903}
+sepsis__i0.75__s0.2 spot {'ok': False, 'status': 'error', 'compile_s': 0.04702729600103339, 'wall_s': 0.085082596000575}
+sepsis__i0.75__s0.2 agg {'ok': True, 'aggregate_states': 300001, 'complete': False, 'wall_s': 43.23271608600044}

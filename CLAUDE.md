@@ -24,6 +24,9 @@ roadmap. Venue, title and author order are author decisions.
 - `other/` (the companion DeepDFA paper, the historical fork, old LaTeX),
   `to_delete/` and `papers/` are not part of the active project. Do not mix
   their code or results with the parent.
+- Reuse what exists before building anything: put papers you find in `papers/`
+  and released code in `third_party/` (pinned to a commit), and use them
+  rather than reimplementing.
 
 ## Claim discipline
 

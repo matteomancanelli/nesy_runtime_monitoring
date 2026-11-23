@@ -1,0 +1,51 @@
+set,id,formula,regime,length,categorical_read_once,monitor_vs_categorical_max,monitor_vs_categorical_mean
+dltlf_templates,chain_succession,G(a -> X(b)),dirichlet,10,False,0.06713857666712503,0.0157658291348967
+dltlf_templates,chain_succession,G(a -> X(b)),noisy_0.01,10,False,0.016213845822846906,0.0004501335681217904
+dltlf_templates,chain_succession,G(a -> X(b)),noisy_0.05,10,False,0.05833379461864219,0.00292499510138001
+dltlf_templates,chain_succession,G(a -> X(b)),noisy_0.1,10,False,0.08827762224299308,0.004294865283670625
+dltlf_templates,chain_succession,G(a -> X(b)),noisy_0.2,10,False,0.09697023616246647,0.008754534418688967
+dltlf_templates,not_chain_succession,G(a -> !X(b)),dirichlet,10,False,0.0692979521719056,0.017655465957141413
+dltlf_templates,not_chain_succession,G(a -> !X(b)),noisy_0.01,10,False,0.016467067268226013,0.0006283071645006167
+dltlf_templates,not_chain_succession,G(a -> !X(b)),noisy_0.05,10,False,0.05413151680495353,0.002839120332948995
+dltlf_templates,not_chain_succession,G(a -> !X(b)),noisy_0.1,10,False,0.08790393470174558,0.005750789293494935
+dltlf_templates,not_chain_succession,G(a -> !X(b)),noisy_0.2,10,False,0.13185463360715238,0.009553008526870339
+dltlf_templates,chain_precedence,G(X(b) -> a),dirichlet,10,False,0.0540154616612572,0.01740906899258468
+dltlf_templates,chain_precedence,G(X(b) -> a),noisy_0.01,10,False,0.0139210115955688,0.0005213941159021753
+dltlf_templates,chain_precedence,G(X(b) -> a),noisy_0.05,10,False,0.047603915921462424,0.0026069194037225732
+dltlf_templates,chain_precedence,G(X(b) -> a),noisy_0.1,10,False,0.0864386535731709,0.004524207752609572
+dltlf_templates,chain_precedence,G(X(b) -> a),noisy_0.2,10,False,0.12348993223476783,0.009119668863545097
+dltlf_templates,responded_existence,F(a) -> F(b),dirichlet,10,False,0.010655672818507878,0.0014984201740445323
+dltlf_templates,responded_existence,F(a) -> F(b),noisy_0.01,10,False,0.0036210353753775883,1.2932045002015776e-05
+dltlf_templates,responded_existence,F(a) -> F(b),noisy_0.05,10,False,0.03748892340620957,0.0001662569433818124
+dltlf_templates,responded_existence,F(a) -> F(b),noisy_0.1,10,False,0.07594979359856735,0.00036851421094347614
+dltlf_templates,responded_existence,F(a) -> F(b),noisy_0.2,10,False,0.03748480864434234,0.0006069156715844957
+dltlf_templates,not_coexistence,F(a) -> !F(b),dirichlet,10,False,0.021368672814776724,0.0015294979873328978
+dltlf_templates,not_coexistence,F(a) -> !F(b),noisy_0.01,10,False,0.003579790345542899,1.4334014387382873e-05
+dltlf_templates,not_coexistence,F(a) -> !F(b),noisy_0.05,10,False,0.023655396448348243,0.0001944820074677732
+dltlf_templates,not_coexistence,F(a) -> !F(b),noisy_0.1,10,False,0.06097704307097107,0.0005039358633975442
+dltlf_templates,not_coexistence,F(a) -> !F(b),noisy_0.2,10,False,0.027270153386679596,0.0005189669809626122
+dltlf_bench_root,set1_K3:G((x4 -> X(y5))),G((x4 -> X(y5))),dirichlet,10,True,1.6653345369377348e-15,2.465441858914147e-16
+dltlf_bench_root,set1_K3:G((x4 -> X(y5))),G((x4 -> X(y5))),noisy_0.01,10,True,3.885780586188048e-15,2.0895462323664534e-16
+dltlf_bench_root,set1_K3:G((x4 -> X(y5))),G((x4 -> X(y5))),noisy_0.05,10,True,2.220446049250313e-15,1.640156453920085e-16
+dltlf_bench_root,set1_K3:G((x4 -> X(y5))),G((x4 -> X(y5))),noisy_0.1,10,True,3.1086244689504383e-15,2.1713968610884603e-16
+dltlf_bench_root,set1_K3:G((x4 -> X(y5))),G((x4 -> X(y5))),noisy_0.2,10,True,2.6645352591003757e-15,2.4712837392722414e-16
+dltlf_bench_root,set1_K4:G(((x6 | y5) -> !(X(z7)))),G(((x6 | y5) -> !(X(z7)))),dirichlet,10,True,5.440092820663267e-15,1.264938674638838e-15
+dltlf_bench_root,set1_K4:G(((x6 | y5) -> !(X(z7)))),G(((x6 | y5) -> !(X(z7)))),noisy_0.01,10,True,6.8833827526759706e-15,1.1947542773637041e-15
+dltlf_bench_root,set1_K4:G(((x6 | y5) -> !(X(z7)))),G(((x6 | y5) -> !(X(z7)))),noisy_0.05,10,True,5.995204332975845e-15,1.1732198295277742e-15
+dltlf_bench_root,set1_K4:G(((x6 | y5) -> !(X(z7)))),G(((x6 | y5) -> !(X(z7)))),noisy_0.1,10,True,6.8833827526759706e-15,1.1968609426021154e-15
+dltlf_bench_root,set1_K4:G(((x6 | y5) -> !(X(z7)))),G(((x6 | y5) -> !(X(z7)))),noisy_0.2,10,True,6.661338147750939e-15,1.293204164088714e-15
+dltlf_bench_root,set2_K2:G((X((y0 | z2)) -> x3)),G((X((y0 | z2)) -> x3)),dirichlet,10,True,2.498001805406602e-16,1.7589062666209174e-17
+dltlf_bench_root,set2_K2:G((X((y0 | z2)) -> x3)),G((X((y0 | z2)) -> x3)),noisy_0.01,10,True,5.551115123125783e-16,1.1427842143348779e-17
+dltlf_bench_root,set2_K2:G((X((y0 | z2)) -> x3)),G((X((y0 | z2)) -> x3)),noisy_0.05,10,True,8.881784197001252e-16,1.6066772726280483e-17
+dltlf_bench_root,set2_K2:G((X((y0 | z2)) -> x3)),G((X((y0 | z2)) -> x3)),noisy_0.1,10,True,7.771561172376096e-16,1.827690350702368e-17
+dltlf_bench_root,set2_K2:G((X((y0 | z2)) -> x3)),G((X((y0 | z2)) -> x3)),noisy_0.2,10,True,4.996003610813204e-16,1.8701011836860945e-17
+dltlf_bench_root,set2_K3:(F(x4) -> F(y5)),(F(x4) -> F(y5)),dirichlet,10,True,3.6637359812630166e-15,8.257283745649602e-16
+dltlf_bench_root,set2_K3:(F(x4) -> F(y5)),(F(x4) -> F(y5)),noisy_0.01,10,True,3.885780586188048e-15,8.716663594263499e-16
+dltlf_bench_root,set2_K3:(F(x4) -> F(y5)),(F(x4) -> F(y5)),noisy_0.05,10,True,3.9968028886505635e-15,8.027432885082675e-16
+dltlf_bench_root,set2_K3:(F(x4) -> F(y5)),(F(x4) -> F(y5)),noisy_0.1,10,True,3.885780586188048e-15,8.521558025192943e-16
+dltlf_bench_root,set2_K3:(F(x4) -> F(y5)),(F(x4) -> F(y5)),noisy_0.2,10,True,3.219646771412954e-15,8.098177076837354e-16
+dltlf_bench_root,set2_K4:(F((x6 | y4)) -> !(F(z7))),(F((x6 | y4)) -> !(F(z7))),dirichlet,10,True,2.55351295663786e-15,4.124305064134859e-16
+dltlf_bench_root,set2_K4:(F((x6 | y4)) -> !(F(z7))),(F((x6 | y4)) -> !(F(z7))),noisy_0.01,10,True,4.107825191113079e-15,4.650634436457387e-16
+dltlf_bench_root,set2_K4:(F((x6 | y4)) -> !(F(z7))),(F((x6 | y4)) -> !(F(z7))),noisy_0.05,10,True,3.1086244689504383e-15,4.2992686777562686e-16
+dltlf_bench_root,set2_K4:(F((x6 | y4)) -> !(F(z7))),(F((x6 | y4)) -> !(F(z7))),noisy_0.1,10,True,3.885780586188048e-15,4.552083883653209e-16
+dltlf_bench_root,set2_K4:(F((x6 | y4)) -> !(F(z7))),(F((x6 | y4)) -> !(F(z7))),noisy_0.2,10,True,4.218847493575595e-15,4.648850598452378e-16

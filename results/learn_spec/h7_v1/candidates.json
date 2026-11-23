@@ -1,0 +1,4400 @@
+[
+  {
+    "id": 0,
+    "template": "existence",
+    "formula": "F(t0)",
+    "aliases": [
+      [
+        "existence",
+        "F(t0)"
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "template": "existence",
+    "formula": "F(t1)",
+    "aliases": [
+      [
+        "existence",
+        "F(t1)"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "template": "existence",
+    "formula": "F(t2)",
+    "aliases": [
+      [
+        "existence",
+        "F(t2)"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "template": "existence",
+    "formula": "F(t3)",
+    "aliases": [
+      [
+        "existence",
+        "F(t3)"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "template": "existence",
+    "formula": "F(t4)",
+    "aliases": [
+      [
+        "existence",
+        "F(t4)"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "template": "existence",
+    "formula": "F(t5)",
+    "aliases": [
+      [
+        "existence",
+        "F(t5)"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "template": "absence2",
+    "formula": "!(F(t0 & X(F(t0))))",
+    "aliases": [
+      [
+        "absence2",
+        "!(F(t0 & X(F(t0))))"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "template": "absence2",
+    "formula": "!(F(t1 & X(F(t1))))",
+    "aliases": [
+      [
+        "absence2",
+        "!(F(t1 & X(F(t1))))"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "template": "absence2",
+    "formula": "!(F(t2 & X(F(t2))))",
+    "aliases": [
+      [
+        "absence2",
+        "!(F(t2 & X(F(t2))))"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "template": "absence2",
+    "formula": "!(F(t3 & X(F(t3))))",
+    "aliases": [
+      [
+        "absence2",
+        "!(F(t3 & X(F(t3))))"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "template": "absence2",
+    "formula": "!(F(t4 & X(F(t4))))",
+    "aliases": [
+      [
+        "absence2",
+        "!(F(t4 & X(F(t4))))"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "template": "absence2",
+    "formula": "!(F(t5 & X(F(t5))))",
+    "aliases": [
+      [
+        "absence2",
+        "!(F(t5 & X(F(t5))))"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "template": "init",
+    "formula": "t0",
+    "aliases": [
+      [
+        "init",
+        "t0"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "template": "init",
+    "formula": "t1",
+    "aliases": [
+      [
+        "init",
+        "t1"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "template": "init",
+    "formula": "t2",
+    "aliases": [
+      [
+        "init",
+        "t2"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "template": "init",
+    "formula": "t3",
+    "aliases": [
+      [
+        "init",
+        "t3"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "template": "init",
+    "formula": "t4",
+    "aliases": [
+      [
+        "init",
+        "t4"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "template": "init",
+    "formula": "t5",
+    "aliases": [
+      [
+        "init",
+        "t5"
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "template": "resp_existence",
+    "formula": "(F(t0) -> F(t1))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t0) -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "template": "resp_existence",
+    "formula": "(F(t0) -> F(t2))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t0) -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "template": "resp_existence",
+    "formula": "(F(t0) -> F(t3))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t0) -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "template": "resp_existence",
+    "formula": "(F(t0) -> F(t4))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t0) -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "template": "resp_existence",
+    "formula": "(F(t0) -> F(t5))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t0) -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "template": "resp_existence",
+    "formula": "(F(t1) -> F(t0))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t1) -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "template": "resp_existence",
+    "formula": "(F(t1) -> F(t2))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t1) -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "template": "resp_existence",
+    "formula": "(F(t1) -> F(t3))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t1) -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "template": "resp_existence",
+    "formula": "(F(t1) -> F(t4))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t1) -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "template": "resp_existence",
+    "formula": "(F(t1) -> F(t5))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t1) -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "template": "resp_existence",
+    "formula": "(F(t2) -> F(t0))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t2) -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "template": "resp_existence",
+    "formula": "(F(t2) -> F(t1))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t2) -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "template": "resp_existence",
+    "formula": "(F(t2) -> F(t3))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t2) -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "template": "resp_existence",
+    "formula": "(F(t2) -> F(t4))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t2) -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "template": "resp_existence",
+    "formula": "(F(t2) -> F(t5))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t2) -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "template": "resp_existence",
+    "formula": "(F(t3) -> F(t0))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t3) -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "template": "resp_existence",
+    "formula": "(F(t3) -> F(t1))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t3) -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "template": "resp_existence",
+    "formula": "(F(t3) -> F(t2))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t3) -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "template": "resp_existence",
+    "formula": "(F(t3) -> F(t4))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t3) -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "template": "resp_existence",
+    "formula": "(F(t3) -> F(t5))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t3) -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "template": "resp_existence",
+    "formula": "(F(t4) -> F(t0))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t4) -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "template": "resp_existence",
+    "formula": "(F(t4) -> F(t1))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t4) -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "template": "resp_existence",
+    "formula": "(F(t4) -> F(t2))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t4) -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "template": "resp_existence",
+    "formula": "(F(t4) -> F(t3))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t4) -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "template": "resp_existence",
+    "formula": "(F(t4) -> F(t5))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t4) -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "template": "resp_existence",
+    "formula": "(F(t5) -> F(t0))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t5) -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "template": "resp_existence",
+    "formula": "(F(t5) -> F(t1))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t5) -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "template": "resp_existence",
+    "formula": "(F(t5) -> F(t2))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t5) -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "template": "resp_existence",
+    "formula": "(F(t5) -> F(t3))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t5) -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "template": "resp_existence",
+    "formula": "(F(t5) -> F(t4))",
+    "aliases": [
+      [
+        "resp_existence",
+        "(F(t5) -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "template": "coexistence",
+    "formula": "((F(t0) -> F(t1)) & (F(t1) -> F(t0)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t0) -> F(t1)) & (F(t1) -> F(t0)))"
+      ],
+      [
+        "coexistence",
+        "((F(t1) -> F(t0)) & (F(t0) -> F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "template": "coexistence",
+    "formula": "((F(t0) -> F(t2)) & (F(t2) -> F(t0)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t0) -> F(t2)) & (F(t2) -> F(t0)))"
+      ],
+      [
+        "coexistence",
+        "((F(t2) -> F(t0)) & (F(t0) -> F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "template": "coexistence",
+    "formula": "((F(t0) -> F(t3)) & (F(t3) -> F(t0)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t0) -> F(t3)) & (F(t3) -> F(t0)))"
+      ],
+      [
+        "coexistence",
+        "((F(t3) -> F(t0)) & (F(t0) -> F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 51,
+    "template": "coexistence",
+    "formula": "((F(t0) -> F(t4)) & (F(t4) -> F(t0)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t0) -> F(t4)) & (F(t4) -> F(t0)))"
+      ],
+      [
+        "coexistence",
+        "((F(t4) -> F(t0)) & (F(t0) -> F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 52,
+    "template": "coexistence",
+    "formula": "((F(t0) -> F(t5)) & (F(t5) -> F(t0)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t0) -> F(t5)) & (F(t5) -> F(t0)))"
+      ],
+      [
+        "coexistence",
+        "((F(t5) -> F(t0)) & (F(t0) -> F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 53,
+    "template": "coexistence",
+    "formula": "((F(t1) -> F(t2)) & (F(t2) -> F(t1)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t1) -> F(t2)) & (F(t2) -> F(t1)))"
+      ],
+      [
+        "coexistence",
+        "((F(t2) -> F(t1)) & (F(t1) -> F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 54,
+    "template": "coexistence",
+    "formula": "((F(t1) -> F(t3)) & (F(t3) -> F(t1)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t1) -> F(t3)) & (F(t3) -> F(t1)))"
+      ],
+      [
+        "coexistence",
+        "((F(t3) -> F(t1)) & (F(t1) -> F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 55,
+    "template": "coexistence",
+    "formula": "((F(t1) -> F(t4)) & (F(t4) -> F(t1)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t1) -> F(t4)) & (F(t4) -> F(t1)))"
+      ],
+      [
+        "coexistence",
+        "((F(t4) -> F(t1)) & (F(t1) -> F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 56,
+    "template": "coexistence",
+    "formula": "((F(t1) -> F(t5)) & (F(t5) -> F(t1)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t1) -> F(t5)) & (F(t5) -> F(t1)))"
+      ],
+      [
+        "coexistence",
+        "((F(t5) -> F(t1)) & (F(t1) -> F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 57,
+    "template": "coexistence",
+    "formula": "((F(t2) -> F(t3)) & (F(t3) -> F(t2)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t2) -> F(t3)) & (F(t3) -> F(t2)))"
+      ],
+      [
+        "coexistence",
+        "((F(t3) -> F(t2)) & (F(t2) -> F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 58,
+    "template": "coexistence",
+    "formula": "((F(t2) -> F(t4)) & (F(t4) -> F(t2)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t2) -> F(t4)) & (F(t4) -> F(t2)))"
+      ],
+      [
+        "coexistence",
+        "((F(t4) -> F(t2)) & (F(t2) -> F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 59,
+    "template": "coexistence",
+    "formula": "((F(t2) -> F(t5)) & (F(t5) -> F(t2)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t2) -> F(t5)) & (F(t5) -> F(t2)))"
+      ],
+      [
+        "coexistence",
+        "((F(t5) -> F(t2)) & (F(t2) -> F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 60,
+    "template": "coexistence",
+    "formula": "((F(t3) -> F(t4)) & (F(t4) -> F(t3)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t3) -> F(t4)) & (F(t4) -> F(t3)))"
+      ],
+      [
+        "coexistence",
+        "((F(t4) -> F(t3)) & (F(t3) -> F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 61,
+    "template": "coexistence",
+    "formula": "((F(t3) -> F(t5)) & (F(t5) -> F(t3)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t3) -> F(t5)) & (F(t5) -> F(t3)))"
+      ],
+      [
+        "coexistence",
+        "((F(t5) -> F(t3)) & (F(t3) -> F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 62,
+    "template": "coexistence",
+    "formula": "((F(t4) -> F(t5)) & (F(t5) -> F(t4)))",
+    "aliases": [
+      [
+        "coexistence",
+        "((F(t4) -> F(t5)) & (F(t5) -> F(t4)))"
+      ],
+      [
+        "coexistence",
+        "((F(t5) -> F(t4)) & (F(t4) -> F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 63,
+    "template": "response",
+    "formula": "G(t0 -> F(t1))",
+    "aliases": [
+      [
+        "response",
+        "G(t0 -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 64,
+    "template": "response",
+    "formula": "G(t0 -> F(t2))",
+    "aliases": [
+      [
+        "response",
+        "G(t0 -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 65,
+    "template": "response",
+    "formula": "G(t0 -> F(t3))",
+    "aliases": [
+      [
+        "response",
+        "G(t0 -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 66,
+    "template": "response",
+    "formula": "G(t0 -> F(t4))",
+    "aliases": [
+      [
+        "response",
+        "G(t0 -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 67,
+    "template": "response",
+    "formula": "G(t0 -> F(t5))",
+    "aliases": [
+      [
+        "response",
+        "G(t0 -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 68,
+    "template": "response",
+    "formula": "G(t1 -> F(t0))",
+    "aliases": [
+      [
+        "response",
+        "G(t1 -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 69,
+    "template": "response",
+    "formula": "G(t1 -> F(t2))",
+    "aliases": [
+      [
+        "response",
+        "G(t1 -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 70,
+    "template": "response",
+    "formula": "G(t1 -> F(t3))",
+    "aliases": [
+      [
+        "response",
+        "G(t1 -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 71,
+    "template": "response",
+    "formula": "G(t1 -> F(t4))",
+    "aliases": [
+      [
+        "response",
+        "G(t1 -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 72,
+    "template": "response",
+    "formula": "G(t1 -> F(t5))",
+    "aliases": [
+      [
+        "response",
+        "G(t1 -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 73,
+    "template": "response",
+    "formula": "G(t2 -> F(t0))",
+    "aliases": [
+      [
+        "response",
+        "G(t2 -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 74,
+    "template": "response",
+    "formula": "G(t2 -> F(t1))",
+    "aliases": [
+      [
+        "response",
+        "G(t2 -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 75,
+    "template": "response",
+    "formula": "G(t2 -> F(t3))",
+    "aliases": [
+      [
+        "response",
+        "G(t2 -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 76,
+    "template": "response",
+    "formula": "G(t2 -> F(t4))",
+    "aliases": [
+      [
+        "response",
+        "G(t2 -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 77,
+    "template": "response",
+    "formula": "G(t2 -> F(t5))",
+    "aliases": [
+      [
+        "response",
+        "G(t2 -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 78,
+    "template": "response",
+    "formula": "G(t3 -> F(t0))",
+    "aliases": [
+      [
+        "response",
+        "G(t3 -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 79,
+    "template": "response",
+    "formula": "G(t3 -> F(t1))",
+    "aliases": [
+      [
+        "response",
+        "G(t3 -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 80,
+    "template": "response",
+    "formula": "G(t3 -> F(t2))",
+    "aliases": [
+      [
+        "response",
+        "G(t3 -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 81,
+    "template": "response",
+    "formula": "G(t3 -> F(t4))",
+    "aliases": [
+      [
+        "response",
+        "G(t3 -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 82,
+    "template": "response",
+    "formula": "G(t3 -> F(t5))",
+    "aliases": [
+      [
+        "response",
+        "G(t3 -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 83,
+    "template": "response",
+    "formula": "G(t4 -> F(t0))",
+    "aliases": [
+      [
+        "response",
+        "G(t4 -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 84,
+    "template": "response",
+    "formula": "G(t4 -> F(t1))",
+    "aliases": [
+      [
+        "response",
+        "G(t4 -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 85,
+    "template": "response",
+    "formula": "G(t4 -> F(t2))",
+    "aliases": [
+      [
+        "response",
+        "G(t4 -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 86,
+    "template": "response",
+    "formula": "G(t4 -> F(t3))",
+    "aliases": [
+      [
+        "response",
+        "G(t4 -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 87,
+    "template": "response",
+    "formula": "G(t4 -> F(t5))",
+    "aliases": [
+      [
+        "response",
+        "G(t4 -> F(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 88,
+    "template": "response",
+    "formula": "G(t5 -> F(t0))",
+    "aliases": [
+      [
+        "response",
+        "G(t5 -> F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 89,
+    "template": "response",
+    "formula": "G(t5 -> F(t1))",
+    "aliases": [
+      [
+        "response",
+        "G(t5 -> F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 90,
+    "template": "response",
+    "formula": "G(t5 -> F(t2))",
+    "aliases": [
+      [
+        "response",
+        "G(t5 -> F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 91,
+    "template": "response",
+    "formula": "G(t5 -> F(t3))",
+    "aliases": [
+      [
+        "response",
+        "G(t5 -> F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 92,
+    "template": "response",
+    "formula": "G(t5 -> F(t4))",
+    "aliases": [
+      [
+        "response",
+        "G(t5 -> F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 93,
+    "template": "precedence",
+    "formula": "((!t1 U t0) | G(!t1))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t1 U t0) | G(!t1))"
+      ]
+    ]
+  },
+  {
+    "id": 94,
+    "template": "precedence",
+    "formula": "((!t2 U t0) | G(!t2))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t2 U t0) | G(!t2))"
+      ]
+    ]
+  },
+  {
+    "id": 95,
+    "template": "precedence",
+    "formula": "((!t3 U t0) | G(!t3))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t3 U t0) | G(!t3))"
+      ]
+    ]
+  },
+  {
+    "id": 96,
+    "template": "precedence",
+    "formula": "((!t4 U t0) | G(!t4))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t4 U t0) | G(!t4))"
+      ]
+    ]
+  },
+  {
+    "id": 97,
+    "template": "precedence",
+    "formula": "((!t5 U t0) | G(!t5))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t5 U t0) | G(!t5))"
+      ]
+    ]
+  },
+  {
+    "id": 98,
+    "template": "precedence",
+    "formula": "((!t0 U t1) | G(!t0))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t0 U t1) | G(!t0))"
+      ]
+    ]
+  },
+  {
+    "id": 99,
+    "template": "precedence",
+    "formula": "((!t2 U t1) | G(!t2))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t2 U t1) | G(!t2))"
+      ]
+    ]
+  },
+  {
+    "id": 100,
+    "template": "precedence",
+    "formula": "((!t3 U t1) | G(!t3))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t3 U t1) | G(!t3))"
+      ]
+    ]
+  },
+  {
+    "id": 101,
+    "template": "precedence",
+    "formula": "((!t4 U t1) | G(!t4))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t4 U t1) | G(!t4))"
+      ]
+    ]
+  },
+  {
+    "id": 102,
+    "template": "precedence",
+    "formula": "((!t5 U t1) | G(!t5))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t5 U t1) | G(!t5))"
+      ]
+    ]
+  },
+  {
+    "id": 103,
+    "template": "precedence",
+    "formula": "((!t0 U t2) | G(!t0))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t0 U t2) | G(!t0))"
+      ]
+    ]
+  },
+  {
+    "id": 104,
+    "template": "precedence",
+    "formula": "((!t1 U t2) | G(!t1))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t1 U t2) | G(!t1))"
+      ]
+    ]
+  },
+  {
+    "id": 105,
+    "template": "precedence",
+    "formula": "((!t3 U t2) | G(!t3))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t3 U t2) | G(!t3))"
+      ]
+    ]
+  },
+  {
+    "id": 106,
+    "template": "precedence",
+    "formula": "((!t4 U t2) | G(!t4))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t4 U t2) | G(!t4))"
+      ]
+    ]
+  },
+  {
+    "id": 107,
+    "template": "precedence",
+    "formula": "((!t5 U t2) | G(!t5))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t5 U t2) | G(!t5))"
+      ]
+    ]
+  },
+  {
+    "id": 108,
+    "template": "precedence",
+    "formula": "((!t0 U t3) | G(!t0))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t0 U t3) | G(!t0))"
+      ]
+    ]
+  },
+  {
+    "id": 109,
+    "template": "precedence",
+    "formula": "((!t1 U t3) | G(!t1))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t1 U t3) | G(!t1))"
+      ]
+    ]
+  },
+  {
+    "id": 110,
+    "template": "precedence",
+    "formula": "((!t2 U t3) | G(!t2))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t2 U t3) | G(!t2))"
+      ]
+    ]
+  },
+  {
+    "id": 111,
+    "template": "precedence",
+    "formula": "((!t4 U t3) | G(!t4))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t4 U t3) | G(!t4))"
+      ]
+    ]
+  },
+  {
+    "id": 112,
+    "template": "precedence",
+    "formula": "((!t5 U t3) | G(!t5))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t5 U t3) | G(!t5))"
+      ]
+    ]
+  },
+  {
+    "id": 113,
+    "template": "precedence",
+    "formula": "((!t0 U t4) | G(!t0))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t0 U t4) | G(!t0))"
+      ]
+    ]
+  },
+  {
+    "id": 114,
+    "template": "precedence",
+    "formula": "((!t1 U t4) | G(!t1))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t1 U t4) | G(!t1))"
+      ]
+    ]
+  },
+  {
+    "id": 115,
+    "template": "precedence",
+    "formula": "((!t2 U t4) | G(!t2))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t2 U t4) | G(!t2))"
+      ]
+    ]
+  },
+  {
+    "id": 116,
+    "template": "precedence",
+    "formula": "((!t3 U t4) | G(!t3))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t3 U t4) | G(!t3))"
+      ]
+    ]
+  },
+  {
+    "id": 117,
+    "template": "precedence",
+    "formula": "((!t5 U t4) | G(!t5))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t5 U t4) | G(!t5))"
+      ]
+    ]
+  },
+  {
+    "id": 118,
+    "template": "precedence",
+    "formula": "((!t0 U t5) | G(!t0))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t0 U t5) | G(!t0))"
+      ]
+    ]
+  },
+  {
+    "id": 119,
+    "template": "precedence",
+    "formula": "((!t1 U t5) | G(!t1))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t1 U t5) | G(!t1))"
+      ]
+    ]
+  },
+  {
+    "id": 120,
+    "template": "precedence",
+    "formula": "((!t2 U t5) | G(!t2))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t2 U t5) | G(!t2))"
+      ]
+    ]
+  },
+  {
+    "id": 121,
+    "template": "precedence",
+    "formula": "((!t3 U t5) | G(!t3))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t3 U t5) | G(!t3))"
+      ]
+    ]
+  },
+  {
+    "id": 122,
+    "template": "precedence",
+    "formula": "((!t4 U t5) | G(!t4))",
+    "aliases": [
+      [
+        "precedence",
+        "((!t4 U t5) | G(!t4))"
+      ]
+    ]
+  },
+  {
+    "id": 123,
+    "template": "succession",
+    "formula": "(G(t0 -> F(t1)) & ((!t1 U t0) | G(!t1)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t0 -> F(t1)) & ((!t1 U t0) | G(!t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 124,
+    "template": "succession",
+    "formula": "(G(t0 -> F(t2)) & ((!t2 U t0) | G(!t2)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t0 -> F(t2)) & ((!t2 U t0) | G(!t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 125,
+    "template": "succession",
+    "formula": "(G(t0 -> F(t3)) & ((!t3 U t0) | G(!t3)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t0 -> F(t3)) & ((!t3 U t0) | G(!t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 126,
+    "template": "succession",
+    "formula": "(G(t0 -> F(t4)) & ((!t4 U t0) | G(!t4)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t0 -> F(t4)) & ((!t4 U t0) | G(!t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 127,
+    "template": "succession",
+    "formula": "(G(t0 -> F(t5)) & ((!t5 U t0) | G(!t5)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t0 -> F(t5)) & ((!t5 U t0) | G(!t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 128,
+    "template": "succession",
+    "formula": "(G(t1 -> F(t0)) & ((!t0 U t1) | G(!t0)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t1 -> F(t0)) & ((!t0 U t1) | G(!t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 129,
+    "template": "succession",
+    "formula": "(G(t1 -> F(t2)) & ((!t2 U t1) | G(!t2)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t1 -> F(t2)) & ((!t2 U t1) | G(!t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 130,
+    "template": "succession",
+    "formula": "(G(t1 -> F(t3)) & ((!t3 U t1) | G(!t3)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t1 -> F(t3)) & ((!t3 U t1) | G(!t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 131,
+    "template": "succession",
+    "formula": "(G(t1 -> F(t4)) & ((!t4 U t1) | G(!t4)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t1 -> F(t4)) & ((!t4 U t1) | G(!t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 132,
+    "template": "succession",
+    "formula": "(G(t1 -> F(t5)) & ((!t5 U t1) | G(!t5)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t1 -> F(t5)) & ((!t5 U t1) | G(!t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 133,
+    "template": "succession",
+    "formula": "(G(t2 -> F(t0)) & ((!t0 U t2) | G(!t0)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t2 -> F(t0)) & ((!t0 U t2) | G(!t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 134,
+    "template": "succession",
+    "formula": "(G(t2 -> F(t1)) & ((!t1 U t2) | G(!t1)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t2 -> F(t1)) & ((!t1 U t2) | G(!t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 135,
+    "template": "succession",
+    "formula": "(G(t2 -> F(t3)) & ((!t3 U t2) | G(!t3)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t2 -> F(t3)) & ((!t3 U t2) | G(!t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 136,
+    "template": "succession",
+    "formula": "(G(t2 -> F(t4)) & ((!t4 U t2) | G(!t4)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t2 -> F(t4)) & ((!t4 U t2) | G(!t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 137,
+    "template": "succession",
+    "formula": "(G(t2 -> F(t5)) & ((!t5 U t2) | G(!t5)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t2 -> F(t5)) & ((!t5 U t2) | G(!t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 138,
+    "template": "succession",
+    "formula": "(G(t3 -> F(t0)) & ((!t0 U t3) | G(!t0)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t3 -> F(t0)) & ((!t0 U t3) | G(!t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 139,
+    "template": "succession",
+    "formula": "(G(t3 -> F(t1)) & ((!t1 U t3) | G(!t1)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t3 -> F(t1)) & ((!t1 U t3) | G(!t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 140,
+    "template": "succession",
+    "formula": "(G(t3 -> F(t2)) & ((!t2 U t3) | G(!t2)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t3 -> F(t2)) & ((!t2 U t3) | G(!t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 141,
+    "template": "succession",
+    "formula": "(G(t3 -> F(t4)) & ((!t4 U t3) | G(!t4)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t3 -> F(t4)) & ((!t4 U t3) | G(!t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 142,
+    "template": "succession",
+    "formula": "(G(t3 -> F(t5)) & ((!t5 U t3) | G(!t5)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t3 -> F(t5)) & ((!t5 U t3) | G(!t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 143,
+    "template": "succession",
+    "formula": "(G(t4 -> F(t0)) & ((!t0 U t4) | G(!t0)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t4 -> F(t0)) & ((!t0 U t4) | G(!t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 144,
+    "template": "succession",
+    "formula": "(G(t4 -> F(t1)) & ((!t1 U t4) | G(!t1)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t4 -> F(t1)) & ((!t1 U t4) | G(!t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 145,
+    "template": "succession",
+    "formula": "(G(t4 -> F(t2)) & ((!t2 U t4) | G(!t2)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t4 -> F(t2)) & ((!t2 U t4) | G(!t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 146,
+    "template": "succession",
+    "formula": "(G(t4 -> F(t3)) & ((!t3 U t4) | G(!t3)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t4 -> F(t3)) & ((!t3 U t4) | G(!t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 147,
+    "template": "succession",
+    "formula": "(G(t4 -> F(t5)) & ((!t5 U t4) | G(!t5)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t4 -> F(t5)) & ((!t5 U t4) | G(!t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 148,
+    "template": "succession",
+    "formula": "(G(t5 -> F(t0)) & ((!t0 U t5) | G(!t0)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t5 -> F(t0)) & ((!t0 U t5) | G(!t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 149,
+    "template": "succession",
+    "formula": "(G(t5 -> F(t1)) & ((!t1 U t5) | G(!t1)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t5 -> F(t1)) & ((!t1 U t5) | G(!t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 150,
+    "template": "succession",
+    "formula": "(G(t5 -> F(t2)) & ((!t2 U t5) | G(!t2)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t5 -> F(t2)) & ((!t2 U t5) | G(!t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 151,
+    "template": "succession",
+    "formula": "(G(t5 -> F(t3)) & ((!t3 U t5) | G(!t3)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t5 -> F(t3)) & ((!t3 U t5) | G(!t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 152,
+    "template": "succession",
+    "formula": "(G(t5 -> F(t4)) & ((!t4 U t5) | G(!t4)))",
+    "aliases": [
+      [
+        "succession",
+        "(G(t5 -> F(t4)) & ((!t4 U t5) | G(!t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 153,
+    "template": "alt_response",
+    "formula": "G(t0 -> X(!t0 U t1))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t0 -> X(!t0 U t1))"
+      ]
+    ]
+  },
+  {
+    "id": 154,
+    "template": "alt_response",
+    "formula": "G(t0 -> X(!t0 U t2))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t0 -> X(!t0 U t2))"
+      ]
+    ]
+  },
+  {
+    "id": 155,
+    "template": "alt_response",
+    "formula": "G(t0 -> X(!t0 U t3))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t0 -> X(!t0 U t3))"
+      ]
+    ]
+  },
+  {
+    "id": 156,
+    "template": "alt_response",
+    "formula": "G(t0 -> X(!t0 U t4))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t0 -> X(!t0 U t4))"
+      ]
+    ]
+  },
+  {
+    "id": 157,
+    "template": "alt_response",
+    "formula": "G(t0 -> X(!t0 U t5))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t0 -> X(!t0 U t5))"
+      ]
+    ]
+  },
+  {
+    "id": 158,
+    "template": "alt_response",
+    "formula": "G(t1 -> X(!t1 U t0))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t1 -> X(!t1 U t0))"
+      ]
+    ]
+  },
+  {
+    "id": 159,
+    "template": "alt_response",
+    "formula": "G(t1 -> X(!t1 U t2))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t1 -> X(!t1 U t2))"
+      ]
+    ]
+  },
+  {
+    "id": 160,
+    "template": "alt_response",
+    "formula": "G(t1 -> X(!t1 U t3))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t1 -> X(!t1 U t3))"
+      ]
+    ]
+  },
+  {
+    "id": 161,
+    "template": "alt_response",
+    "formula": "G(t1 -> X(!t1 U t4))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t1 -> X(!t1 U t4))"
+      ]
+    ]
+  },
+  {
+    "id": 162,
+    "template": "alt_response",
+    "formula": "G(t1 -> X(!t1 U t5))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t1 -> X(!t1 U t5))"
+      ]
+    ]
+  },
+  {
+    "id": 163,
+    "template": "alt_response",
+    "formula": "G(t2 -> X(!t2 U t0))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t2 -> X(!t2 U t0))"
+      ]
+    ]
+  },
+  {
+    "id": 164,
+    "template": "alt_response",
+    "formula": "G(t2 -> X(!t2 U t1))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t2 -> X(!t2 U t1))"
+      ]
+    ]
+  },
+  {
+    "id": 165,
+    "template": "alt_response",
+    "formula": "G(t2 -> X(!t2 U t3))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t2 -> X(!t2 U t3))"
+      ]
+    ]
+  },
+  {
+    "id": 166,
+    "template": "alt_response",
+    "formula": "G(t2 -> X(!t2 U t4))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t2 -> X(!t2 U t4))"
+      ]
+    ]
+  },
+  {
+    "id": 167,
+    "template": "alt_response",
+    "formula": "G(t2 -> X(!t2 U t5))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t2 -> X(!t2 U t5))"
+      ]
+    ]
+  },
+  {
+    "id": 168,
+    "template": "alt_response",
+    "formula": "G(t3 -> X(!t3 U t0))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t3 -> X(!t3 U t0))"
+      ]
+    ]
+  },
+  {
+    "id": 169,
+    "template": "alt_response",
+    "formula": "G(t3 -> X(!t3 U t1))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t3 -> X(!t3 U t1))"
+      ]
+    ]
+  },
+  {
+    "id": 170,
+    "template": "alt_response",
+    "formula": "G(t3 -> X(!t3 U t2))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t3 -> X(!t3 U t2))"
+      ]
+    ]
+  },
+  {
+    "id": 171,
+    "template": "alt_response",
+    "formula": "G(t3 -> X(!t3 U t4))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t3 -> X(!t3 U t4))"
+      ]
+    ]
+  },
+  {
+    "id": 172,
+    "template": "alt_response",
+    "formula": "G(t3 -> X(!t3 U t5))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t3 -> X(!t3 U t5))"
+      ]
+    ]
+  },
+  {
+    "id": 173,
+    "template": "alt_response",
+    "formula": "G(t4 -> X(!t4 U t0))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t4 -> X(!t4 U t0))"
+      ]
+    ]
+  },
+  {
+    "id": 174,
+    "template": "alt_response",
+    "formula": "G(t4 -> X(!t4 U t1))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t4 -> X(!t4 U t1))"
+      ]
+    ]
+  },
+  {
+    "id": 175,
+    "template": "alt_response",
+    "formula": "G(t4 -> X(!t4 U t2))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t4 -> X(!t4 U t2))"
+      ]
+    ]
+  },
+  {
+    "id": 176,
+    "template": "alt_response",
+    "formula": "G(t4 -> X(!t4 U t3))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t4 -> X(!t4 U t3))"
+      ]
+    ]
+  },
+  {
+    "id": 177,
+    "template": "alt_response",
+    "formula": "G(t4 -> X(!t4 U t5))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t4 -> X(!t4 U t5))"
+      ]
+    ]
+  },
+  {
+    "id": 178,
+    "template": "alt_response",
+    "formula": "G(t5 -> X(!t5 U t0))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t5 -> X(!t5 U t0))"
+      ]
+    ]
+  },
+  {
+    "id": 179,
+    "template": "alt_response",
+    "formula": "G(t5 -> X(!t5 U t1))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t5 -> X(!t5 U t1))"
+      ]
+    ]
+  },
+  {
+    "id": 180,
+    "template": "alt_response",
+    "formula": "G(t5 -> X(!t5 U t2))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t5 -> X(!t5 U t2))"
+      ]
+    ]
+  },
+  {
+    "id": 181,
+    "template": "alt_response",
+    "formula": "G(t5 -> X(!t5 U t3))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t5 -> X(!t5 U t3))"
+      ]
+    ]
+  },
+  {
+    "id": 182,
+    "template": "alt_response",
+    "formula": "G(t5 -> X(!t5 U t4))",
+    "aliases": [
+      [
+        "alt_response",
+        "G(t5 -> X(!t5 U t4))"
+      ]
+    ]
+  },
+  {
+    "id": 183,
+    "template": "chain_response",
+    "formula": "G(t0 -> X(t1))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t0 -> X(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 184,
+    "template": "chain_response",
+    "formula": "G(t0 -> X(t2))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t0 -> X(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 185,
+    "template": "chain_response",
+    "formula": "G(t0 -> X(t3))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t0 -> X(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 186,
+    "template": "chain_response",
+    "formula": "G(t0 -> X(t4))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t0 -> X(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 187,
+    "template": "chain_response",
+    "formula": "G(t0 -> X(t5))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t0 -> X(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 188,
+    "template": "chain_response",
+    "formula": "G(t1 -> X(t0))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t1 -> X(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 189,
+    "template": "chain_response",
+    "formula": "G(t1 -> X(t2))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t1 -> X(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 190,
+    "template": "chain_response",
+    "formula": "G(t1 -> X(t3))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t1 -> X(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 191,
+    "template": "chain_response",
+    "formula": "G(t1 -> X(t4))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t1 -> X(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 192,
+    "template": "chain_response",
+    "formula": "G(t1 -> X(t5))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t1 -> X(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 193,
+    "template": "chain_response",
+    "formula": "G(t2 -> X(t0))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t2 -> X(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 194,
+    "template": "chain_response",
+    "formula": "G(t2 -> X(t1))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t2 -> X(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 195,
+    "template": "chain_response",
+    "formula": "G(t2 -> X(t3))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t2 -> X(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 196,
+    "template": "chain_response",
+    "formula": "G(t2 -> X(t4))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t2 -> X(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 197,
+    "template": "chain_response",
+    "formula": "G(t2 -> X(t5))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t2 -> X(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 198,
+    "template": "chain_response",
+    "formula": "G(t3 -> X(t0))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t3 -> X(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 199,
+    "template": "chain_response",
+    "formula": "G(t3 -> X(t1))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t3 -> X(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 200,
+    "template": "chain_response",
+    "formula": "G(t3 -> X(t2))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t3 -> X(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 201,
+    "template": "chain_response",
+    "formula": "G(t3 -> X(t4))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t3 -> X(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 202,
+    "template": "chain_response",
+    "formula": "G(t3 -> X(t5))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t3 -> X(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 203,
+    "template": "chain_response",
+    "formula": "G(t4 -> X(t0))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t4 -> X(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 204,
+    "template": "chain_response",
+    "formula": "G(t4 -> X(t1))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t4 -> X(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 205,
+    "template": "chain_response",
+    "formula": "G(t4 -> X(t2))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t4 -> X(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 206,
+    "template": "chain_response",
+    "formula": "G(t4 -> X(t3))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t4 -> X(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 207,
+    "template": "chain_response",
+    "formula": "G(t4 -> X(t5))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t4 -> X(t5))"
+      ]
+    ]
+  },
+  {
+    "id": 208,
+    "template": "chain_response",
+    "formula": "G(t5 -> X(t0))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t5 -> X(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 209,
+    "template": "chain_response",
+    "formula": "G(t5 -> X(t1))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t5 -> X(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 210,
+    "template": "chain_response",
+    "formula": "G(t5 -> X(t2))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t5 -> X(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 211,
+    "template": "chain_response",
+    "formula": "G(t5 -> X(t3))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t5 -> X(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 212,
+    "template": "chain_response",
+    "formula": "G(t5 -> X(t4))",
+    "aliases": [
+      [
+        "chain_response",
+        "G(t5 -> X(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 213,
+    "template": "chain_precedence",
+    "formula": "G(X(t1) -> t0)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t1) -> t0)"
+      ]
+    ]
+  },
+  {
+    "id": 214,
+    "template": "chain_precedence",
+    "formula": "G(X(t2) -> t0)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t2) -> t0)"
+      ]
+    ]
+  },
+  {
+    "id": 215,
+    "template": "chain_precedence",
+    "formula": "G(X(t3) -> t0)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t3) -> t0)"
+      ]
+    ]
+  },
+  {
+    "id": 216,
+    "template": "chain_precedence",
+    "formula": "G(X(t4) -> t0)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t4) -> t0)"
+      ]
+    ]
+  },
+  {
+    "id": 217,
+    "template": "chain_precedence",
+    "formula": "G(X(t5) -> t0)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t5) -> t0)"
+      ]
+    ]
+  },
+  {
+    "id": 218,
+    "template": "chain_precedence",
+    "formula": "G(X(t0) -> t1)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t0) -> t1)"
+      ]
+    ]
+  },
+  {
+    "id": 219,
+    "template": "chain_precedence",
+    "formula": "G(X(t2) -> t1)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t2) -> t1)"
+      ]
+    ]
+  },
+  {
+    "id": 220,
+    "template": "chain_precedence",
+    "formula": "G(X(t3) -> t1)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t3) -> t1)"
+      ]
+    ]
+  },
+  {
+    "id": 221,
+    "template": "chain_precedence",
+    "formula": "G(X(t4) -> t1)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t4) -> t1)"
+      ]
+    ]
+  },
+  {
+    "id": 222,
+    "template": "chain_precedence",
+    "formula": "G(X(t5) -> t1)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t5) -> t1)"
+      ]
+    ]
+  },
+  {
+    "id": 223,
+    "template": "chain_precedence",
+    "formula": "G(X(t0) -> t2)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t0) -> t2)"
+      ]
+    ]
+  },
+  {
+    "id": 224,
+    "template": "chain_precedence",
+    "formula": "G(X(t1) -> t2)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t1) -> t2)"
+      ]
+    ]
+  },
+  {
+    "id": 225,
+    "template": "chain_precedence",
+    "formula": "G(X(t3) -> t2)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t3) -> t2)"
+      ]
+    ]
+  },
+  {
+    "id": 226,
+    "template": "chain_precedence",
+    "formula": "G(X(t4) -> t2)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t4) -> t2)"
+      ]
+    ]
+  },
+  {
+    "id": 227,
+    "template": "chain_precedence",
+    "formula": "G(X(t5) -> t2)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t5) -> t2)"
+      ]
+    ]
+  },
+  {
+    "id": 228,
+    "template": "chain_precedence",
+    "formula": "G(X(t0) -> t3)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t0) -> t3)"
+      ]
+    ]
+  },
+  {
+    "id": 229,
+    "template": "chain_precedence",
+    "formula": "G(X(t1) -> t3)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t1) -> t3)"
+      ]
+    ]
+  },
+  {
+    "id": 230,
+    "template": "chain_precedence",
+    "formula": "G(X(t2) -> t3)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t2) -> t3)"
+      ]
+    ]
+  },
+  {
+    "id": 231,
+    "template": "chain_precedence",
+    "formula": "G(X(t4) -> t3)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t4) -> t3)"
+      ]
+    ]
+  },
+  {
+    "id": 232,
+    "template": "chain_precedence",
+    "formula": "G(X(t5) -> t3)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t5) -> t3)"
+      ]
+    ]
+  },
+  {
+    "id": 233,
+    "template": "chain_precedence",
+    "formula": "G(X(t0) -> t4)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t0) -> t4)"
+      ]
+    ]
+  },
+  {
+    "id": 234,
+    "template": "chain_precedence",
+    "formula": "G(X(t1) -> t4)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t1) -> t4)"
+      ]
+    ]
+  },
+  {
+    "id": 235,
+    "template": "chain_precedence",
+    "formula": "G(X(t2) -> t4)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t2) -> t4)"
+      ]
+    ]
+  },
+  {
+    "id": 236,
+    "template": "chain_precedence",
+    "formula": "G(X(t3) -> t4)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t3) -> t4)"
+      ]
+    ]
+  },
+  {
+    "id": 237,
+    "template": "chain_precedence",
+    "formula": "G(X(t5) -> t4)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t5) -> t4)"
+      ]
+    ]
+  },
+  {
+    "id": 238,
+    "template": "chain_precedence",
+    "formula": "G(X(t0) -> t5)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t0) -> t5)"
+      ]
+    ]
+  },
+  {
+    "id": 239,
+    "template": "chain_precedence",
+    "formula": "G(X(t1) -> t5)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t1) -> t5)"
+      ]
+    ]
+  },
+  {
+    "id": 240,
+    "template": "chain_precedence",
+    "formula": "G(X(t2) -> t5)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t2) -> t5)"
+      ]
+    ]
+  },
+  {
+    "id": 241,
+    "template": "chain_precedence",
+    "formula": "G(X(t3) -> t5)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t3) -> t5)"
+      ]
+    ]
+  },
+  {
+    "id": 242,
+    "template": "chain_precedence",
+    "formula": "G(X(t4) -> t5)",
+    "aliases": [
+      [
+        "chain_precedence",
+        "G(X(t4) -> t5)"
+      ]
+    ]
+  },
+  {
+    "id": 243,
+    "template": "chain_succession",
+    "formula": "(G(t0 -> X(t1)) & G(X(t1) -> t0))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t0 -> X(t1)) & G(X(t1) -> t0))"
+      ]
+    ]
+  },
+  {
+    "id": 244,
+    "template": "chain_succession",
+    "formula": "(G(t0 -> X(t2)) & G(X(t2) -> t0))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t0 -> X(t2)) & G(X(t2) -> t0))"
+      ]
+    ]
+  },
+  {
+    "id": 245,
+    "template": "chain_succession",
+    "formula": "(G(t0 -> X(t3)) & G(X(t3) -> t0))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t0 -> X(t3)) & G(X(t3) -> t0))"
+      ]
+    ]
+  },
+  {
+    "id": 246,
+    "template": "chain_succession",
+    "formula": "(G(t0 -> X(t4)) & G(X(t4) -> t0))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t0 -> X(t4)) & G(X(t4) -> t0))"
+      ]
+    ]
+  },
+  {
+    "id": 247,
+    "template": "chain_succession",
+    "formula": "(G(t0 -> X(t5)) & G(X(t5) -> t0))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t0 -> X(t5)) & G(X(t5) -> t0))"
+      ]
+    ]
+  },
+  {
+    "id": 248,
+    "template": "chain_succession",
+    "formula": "(G(t1 -> X(t0)) & G(X(t0) -> t1))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t1 -> X(t0)) & G(X(t0) -> t1))"
+      ]
+    ]
+  },
+  {
+    "id": 249,
+    "template": "chain_succession",
+    "formula": "(G(t1 -> X(t2)) & G(X(t2) -> t1))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t1 -> X(t2)) & G(X(t2) -> t1))"
+      ]
+    ]
+  },
+  {
+    "id": 250,
+    "template": "chain_succession",
+    "formula": "(G(t1 -> X(t3)) & G(X(t3) -> t1))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t1 -> X(t3)) & G(X(t3) -> t1))"
+      ]
+    ]
+  },
+  {
+    "id": 251,
+    "template": "chain_succession",
+    "formula": "(G(t1 -> X(t4)) & G(X(t4) -> t1))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t1 -> X(t4)) & G(X(t4) -> t1))"
+      ]
+    ]
+  },
+  {
+    "id": 252,
+    "template": "chain_succession",
+    "formula": "(G(t1 -> X(t5)) & G(X(t5) -> t1))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t1 -> X(t5)) & G(X(t5) -> t1))"
+      ]
+    ]
+  },
+  {
+    "id": 253,
+    "template": "chain_succession",
+    "formula": "(G(t2 -> X(t0)) & G(X(t0) -> t2))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t2 -> X(t0)) & G(X(t0) -> t2))"
+      ]
+    ]
+  },
+  {
+    "id": 254,
+    "template": "chain_succession",
+    "formula": "(G(t2 -> X(t1)) & G(X(t1) -> t2))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t2 -> X(t1)) & G(X(t1) -> t2))"
+      ]
+    ]
+  },
+  {
+    "id": 255,
+    "template": "chain_succession",
+    "formula": "(G(t2 -> X(t3)) & G(X(t3) -> t2))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t2 -> X(t3)) & G(X(t3) -> t2))"
+      ]
+    ]
+  },
+  {
+    "id": 256,
+    "template": "chain_succession",
+    "formula": "(G(t2 -> X(t4)) & G(X(t4) -> t2))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t2 -> X(t4)) & G(X(t4) -> t2))"
+      ]
+    ]
+  },
+  {
+    "id": 257,
+    "template": "chain_succession",
+    "formula": "(G(t2 -> X(t5)) & G(X(t5) -> t2))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t2 -> X(t5)) & G(X(t5) -> t2))"
+      ]
+    ]
+  },
+  {
+    "id": 258,
+    "template": "chain_succession",
+    "formula": "(G(t3 -> X(t0)) & G(X(t0) -> t3))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t3 -> X(t0)) & G(X(t0) -> t3))"
+      ]
+    ]
+  },
+  {
+    "id": 259,
+    "template": "chain_succession",
+    "formula": "(G(t3 -> X(t1)) & G(X(t1) -> t3))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t3 -> X(t1)) & G(X(t1) -> t3))"
+      ]
+    ]
+  },
+  {
+    "id": 260,
+    "template": "chain_succession",
+    "formula": "(G(t3 -> X(t2)) & G(X(t2) -> t3))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t3 -> X(t2)) & G(X(t2) -> t3))"
+      ]
+    ]
+  },
+  {
+    "id": 261,
+    "template": "chain_succession",
+    "formula": "(G(t3 -> X(t4)) & G(X(t4) -> t3))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t3 -> X(t4)) & G(X(t4) -> t3))"
+      ]
+    ]
+  },
+  {
+    "id": 262,
+    "template": "chain_succession",
+    "formula": "(G(t3 -> X(t5)) & G(X(t5) -> t3))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t3 -> X(t5)) & G(X(t5) -> t3))"
+      ]
+    ]
+  },
+  {
+    "id": 263,
+    "template": "chain_succession",
+    "formula": "(G(t4 -> X(t0)) & G(X(t0) -> t4))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t4 -> X(t0)) & G(X(t0) -> t4))"
+      ]
+    ]
+  },
+  {
+    "id": 264,
+    "template": "chain_succession",
+    "formula": "(G(t4 -> X(t1)) & G(X(t1) -> t4))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t4 -> X(t1)) & G(X(t1) -> t4))"
+      ]
+    ]
+  },
+  {
+    "id": 265,
+    "template": "chain_succession",
+    "formula": "(G(t4 -> X(t2)) & G(X(t2) -> t4))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t4 -> X(t2)) & G(X(t2) -> t4))"
+      ]
+    ]
+  },
+  {
+    "id": 266,
+    "template": "chain_succession",
+    "formula": "(G(t4 -> X(t3)) & G(X(t3) -> t4))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t4 -> X(t3)) & G(X(t3) -> t4))"
+      ]
+    ]
+  },
+  {
+    "id": 267,
+    "template": "chain_succession",
+    "formula": "(G(t4 -> X(t5)) & G(X(t5) -> t4))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t4 -> X(t5)) & G(X(t5) -> t4))"
+      ]
+    ]
+  },
+  {
+    "id": 268,
+    "template": "chain_succession",
+    "formula": "(G(t5 -> X(t0)) & G(X(t0) -> t5))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t5 -> X(t0)) & G(X(t0) -> t5))"
+      ]
+    ]
+  },
+  {
+    "id": 269,
+    "template": "chain_succession",
+    "formula": "(G(t5 -> X(t1)) & G(X(t1) -> t5))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t5 -> X(t1)) & G(X(t1) -> t5))"
+      ]
+    ]
+  },
+  {
+    "id": 270,
+    "template": "chain_succession",
+    "formula": "(G(t5 -> X(t2)) & G(X(t2) -> t5))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t5 -> X(t2)) & G(X(t2) -> t5))"
+      ]
+    ]
+  },
+  {
+    "id": 271,
+    "template": "chain_succession",
+    "formula": "(G(t5 -> X(t3)) & G(X(t3) -> t5))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t5 -> X(t3)) & G(X(t3) -> t5))"
+      ]
+    ]
+  },
+  {
+    "id": 272,
+    "template": "chain_succession",
+    "formula": "(G(t5 -> X(t4)) & G(X(t4) -> t5))",
+    "aliases": [
+      [
+        "chain_succession",
+        "(G(t5 -> X(t4)) & G(X(t4) -> t5))"
+      ]
+    ]
+  },
+  {
+    "id": 273,
+    "template": "not_coexistence",
+    "formula": "!(F(t0) & F(t1))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t0) & F(t1))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t1) & F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 274,
+    "template": "not_coexistence",
+    "formula": "!(F(t0) & F(t2))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t0) & F(t2))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t2) & F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 275,
+    "template": "not_coexistence",
+    "formula": "!(F(t0) & F(t3))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t0) & F(t3))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t3) & F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 276,
+    "template": "not_coexistence",
+    "formula": "!(F(t0) & F(t4))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t0) & F(t4))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t4) & F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 277,
+    "template": "not_coexistence",
+    "formula": "!(F(t0) & F(t5))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t0) & F(t5))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t5) & F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 278,
+    "template": "not_coexistence",
+    "formula": "!(F(t1) & F(t2))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t1) & F(t2))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t2) & F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 279,
+    "template": "not_coexistence",
+    "formula": "!(F(t1) & F(t3))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t1) & F(t3))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t3) & F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 280,
+    "template": "not_coexistence",
+    "formula": "!(F(t1) & F(t4))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t1) & F(t4))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t4) & F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 281,
+    "template": "not_coexistence",
+    "formula": "!(F(t1) & F(t5))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t1) & F(t5))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t5) & F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 282,
+    "template": "not_coexistence",
+    "formula": "!(F(t2) & F(t3))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t2) & F(t3))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t3) & F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 283,
+    "template": "not_coexistence",
+    "formula": "!(F(t2) & F(t4))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t2) & F(t4))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t4) & F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 284,
+    "template": "not_coexistence",
+    "formula": "!(F(t2) & F(t5))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t2) & F(t5))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t5) & F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 285,
+    "template": "not_coexistence",
+    "formula": "!(F(t3) & F(t4))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t3) & F(t4))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t4) & F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 286,
+    "template": "not_coexistence",
+    "formula": "!(F(t3) & F(t5))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t3) & F(t5))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t5) & F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 287,
+    "template": "not_coexistence",
+    "formula": "!(F(t4) & F(t5))",
+    "aliases": [
+      [
+        "not_coexistence",
+        "!(F(t4) & F(t5))"
+      ],
+      [
+        "not_coexistence",
+        "!(F(t5) & F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 288,
+    "template": "not_succession",
+    "formula": "G(t0 -> !(F(t1)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t0 -> !(F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 289,
+    "template": "not_succession",
+    "formula": "G(t0 -> !(F(t2)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t0 -> !(F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 290,
+    "template": "not_succession",
+    "formula": "G(t0 -> !(F(t3)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t0 -> !(F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 291,
+    "template": "not_succession",
+    "formula": "G(t0 -> !(F(t4)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t0 -> !(F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 292,
+    "template": "not_succession",
+    "formula": "G(t0 -> !(F(t5)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t0 -> !(F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 293,
+    "template": "not_succession",
+    "formula": "G(t1 -> !(F(t0)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t1 -> !(F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 294,
+    "template": "not_succession",
+    "formula": "G(t1 -> !(F(t2)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t1 -> !(F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 295,
+    "template": "not_succession",
+    "formula": "G(t1 -> !(F(t3)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t1 -> !(F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 296,
+    "template": "not_succession",
+    "formula": "G(t1 -> !(F(t4)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t1 -> !(F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 297,
+    "template": "not_succession",
+    "formula": "G(t1 -> !(F(t5)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t1 -> !(F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 298,
+    "template": "not_succession",
+    "formula": "G(t2 -> !(F(t0)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t2 -> !(F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 299,
+    "template": "not_succession",
+    "formula": "G(t2 -> !(F(t1)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t2 -> !(F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 300,
+    "template": "not_succession",
+    "formula": "G(t2 -> !(F(t3)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t2 -> !(F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 301,
+    "template": "not_succession",
+    "formula": "G(t2 -> !(F(t4)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t2 -> !(F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 302,
+    "template": "not_succession",
+    "formula": "G(t2 -> !(F(t5)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t2 -> !(F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 303,
+    "template": "not_succession",
+    "formula": "G(t3 -> !(F(t0)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t3 -> !(F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 304,
+    "template": "not_succession",
+    "formula": "G(t3 -> !(F(t1)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t3 -> !(F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 305,
+    "template": "not_succession",
+    "formula": "G(t3 -> !(F(t2)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t3 -> !(F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 306,
+    "template": "not_succession",
+    "formula": "G(t3 -> !(F(t4)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t3 -> !(F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 307,
+    "template": "not_succession",
+    "formula": "G(t3 -> !(F(t5)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t3 -> !(F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 308,
+    "template": "not_succession",
+    "formula": "G(t4 -> !(F(t0)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t4 -> !(F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 309,
+    "template": "not_succession",
+    "formula": "G(t4 -> !(F(t1)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t4 -> !(F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 310,
+    "template": "not_succession",
+    "formula": "G(t4 -> !(F(t2)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t4 -> !(F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 311,
+    "template": "not_succession",
+    "formula": "G(t4 -> !(F(t3)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t4 -> !(F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 312,
+    "template": "not_succession",
+    "formula": "G(t4 -> !(F(t5)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t4 -> !(F(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 313,
+    "template": "not_succession",
+    "formula": "G(t5 -> !(F(t0)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t5 -> !(F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 314,
+    "template": "not_succession",
+    "formula": "G(t5 -> !(F(t1)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t5 -> !(F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 315,
+    "template": "not_succession",
+    "formula": "G(t5 -> !(F(t2)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t5 -> !(F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 316,
+    "template": "not_succession",
+    "formula": "G(t5 -> !(F(t3)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t5 -> !(F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 317,
+    "template": "not_succession",
+    "formula": "G(t5 -> !(F(t4)))",
+    "aliases": [
+      [
+        "not_succession",
+        "G(t5 -> !(F(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 318,
+    "template": "not_chain_succession",
+    "formula": "G(t0 -> !(X(t1)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t0 -> !(X(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 319,
+    "template": "not_chain_succession",
+    "formula": "G(t0 -> !(X(t2)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t0 -> !(X(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 320,
+    "template": "not_chain_succession",
+    "formula": "G(t0 -> !(X(t3)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t0 -> !(X(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 321,
+    "template": "not_chain_succession",
+    "formula": "G(t0 -> !(X(t4)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t0 -> !(X(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 322,
+    "template": "not_chain_succession",
+    "formula": "G(t0 -> !(X(t5)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t0 -> !(X(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 323,
+    "template": "not_chain_succession",
+    "formula": "G(t1 -> !(X(t0)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t1 -> !(X(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 324,
+    "template": "not_chain_succession",
+    "formula": "G(t1 -> !(X(t2)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t1 -> !(X(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 325,
+    "template": "not_chain_succession",
+    "formula": "G(t1 -> !(X(t3)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t1 -> !(X(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 326,
+    "template": "not_chain_succession",
+    "formula": "G(t1 -> !(X(t4)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t1 -> !(X(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 327,
+    "template": "not_chain_succession",
+    "formula": "G(t1 -> !(X(t5)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t1 -> !(X(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 328,
+    "template": "not_chain_succession",
+    "formula": "G(t2 -> !(X(t0)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t2 -> !(X(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 329,
+    "template": "not_chain_succession",
+    "formula": "G(t2 -> !(X(t1)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t2 -> !(X(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 330,
+    "template": "not_chain_succession",
+    "formula": "G(t2 -> !(X(t3)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t2 -> !(X(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 331,
+    "template": "not_chain_succession",
+    "formula": "G(t2 -> !(X(t4)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t2 -> !(X(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 332,
+    "template": "not_chain_succession",
+    "formula": "G(t2 -> !(X(t5)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t2 -> !(X(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 333,
+    "template": "not_chain_succession",
+    "formula": "G(t3 -> !(X(t0)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t3 -> !(X(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 334,
+    "template": "not_chain_succession",
+    "formula": "G(t3 -> !(X(t1)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t3 -> !(X(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 335,
+    "template": "not_chain_succession",
+    "formula": "G(t3 -> !(X(t2)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t3 -> !(X(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 336,
+    "template": "not_chain_succession",
+    "formula": "G(t3 -> !(X(t4)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t3 -> !(X(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 337,
+    "template": "not_chain_succession",
+    "formula": "G(t3 -> !(X(t5)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t3 -> !(X(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 338,
+    "template": "not_chain_succession",
+    "formula": "G(t4 -> !(X(t0)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t4 -> !(X(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 339,
+    "template": "not_chain_succession",
+    "formula": "G(t4 -> !(X(t1)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t4 -> !(X(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 340,
+    "template": "not_chain_succession",
+    "formula": "G(t4 -> !(X(t2)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t4 -> !(X(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 341,
+    "template": "not_chain_succession",
+    "formula": "G(t4 -> !(X(t3)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t4 -> !(X(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 342,
+    "template": "not_chain_succession",
+    "formula": "G(t4 -> !(X(t5)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t4 -> !(X(t5)))"
+      ]
+    ]
+  },
+  {
+    "id": 343,
+    "template": "not_chain_succession",
+    "formula": "G(t5 -> !(X(t0)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t5 -> !(X(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 344,
+    "template": "not_chain_succession",
+    "formula": "G(t5 -> !(X(t1)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t5 -> !(X(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 345,
+    "template": "not_chain_succession",
+    "formula": "G(t5 -> !(X(t2)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t5 -> !(X(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 346,
+    "template": "not_chain_succession",
+    "formula": "G(t5 -> !(X(t3)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t5 -> !(X(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 347,
+    "template": "not_chain_succession",
+    "formula": "G(t5 -> !(X(t4)))",
+    "aliases": [
+      [
+        "not_chain_succession",
+        "G(t5 -> !(X(t4)))"
+      ]
+    ]
+  },
+  {
+    "id": 348,
+    "template": "choice",
+    "formula": "(F(t0) | F(t1))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t0) | F(t1))"
+      ],
+      [
+        "choice",
+        "(F(t1) | F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 349,
+    "template": "choice",
+    "formula": "(F(t0) | F(t2))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t0) | F(t2))"
+      ],
+      [
+        "choice",
+        "(F(t2) | F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 350,
+    "template": "choice",
+    "formula": "(F(t0) | F(t3))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t0) | F(t3))"
+      ],
+      [
+        "choice",
+        "(F(t3) | F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 351,
+    "template": "choice",
+    "formula": "(F(t0) | F(t4))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t0) | F(t4))"
+      ],
+      [
+        "choice",
+        "(F(t4) | F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 352,
+    "template": "choice",
+    "formula": "(F(t0) | F(t5))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t0) | F(t5))"
+      ],
+      [
+        "choice",
+        "(F(t5) | F(t0))"
+      ]
+    ]
+  },
+  {
+    "id": 353,
+    "template": "choice",
+    "formula": "(F(t1) | F(t2))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t1) | F(t2))"
+      ],
+      [
+        "choice",
+        "(F(t2) | F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 354,
+    "template": "choice",
+    "formula": "(F(t1) | F(t3))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t1) | F(t3))"
+      ],
+      [
+        "choice",
+        "(F(t3) | F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 355,
+    "template": "choice",
+    "formula": "(F(t1) | F(t4))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t1) | F(t4))"
+      ],
+      [
+        "choice",
+        "(F(t4) | F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 356,
+    "template": "choice",
+    "formula": "(F(t1) | F(t5))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t1) | F(t5))"
+      ],
+      [
+        "choice",
+        "(F(t5) | F(t1))"
+      ]
+    ]
+  },
+  {
+    "id": 357,
+    "template": "choice",
+    "formula": "(F(t2) | F(t3))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t2) | F(t3))"
+      ],
+      [
+        "choice",
+        "(F(t3) | F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 358,
+    "template": "choice",
+    "formula": "(F(t2) | F(t4))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t2) | F(t4))"
+      ],
+      [
+        "choice",
+        "(F(t4) | F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 359,
+    "template": "choice",
+    "formula": "(F(t2) | F(t5))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t2) | F(t5))"
+      ],
+      [
+        "choice",
+        "(F(t5) | F(t2))"
+      ]
+    ]
+  },
+  {
+    "id": 360,
+    "template": "choice",
+    "formula": "(F(t3) | F(t4))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t3) | F(t4))"
+      ],
+      [
+        "choice",
+        "(F(t4) | F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 361,
+    "template": "choice",
+    "formula": "(F(t3) | F(t5))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t3) | F(t5))"
+      ],
+      [
+        "choice",
+        "(F(t5) | F(t3))"
+      ]
+    ]
+  },
+  {
+    "id": 362,
+    "template": "choice",
+    "formula": "(F(t4) | F(t5))",
+    "aliases": [
+      [
+        "choice",
+        "(F(t4) | F(t5))"
+      ],
+      [
+        "choice",
+        "(F(t5) | F(t4))"
+      ]
+    ]
+  },
+  {
+    "id": 363,
+    "template": "excl_choice",
+    "formula": "((F(t0) | F(t1)) & !(F(t0) & F(t1)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t0) | F(t1)) & !(F(t0) & F(t1)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t1) | F(t0)) & !(F(t1) & F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 364,
+    "template": "excl_choice",
+    "formula": "((F(t0) | F(t2)) & !(F(t0) & F(t2)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t0) | F(t2)) & !(F(t0) & F(t2)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t2) | F(t0)) & !(F(t2) & F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 365,
+    "template": "excl_choice",
+    "formula": "((F(t0) | F(t3)) & !(F(t0) & F(t3)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t0) | F(t3)) & !(F(t0) & F(t3)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t3) | F(t0)) & !(F(t3) & F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 366,
+    "template": "excl_choice",
+    "formula": "((F(t0) | F(t4)) & !(F(t0) & F(t4)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t0) | F(t4)) & !(F(t0) & F(t4)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t4) | F(t0)) & !(F(t4) & F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 367,
+    "template": "excl_choice",
+    "formula": "((F(t0) | F(t5)) & !(F(t0) & F(t5)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t0) | F(t5)) & !(F(t0) & F(t5)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t5) | F(t0)) & !(F(t5) & F(t0)))"
+      ]
+    ]
+  },
+  {
+    "id": 368,
+    "template": "excl_choice",
+    "formula": "((F(t1) | F(t2)) & !(F(t1) & F(t2)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t1) | F(t2)) & !(F(t1) & F(t2)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t2) | F(t1)) & !(F(t2) & F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 369,
+    "template": "excl_choice",
+    "formula": "((F(t1) | F(t3)) & !(F(t1) & F(t3)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t1) | F(t3)) & !(F(t1) & F(t3)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t3) | F(t1)) & !(F(t3) & F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 370,
+    "template": "excl_choice",
+    "formula": "((F(t1) | F(t4)) & !(F(t1) & F(t4)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t1) | F(t4)) & !(F(t1) & F(t4)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t4) | F(t1)) & !(F(t4) & F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 371,
+    "template": "excl_choice",
+    "formula": "((F(t1) | F(t5)) & !(F(t1) & F(t5)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t1) | F(t5)) & !(F(t1) & F(t5)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t5) | F(t1)) & !(F(t5) & F(t1)))"
+      ]
+    ]
+  },
+  {
+    "id": 372,
+    "template": "excl_choice",
+    "formula": "((F(t2) | F(t3)) & !(F(t2) & F(t3)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t2) | F(t3)) & !(F(t2) & F(t3)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t3) | F(t2)) & !(F(t3) & F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 373,
+    "template": "excl_choice",
+    "formula": "((F(t2) | F(t4)) & !(F(t2) & F(t4)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t2) | F(t4)) & !(F(t2) & F(t4)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t4) | F(t2)) & !(F(t4) & F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 374,
+    "template": "excl_choice",
+    "formula": "((F(t2) | F(t5)) & !(F(t2) & F(t5)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t2) | F(t5)) & !(F(t2) & F(t5)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t5) | F(t2)) & !(F(t5) & F(t2)))"
+      ]
+    ]
+  },
+  {
+    "id": 375,
+    "template": "excl_choice",
+    "formula": "((F(t3) | F(t4)) & !(F(t3) & F(t4)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t3) | F(t4)) & !(F(t3) & F(t4)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t4) | F(t3)) & !(F(t4) & F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 376,
+    "template": "excl_choice",
+    "formula": "((F(t3) | F(t5)) & !(F(t3) & F(t5)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t3) | F(t5)) & !(F(t3) & F(t5)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t5) | F(t3)) & !(F(t5) & F(t3)))"
+      ]
+    ]
+  },
+  {
+    "id": 377,
+    "template": "excl_choice",
+    "formula": "((F(t4) | F(t5)) & !(F(t4) & F(t5)))",
+    "aliases": [
+      [
+        "excl_choice",
+        "((F(t4) | F(t5)) & !(F(t4) & F(t5)))"
+      ],
+      [
+        "excl_choice",
+        "((F(t5) | F(t4)) & !(F(t5) & F(t4)))"
+      ]
+    ]
+  }
+]

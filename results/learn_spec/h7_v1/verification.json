@@ -1,0 +1,188 @@
+{
+  "crisp_traces_per_module": 258,
+  "soft_exhaustive_cases": 3,
+  "gradient_check": "passed",
+  "plant_audits": [
+    {
+      "seed": 0,
+      "size": 4,
+      "extracted_conjunctions": 7,
+      "crisp_checks": 112
+    },
+    {
+      "seed": 0,
+      "size": 8,
+      "extracted_conjunctions": 20,
+      "crisp_checks": 320
+    },
+    {
+      "seed": 0,
+      "size": 16,
+      "extracted_conjunctions": 21,
+      "crisp_checks": 336
+    },
+    {
+      "seed": 1,
+      "size": 4,
+      "extracted_conjunctions": 7,
+      "crisp_checks": 112
+    },
+    {
+      "seed": 1,
+      "size": 8,
+      "extracted_conjunctions": 19,
+      "crisp_checks": 304
+    },
+    {
+      "seed": 1,
+      "size": 16,
+      "extracted_conjunctions": 20,
+      "crisp_checks": 320
+    },
+    {
+      "seed": 2,
+      "size": 4,
+      "extracted_conjunctions": 7,
+      "crisp_checks": 112
+    },
+    {
+      "seed": 2,
+      "size": 8,
+      "extracted_conjunctions": 17,
+      "crisp_checks": 272
+    },
+    {
+      "seed": 2,
+      "size": 16,
+      "extracted_conjunctions": 20,
+      "crisp_checks": 320
+    },
+    {
+      "seed": 3,
+      "size": 4,
+      "extracted_conjunctions": 13,
+      "crisp_checks": 208
+    },
+    {
+      "seed": 3,
+      "size": 8,
+      "extracted_conjunctions": 18,
+      "crisp_checks": 288
+    },
+    {
+      "seed": 3,
+      "size": 16,
+      "extracted_conjunctions": 21,
+      "crisp_checks": 336
+    },
+    {
+      "seed": 4,
+      "size": 4,
+      "extracted_conjunctions": 7,
+      "crisp_checks": 112
+    },
+    {
+      "seed": 4,
+      "size": 8,
+      "extracted_conjunctions": 12,
+      "crisp_checks": 192
+    },
+    {
+      "seed": 4,
+      "size": 16,
+      "extracted_conjunctions": 20,
+      "crisp_checks": 320
+    },
+    {
+      "seed": 5,
+      "size": 4,
+      "extracted_conjunctions": 13,
+      "crisp_checks": 208
+    },
+    {
+      "seed": 5,
+      "size": 8,
+      "extracted_conjunctions": 16,
+      "crisp_checks": 256
+    },
+    {
+      "seed": 5,
+      "size": 16,
+      "extracted_conjunctions": 21,
+      "crisp_checks": 336
+    },
+    {
+      "seed": 6,
+      "size": 4,
+      "extracted_conjunctions": 8,
+      "crisp_checks": 128
+    },
+    {
+      "seed": 6,
+      "size": 8,
+      "extracted_conjunctions": 12,
+      "crisp_checks": 192
+    },
+    {
+      "seed": 6,
+      "size": 16,
+      "extracted_conjunctions": 13,
+      "crisp_checks": 208
+    },
+    {
+      "seed": 7,
+      "size": 4,
+      "extracted_conjunctions": 10,
+      "crisp_checks": 160
+    },
+    {
+      "seed": 7,
+      "size": 8,
+      "extracted_conjunctions": 17,
+      "crisp_checks": 272
+    },
+    {
+      "seed": 7,
+      "size": 16,
+      "extracted_conjunctions": 20,
+      "crisp_checks": 320
+    },
+    {
+      "seed": 8,
+      "size": 4,
+      "extracted_conjunctions": 9,
+      "crisp_checks": 144
+    },
+    {
+      "seed": 8,
+      "size": 8,
+      "extracted_conjunctions": 18,
+      "crisp_checks": 288
+    },
+    {
+      "seed": 8,
+      "size": 16,
+      "extracted_conjunctions": 21,
+      "crisp_checks": 336
+    },
+    {
+      "seed": 9,
+      "size": 4,
+      "extracted_conjunctions": 14,
+      "crisp_checks": 224
+    },
+    {
+      "seed": 9,
+      "size": 8,
+      "extracted_conjunctions": 15,
+      "crisp_checks": 240
+    },
+    {
+      "seed": 9,
+      "size": 16,
+      "extracted_conjunctions": 21,
+      "crisp_checks": 336
+    }
+  ],
+  "wall_seconds": 772.956639308999
+}

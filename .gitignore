@@ -13,4 +13,8 @@
 
 # Isolated official-NeSyA dependencies and locally built compiler.
 /.venv-nesya/
+/.venv-declare4py/
 /third_party/bin/
+
+# Downloaded datasets (untrusted, regenerable; see experiments/*/fetch_*.py)
+/data/

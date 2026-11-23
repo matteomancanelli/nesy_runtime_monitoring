@@ -1,3 +1,12 @@
 [submodule "third_party/nesya"]
 	path = third_party/nesya
 	url = https://github.com/nmanginas/nesya.git
+[submodule "third_party/DiffLTLf"]
+	path = third_party/DiffLTLf
+	url = https://github.com/andreoniriccardo/DiffLTLf
+[submodule "third_party/LTLZinc"]
+	path = third_party/LTLZinc
+	url = https://github.com/continual-nesy/LTLZinc.git
+[submodule "third_party/DeepDFA"]
+	path = third_party/DeepDFA
+	url = https://github.com/whitemech/DeepDFA.git

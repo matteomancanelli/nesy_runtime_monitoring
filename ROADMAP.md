@@ -20,9 +20,9 @@ We diagnose why, repair it (bounded-event and progression constructions) and
 measure what the repairs cost.
 
 The repaired, *root-factored* progression network has two key properties:
-- Its size grows with the number of constraints, not with the automaton of
-  their conjunction. Automaton pipelines (NeSyA, DeepDFA, which use
-  ltlf2dfa/MONA) hit a construction wall on large conjunctions.
+- Its local circuit for the exact crisp "stop now" verdict is linear in
+  the number of constraints when each constraint has bounded compiled size.
+  The pilot's padded tensors can grow quadratically.
 - It is a network, so it can take soft or perceptual inputs and, Artur's
   direction, its specification can be made learnable while staying readable
   as rules.
@@ -42,7 +42,7 @@ its verdicts are exact.
 |---|---|---|
 | C1 | **Diagnosis.** Original RuleRunner has an instance-alignment defect (not an impossibility result). Refuted on 44/64 corpus formulas, including a published model excerpt. | [E] |
 | C2 | **Repairs with proofs and costs.** Bounded-event construction: exact on an admitted fragment, compact on `F(a & X^k b)`. Progression construction: all of LTLf. Symbolic DFA remains fastest on crisp CPU throughput. | [E] |
-| C3 | **Root factorization.** Roots of ∧φᵢ are the union of the roots of each φᵢ, so the network is linear in the number of constraints. It is exact for the "stop now" verdict (accept if the trace ended here). It builds where the ltlf2dfa pipeline fails, and on synthetic families where Lydia runs out of memory. | Proof pending [H]; measurements [P] |
+| C3 | **Root factorization.** The factored residual of separately compiled conjuncts is the union of their active root sets at each prefix. The local circuit gives exact crisp "stop now" verdicts and has linear size when the per-constraint compilations have bounded size. The pilot's padded tensor counts can grow quadratically. The stop-now pilot builds on models where ltlf2dfa/MONA fails and on synthetic families where Lydia runs out of memory. | Theory [E], pilot measurements [P]. [Proofs](docs/theory/root_factorization.md) · [Evidence](docs/EVIDENCE.md#c3-root-factored-progression-network-e--p) |
 | C4 | **Exactness map for probabilistic inputs.** The RuleRunner extension is exact on a certified fragment and matches official NeSyA to 5.6e-16, at about 20,000× lower forward-plus-backward cost at delay 8. ∂LTLf's product semantics is exact only on read-once formulas. Together these form a hierarchy: none / root-level / gate-level independence. | NeSyA part [E]; fuzzy part [P]→[H] |
 | C5 | **Learnable specification (Artur).** Gated rule modules learn a conjunctive specification from labelled traces and can be read back as LTLf/Declare. This should scale with the number of constraints, where DeepDFA would need about 2ⁿ states. | [H], no evidence yet |
 | C6 | **Streaming separation.** Exact probability over prefixes is finite-state (DFA belief). Product-fuzzy prefix semantics seems to need state that grows with trace length. | [H] |
@@ -77,8 +77,8 @@ Assessment:
 - **The learnable controller overlaps with DeepDFA.** DeepDFA (Matteo's own
   line) already learns an automaton with a symbolic reading. Our difference has
   to be the *parameterization*: formula-level modules, readable as LTLf/Declare,
-  whose size is linear in the number of constraints (C3). C3 is therefore the
-  bridge between the current paper and Artur's direction.
+  with a linear-size local circuit for constraints of bounded compiled size
+  (C3). C3 connects the current paper to Artur's direction.
 - **Hybrids with a known specification (3).** Controllers are fixed in all of
   them. Equal exact probabilities give equal learning: our matched NeSyA fits
   differed by 2e-14 in parameters. So, against symbolic controllers, the neural
@@ -124,8 +124,8 @@ the proof and its assumptions.
 
 | ID | Item |
 |---|---|
-| T1 | Root-union theorem for conjunctions and linear size, plus exactness of the "stop now" verdict for the root-local network. |
-| T2 | Permanent verdicts at root level. Permanent satisfaction: exact (the conjunction is valid iff every root is valid, over the same input alphabet). Permanent violation: sound but incomplete (roots can be jointly unsatisfiable). |
+| T1 | **Proved [E].** Root union for separately compiled constraints, additive local circuit size, linear size under bounded per-constraint compilation, and exact crisp "stop now" verdicts. [Proof](docs/theory/root_factorization.md#t1-root-union-and-size) |
+| T2 | **Proved [E].** Exact individual-root labels over the shared continuation alphabet give exact permanent satisfaction and sound but incomplete permanent violation. This covers single-event traces and one-hot input alphabets. [Proof and minimal counterexample](docs/theory/root_factorization.md#t2-permanent-verdicts-from-individual-roots) |
 | T3 | Product-fuzzy semantics equals the probability on read-once unrollings. Characterize the gap. Relate it to our certified fragment (H2). |
 | T4 | Streaming separation (H4). |
 | T5 | Exactness hierarchy: joint belief (NeSyA) ⊇ root-independent ⊇ gate-independent (fuzzy). For each level: assumptions, state size, cost. |
@@ -162,7 +162,9 @@ compilation and learnable rules for LTLf*.
 
 Expected contributions:
 1. A correct, root-factored compilation of LTLf monitors into fixed networks.
-   Its size is linear in the number of constraints (T1, T2) (C1–C3).
+   The local stop-now circuit has linear size for constraints of bounded
+   compiled size (T1). Root-level permanent verdicts have the guarantees
+   in T2 (C1–C3).
 2. A learnable parameterization that keeps a symbolic reading (C5, T6).
 3. Evidence on three things:
    - with a known specification: parity with symbolic-controller hybrids, plus
@@ -182,7 +184,7 @@ Expected contributions:
 | 6.2 | Experiments, DFA wall: synthetic families + Winkler PM; ltlf2dfa and Lydia | E1, E3 |
 | 6.3 | Experiments, learning the specification: planted Declare specifications; against DeepDFA, GRU/Transformer, a rule learner (NS-TPP style) and a symbolic miner on true symbols (oracle) | H7, H9, H8 |
 | 7 | Related work | RELATED_WORK |
-| 8 | Limitations: CPU only, conjunctive structure, sound but incomplete violation, grounding failures | — |
+| 8 | Limitations: CPU only, conjunctive structure, sound but incomplete root-level permanent violation, grounding failures | — |
 | App. | Proofs; bounded-event repair; full corpus; NeSyA audit | C2 |
 
 If H7 fails, ICML is not the right venue. Use the IJCAI track and present
@@ -195,8 +197,9 @@ costs and probabilistic interfaces*.
 
 Expected contributions:
 1. Diagnosis (C1) and two proved repairs with measured costs (C2).
-2. Root factorization with linear size and verdict guarantees, evaluated on
-   real Declare models (C3, H1).
+2. Root factorization with a linear-size local circuit for constraints of
+   bounded compiled size and proved verdict guarantees (C3). Evaluation
+   on real Declare models is planned under H1.
 3. An exactness hierarchy for soft inputs. It places RuleRunner, NeSyA and
    ∂LTLf in one picture, with a certified fragment, an official NeSyA
    comparison and the measured fuzzy gap (C4, possibly C6).

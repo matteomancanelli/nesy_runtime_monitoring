@@ -1,0 +1,892 @@
+{
+ "summary": {
+  "n_formulas": 171,
+  "n_compared": 168,
+  "n_upstream_errors": 3,
+  "max_abs_diff": 1.2212453270876722e-15,
+  "lengths": [
+   1,
+   2,
+   3,
+   7,
+   20
+  ],
+  "batch": 64,
+  "upstream_commit": "a71820dc15c7c4343e8c868619d5d7546ed86e68"
+ },
+ "formulas": {
+  "corpus|single_template:response": {
+   "formula": "(G(a -> F b))",
+   "max_abs_diff": 1.2212453270876722e-15,
+   "errors": []
+  },
+  "corpus|single_template:chain_response": {
+   "formula": "(G(a -> X(b)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|single_template:precedence": {
+   "formula": "((!b) U a | G(!b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|single_template:alt_response": {
+   "formula": "(G(a -> X(!a U b)))",
+   "max_abs_diff": 2.7755575615628914e-16,
+   "errors": []
+  },
+  "corpus|single_template:resp_existence": {
+   "formula": "(F(a) -> F(b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|single_template:not_coexistence": {
+   "formula": "(!(F(a) & F(b)))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "corpus|single_template:chain_precedence": {
+   "formula": "(!b & G(X(b) -> a))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_response_chain_response": {
+   "formula": "(G(a -> F b)) & (G(a -> X(b)))",
+   "max_abs_diff": 1.6653345369377348e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_response_precedence": {
+   "formula": "(G(a -> F b)) & ((!b) U a | G(!b))",
+   "max_abs_diff": 7.771561172376096e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_response_alt_response": {
+   "formula": "(G(a -> F b)) & (G(a -> X(!a U b)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_response_resp_existence": {
+   "formula": "(G(a -> F b)) & (F(a) -> F(b))",
+   "max_abs_diff": 6.661338147750939e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_response_not_coexistence": {
+   "formula": "(G(a -> F b)) & (!(F(a) & F(b)))",
+   "max_abs_diff": 1.6653345369377348e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_response_chain_precedence": {
+   "formula": "(G(a -> F b)) & (!b & G(X(b) -> a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_chain_response_precedence": {
+   "formula": "(G(a -> X(b))) & ((!b) U a | G(!b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_chain_response_alt_response": {
+   "formula": "(G(a -> X(b))) & (G(a -> X(!a U b)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_chain_response_resp_existence": {
+   "formula": "(G(a -> X(b))) & (F(a) -> F(b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_chain_response_not_coexistence": {
+   "formula": "(G(a -> X(b))) & (!(F(a) & F(b)))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_chain_response_chain_precedence": {
+   "formula": "(G(a -> X(b))) & (!b & G(X(b) -> a))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_precedence_alt_response": {
+   "formula": "((!b) U a | G(!b)) & (G(a -> X(!a U b)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_precedence_resp_existence": {
+   "formula": "((!b) U a | G(!b)) & (F(a) -> F(b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_precedence_not_coexistence": {
+   "formula": "((!b) U a | G(!b)) & (!(F(a) & F(b)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_precedence_chain_precedence": {
+   "formula": "((!b) U a | G(!b)) & (!b & G(X(b) -> a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_alt_response_resp_existence": {
+   "formula": "(G(a -> X(!a U b))) & (F(a) -> F(b))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_alt_response_not_coexistence": {
+   "formula": "(G(a -> X(!a U b))) & (!(F(a) & F(b)))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_alt_response_chain_precedence": {
+   "formula": "(G(a -> X(!a U b))) & (!b & G(X(b) -> a))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_resp_existence_not_coexistence": {
+   "formula": "(F(a) -> F(b)) & (!(F(a) & F(b)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_resp_existence_chain_precedence": {
+   "formula": "(F(a) -> F(b)) & (!b & G(X(b) -> a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|same_pair:same_not_coexistence_chain_precedence": {
+   "formula": "(!(F(a) & F(b))) & (!b & G(X(b) -> a))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|serial:serial_response": {
+   "formula": "(G(a -> F b)) & (G(b -> F c))",
+   "max_abs_diff": 7.771561172376096e-16,
+   "errors": []
+  },
+  "corpus|fork:fork_response": {
+   "formula": "(G(a -> F b)) & (G(a -> F c))",
+   "max_abs_diff": 1.2212453270876722e-15,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_response_chain_response": {
+   "formula": "(G(a -> F b)) & (G(b -> X(c)))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_response_chain_response": {
+   "formula": "(G(a -> F b)) & (G(b -> X(a)))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_response": {
+   "formula": "(G(a -> F b)) & (G(b -> F c)) & (G(a -> F c))",
+   "max_abs_diff": 7.771561172376096e-16,
+   "errors": []
+  },
+  "corpus|serial:serial_chain_response": {
+   "formula": "(G(a -> X(b))) & (G(b -> X(c)))",
+   "max_abs_diff": 5.551115123125783e-17,
+   "errors": []
+  },
+  "corpus|fork:fork_chain_response": {
+   "formula": "(G(a -> X(b))) & (G(a -> X(c)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_chain_response_precedence": {
+   "formula": "(G(a -> X(b))) & ((!c) U b | G(!c))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_chain_response_precedence": {
+   "formula": "(G(a -> X(b))) & ((!a) U b | G(!a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_chain_response": {
+   "formula": "(G(a -> X(b))) & (G(b -> X(c))) & (G(a -> X(c)))",
+   "max_abs_diff": 1.3877787807814457e-16,
+   "errors": []
+  },
+  "corpus|serial:serial_precedence": {
+   "formula": "((!b) U a | G(!b)) & ((!c) U b | G(!c))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|fork:fork_precedence": {
+   "formula": "((!b) U a | G(!b)) & ((!c) U a | G(!c))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_precedence_alt_response": {
+   "formula": "((!b) U a | G(!b)) & (G(b -> X(!b U c)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_precedence_alt_response": {
+   "formula": "((!b) U a | G(!b)) & (G(b -> X(!b U a)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_precedence": {
+   "formula": "((!b) U a | G(!b)) & ((!c) U b | G(!c)) & ((!c) U a | G(!c))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "corpus|serial:serial_alt_response": {
+   "formula": "(G(a -> X(!a U b))) & (G(b -> X(!b U c)))",
+   "max_abs_diff": 1.6653345369377348e-16,
+   "errors": []
+  },
+  "corpus|fork:fork_alt_response": {
+   "formula": "(G(a -> X(!a U b))) & (G(a -> X(!a U c)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_alt_response_resp_existence": {
+   "formula": "(G(a -> X(!a U b))) & (F(b) -> F(c))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_alt_response_resp_existence": {
+   "formula": "(G(a -> X(!a U b))) & (F(b) -> F(a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_alt_response": {
+   "formula": "(G(a -> X(!a U b))) & (G(b -> X(!b U c))) & (G(a -> X(!a U c)))",
+   "max_abs_diff": 5.551115123125783e-17,
+   "errors": []
+  },
+  "corpus|serial:serial_resp_existence": {
+   "formula": "(F(a) -> F(b)) & (F(b) -> F(c))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|fork:fork_resp_existence": {
+   "formula": "(F(a) -> F(b)) & (F(a) -> F(c))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_resp_existence_not_coexistence": {
+   "formula": "(F(a) -> F(b)) & (!(F(b) & F(c)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_resp_existence_not_coexistence": {
+   "formula": "(F(a) -> F(b)) & (!(F(b) & F(a)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_resp_existence": {
+   "formula": "(F(a) -> F(b)) & (F(b) -> F(c)) & (F(a) -> F(c))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "corpus|serial:serial_not_coexistence": {
+   "formula": "(!(F(a) & F(b))) & (!(F(b) & F(c)))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "corpus|fork:fork_not_coexistence": {
+   "formula": "(!(F(a) & F(b))) & (!(F(a) & F(c)))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_not_coexistence_chain_precedence": {
+   "formula": "(!(F(a) & F(b))) & (!c & G(X(c) -> b))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_not_coexistence_chain_precedence": {
+   "formula": "(!(F(a) & F(b))) & (!a & G(X(a) -> b))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_not_coexistence": {
+   "formula": "(!(F(a) & F(b))) & (!(F(b) & F(c))) & (!(F(a) & F(c)))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "corpus|serial:serial_chain_precedence": {
+   "formula": "(!b & G(X(b) -> a)) & (!c & G(X(c) -> b))",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "corpus|fork:fork_chain_precedence": {
+   "formula": "(!b & G(X(b) -> a)) & (!c & G(X(c) -> a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_serial:mixed_serial_chain_precedence_response": {
+   "formula": "(!b & G(X(b) -> a)) & (G(b -> F c))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|mixed_reverse:mixed_reverse_chain_precedence_response": {
+   "formula": "(!b & G(X(b) -> a)) & (G(b -> F a))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "corpus|triangle:triangle_chain_precedence": {
+   "formula": "(!b & G(X(b) -> a)) & (!c & G(X(c) -> b)) & (!c & G(X(c) -> a))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "corpus|published_excerpt:university_enrolment_excerpt": {
+   "formula": "(G(pay -> X pre)) & ((!pre) U pay | G(!pre)) & ((!enrol) U pre | G(!enrol)) & ((!enrol) U upload | G(!enrol)) & (G(pre -> !X F pre))",
+   "max_abs_diff": 1.6653345369377348e-16,
+   "errors": []
+  },
+  "q3|q3_00": {
+   "formula": "F G a",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_01": {
+   "formula": "F(!(X a) & b)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_02": {
+   "formula": "F(a & !(X a))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_03": {
+   "formula": "F(a & X X X X a)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_04": {
+   "formula": "F(a & X X X X b)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_05": {
+   "formula": "F(a & X X X X b) & G(c -> WX WX WX WX c)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_06": {
+   "formula": "F(a & X X X X b) & G(c -> WX WX d)",
+   "max_abs_diff": 1.3877787807814457e-16,
+   "errors": []
+  },
+  "q3|q3_07": {
+   "formula": "F(a & X X a)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_08": {
+   "formula": "F(a & X X b)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_09": {
+   "formula": "F(a & X X b) & G(c -> WX WX c)",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "q3|q3_10": {
+   "formula": "F(a & X a & X X a)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_11": {
+   "formula": "F(a & X a)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_12": {
+   "formula": "F(a & X a) & G a",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_13": {
+   "formula": "F(a & X a) | G(b -> WX b)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_14": {
+   "formula": "F(a & X b)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_15": {
+   "formula": "F(a & X b) & G(c -> WX c)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_16": {
+   "formula": "F(a & X b) & G(c -> WX d)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_17": {
+   "formula": "F(a & X(!a))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_18": {
+   "formula": "F(a & X(b | !c))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_19": {
+   "formula": "F(a | !a)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_20": {
+   "formula": "G((!(fast) | !(gesture_ok)) -> WX((blocked | tired) U (fast | gesture_ok)))",
+   "max_abs_diff": 7.771561172376096e-16,
+   "errors": []
+  },
+  "q3|q3_21": {
+   "formula": "G((battery_low | night | blocked | tired) -> WX(!fast)) & G(fast & WX(fast) -> WX(WX(battery_low)))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "q3|q3_22": {
+   "formula": "G((tired | blocked) -> WX(!fast))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_23": {
+   "formula": "G(a -> F b)",
+   "max_abs_diff": 6.661338147750939e-16,
+   "errors": []
+  },
+  "q3|q3_24": {
+   "formula": "G(a -> WX WX WX WX a)",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "q3|q3_25": {
+   "formula": "G(a -> WX WX a)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_26": {
+   "formula": "G(a -> WX X a)",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "q3|q3_27": {
+   "formula": "G(a -> WX a)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_28": {
+   "formula": "G(a -> WX b)",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "q3|q3_29": {
+   "formula": "G(a -> X WX a)",
+   "max_abs_diff": 1.1102230246251565e-16,
+   "errors": []
+  },
+  "q3|q3_30": {
+   "formula": "G(a -> X b)",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "q3|q3_31": {
+   "formula": "G(a | !a)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "q3|q3_32": {
+   "formula": "a R b",
+   "max_abs_diff": 0.0,
+   "errors": [
+    "L=1: no-result",
+    "L=2: no-result",
+    "L=3: no-result",
+    "L=7: no-result",
+    "L=20: no-result"
+   ]
+  },
+  "q3|q3_33": {
+   "formula": "a U b",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "q3|q3_34": {
+   "formula": "false",
+   "max_abs_diff": 0.0,
+   "errors": [
+    "L=1: no-result",
+    "L=2: no-result",
+    "L=3: no-result",
+    "L=7: no-result",
+    "L=20: no-result"
+   ]
+  },
+  "q3|q3_35": {
+   "formula": "true",
+   "max_abs_diff": 0.0,
+   "errors": [
+    "L=1: no-result",
+    "L=2: no-result",
+    "L=3: no-result",
+    "L=7: no-result",
+    "L=20: no-result"
+   ]
+  },
+  "dltlf_templates|response": {
+   "formula": "G(a -> F(b))",
+   "max_abs_diff": 8.881784197001252e-16,
+   "errors": []
+  },
+  "dltlf_templates|not_succession": {
+   "formula": "G(a -> !F(b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_templates|chain_succession": {
+   "formula": "G(a -> X(b))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_templates|not_chain_succession": {
+   "formula": "G(a -> !X(b))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "dltlf_templates|precedence": {
+   "formula": "(!(b) U a) | G(!(b))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "dltlf_templates|chain_precedence": {
+   "formula": "G(X(b) -> a)",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "dltlf_templates|responded_existence": {
+   "formula": "F(a) -> F(b)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_templates|not_coexistence": {
+   "formula": "F(a) -> !F(b)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|set1_K1": {
+   "formula": "(G(x0 -> F(y1)))",
+   "max_abs_diff": 6.661338147750939e-16,
+   "errors": []
+  },
+  "dltlf_bench|set1_K2": {
+   "formula": "(G(x0 -> F(y1))) & (G((y2 | z3) -> !F(x3)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|set1_K3": {
+   "formula": "(G(x0 -> F(y1))) & (G((y2 | z3) -> !F(x3))) & (G(x4 -> X(y5)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|set1_K4": {
+   "formula": "(G(x0 -> F(y1))) & (G((y2 | z3) -> !F(x3))) & (G(x4 -> X(y5))) & (G((x6 | y5) -> !X(z7)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|set2_K1": {
+   "formula": "((!(y1) U x0) | (G(! y1)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|set2_K2": {
+   "formula": "((!(y1) U x0) | (G(! y1))) & (G(X(y0 | z2) -> x3))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "dltlf_bench|set2_K3": {
+   "formula": "((!(y1) U x0) | (G(! y1))) & (G(X(y0 | z2) -> x3)) & (F(x4) -> F(y5))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|set2_K4": {
+   "formula": "((!(y1) U x0) | (G(! y1))) & (G(X(y0 | z2) -> x3)) & (F(x4) -> F(y5)) & (F(x6 | y4) -> !F(z7))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "dltlf_bench|setU_K4": {
+   "formula": "((!y1 U x0) & (!z3 U y2)) | ((!x5 U z4) & (!y7 U x6))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "dltlf_bench|setFsmall_K2": {
+   "formula": "(G(x0 -> F(y1))) & (G(y2 -> F(z3)))",
+   "max_abs_diff": 9.992007221626409e-16,
+   "errors": []
+  },
+  "mined_constraint|m6:existence:F(t3)": {
+   "formula": "F(t3)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "mined_constraint|m6:succession:(G(t3 -> F(t5)) & ((!t5 U t3) | G(!t5)))": {
+   "formula": "(G(t3 -> F(t5)) & ((!t5 U t3) | G(!t5)))",
+   "max_abs_diff": 6.661338147750939e-16,
+   "errors": []
+  },
+  "mined_constraint|m6:existence:F(t0)": {
+   "formula": "F(t0)",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "mined_constraint|m6:response:G(t3 -> F(t5))": {
+   "formula": "G(t3 -> F(t5))",
+   "max_abs_diff": 7.771561172376096e-16,
+   "errors": []
+  },
+  "mined_constraint|m6:not_chain_succession:G(t5 -> !(X(t0)))": {
+   "formula": "G(t5 -> !(X(t0)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m6:absence2:!(F(t0 & X(F(t0))))": {
+   "formula": "!(F(t0 & X(F(t0))))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "mined_constraint|m6:resp_existence:(F(t1) -> F(t2))": {
+   "formula": "(F(t1) -> F(t2))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m6:absence2:!(F(t3 & X(F(t3))))": {
+   "formula": "!(F(t3 & X(F(t3))))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "mined_constraint|m10:not_chain_succession:G(t8 -> !(X(t7)))": {
+   "formula": "G(t8 -> !(X(t7)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_chain_succession:G(t6 -> !(X(t9)))": {
+   "formula": "G(t6 -> !(X(t9)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_chain_succession:G(t3 -> !(X(t7)))": {
+   "formula": "G(t3 -> !(X(t7)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_chain_succession:G(t8 -> !(X(t1)))": {
+   "formula": "G(t8 -> !(X(t1)))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:resp_existence:(F(t2) -> F(t0))": {
+   "formula": "(F(t2) -> F(t0))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_chain_succession:G(t6 -> !(X(t4)))": {
+   "formula": "G(t6 -> !(X(t4)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:choice:(F(t4) | F(t0))": {
+   "formula": "(F(t4) | F(t0))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:choice:(F(t0) | F(t7))": {
+   "formula": "(F(t0) | F(t7))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_chain_succession:G(t5 -> !(X(t0)))": {
+   "formula": "G(t5 -> !(X(t0)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:alt_response:G(t2 -> X(!t2 U t9))": {
+   "formula": "G(t2 -> X(!t2 U t9))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_succession:G(t2 -> !(F(t3)))": {
+   "formula": "G(t2 -> !(F(t3)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:coexistence:((F(t8) -> F(t9)) & (F(t9) -> F(t8)))": {
+   "formula": "((F(t8) -> F(t9)) & (F(t9) -> F(t8)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:response:G(t2 -> F(t8))": {
+   "formula": "G(t2 -> F(t8))",
+   "max_abs_diff": 7.771561172376096e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:not_succession:G(t8 -> !(F(t3)))": {
+   "formula": "G(t8 -> !(F(t3)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m10:coexistence:((F(t0) -> F(t8)) & (F(t8) -> F(t0)))": {
+   "formula": "((F(t0) -> F(t8)) & (F(t8) -> F(t0)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:resp_existence:(F(t13) -> F(t6))": {
+   "formula": "(F(t13) -> F(t6))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t5 -> !(X(t0)))": {
+   "formula": "G(t5 -> !(X(t0)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:precedence:((!t13 U t10) | G(!t13))": {
+   "formula": "((!t13 U t10) | G(!t13))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t12 -> !(X(t10)))": {
+   "formula": "G(t12 -> !(X(t10)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:precedence:((!t9 U t6) | G(!t9))": {
+   "formula": "((!t9 U t6) | G(!t9))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t7 -> !(X(t10)))": {
+   "formula": "G(t7 -> !(X(t10)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:choice:(F(t6) | F(t11))": {
+   "formula": "(F(t6) | F(t11))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:init:t0": {
+   "formula": "t0",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t9 -> !(X(t7)))": {
+   "formula": "G(t9 -> !(X(t7)))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:resp_existence:(F(t14) -> F(t15))": {
+   "formula": "(F(t14) -> F(t15))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:resp_existence:(F(t3) -> F(t0))": {
+   "formula": "(F(t3) -> F(t0))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t13 -> !(X(t6)))": {
+   "formula": "G(t13 -> !(X(t6)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t14 -> !(X(t8)))": {
+   "formula": "G(t14 -> !(X(t8)))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:choice:(F(t6) | F(t13))": {
+   "formula": "(F(t6) | F(t13))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:resp_existence:(F(t13) -> F(t0))": {
+   "formula": "(F(t13) -> F(t0))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t8 -> !(X(t9)))": {
+   "formula": "G(t8 -> !(X(t9)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t8 -> !(X(t12)))": {
+   "formula": "G(t8 -> !(X(t12)))",
+   "max_abs_diff": 4.440892098500626e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_chain_succession:G(t5 -> !(X(t7)))": {
+   "formula": "G(t5 -> !(X(t7)))",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:alt_response:G(t14 -> X(!t14 U t15))": {
+   "formula": "G(t14 -> X(!t14 U t15))",
+   "max_abs_diff": 2.7755575615628914e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:choice:(F(t8) | F(t3))": {
+   "formula": "(F(t8) | F(t3))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:chain_precedence:G(X(t0) -> t14)": {
+   "formula": "G(X(t0) -> t14)",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_coexistence:!(F(t8) & F(t10))": {
+   "formula": "!(F(t8) & F(t10))",
+   "max_abs_diff": 0.0,
+   "errors": []
+  },
+  "mined_constraint|m16:chain_precedence:G(X(t0) -> t13)": {
+   "formula": "G(X(t0) -> t13)",
+   "max_abs_diff": 3.3306690738754696e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_succession:G(t9 -> !(F(t3)))": {
+   "formula": "G(t9 -> !(F(t3)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:precedence:((!t12 U t3) | G(!t12))": {
+   "formula": "((!t12 U t3) | G(!t12))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:resp_existence:(F(t9) -> F(t11))": {
+   "formula": "(F(t9) -> F(t11))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_succession:G(t15 -> !(F(t7)))": {
+   "formula": "G(t15 -> !(F(t7)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_succession:G(t14 -> !(F(t1)))": {
+   "formula": "G(t14 -> !(F(t1)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:choice:(F(t3) | F(t10))": {
+   "formula": "(F(t3) | F(t10))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  },
+  "mined_constraint|m16:not_succession:G(t8 -> !(F(t6)))": {
+   "formula": "G(t8 -> !(F(t6)))",
+   "max_abs_diff": 2.220446049250313e-16,
+   "errors": []
+  }
+ }
+}

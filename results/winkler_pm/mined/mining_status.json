@@ -1,0 +1,262 @@
+[
+ {
+  "log": "bpic2011_hospital",
+  "file": "Hospital_log.xes.gz",
+  "bytes": 2384410,
+  "status": "ok",
+  "wall_s": 50.73628048499813,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2012_loan",
+  "file": "BPI_Challenge_2012.xes.gz",
+  "bytes": 3342406,
+  "status": "ok",
+  "wall_s": 27.74126758499915,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2013_closed_problems",
+  "file": "BPI_Challenge_2013_closed_problems.xes.gz",
+  "bytes": 186515,
+  "status": "ok",
+  "wall_s": 4.546935897000367,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2013_incidents",
+  "file": "BPI_Challenge_2013_incidents.xes.gz",
+  "bytes": 1322247,
+  "status": "ok",
+  "wall_s": 33.598359269002685,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2013_open_problems",
+  "file": "BPI_Challenge_2013_open_problems.xes.gz",
+  "bytes": 68697,
+  "status": "ok",
+  "wall_s": 2.6639928229997167,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2015_m1",
+  "file": "BPIC15_1.xes",
+  "bytes": 41227060,
+  "status": "ok",
+  "wall_s": 17.585467979006353,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2015_m2",
+  "file": "BPIC15_2.xes",
+  "bytes": 34423078,
+  "status": "ok",
+  "wall_s": 20.890540426997177,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2015_m3",
+  "file": "BPIC15_3.xes",
+  "bytes": 46768886,
+  "status": "ok",
+  "wall_s": 25.20888890200149,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2015_m4",
+  "file": "BPIC15_4.xes",
+  "bytes": 36998010,
+  "status": "ok",
+  "wall_s": 20.62078805299825,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2015_m5",
+  "file": "BPIC15_5.xes",
+  "bytes": 46039768,
+  "status": "ok",
+  "wall_s": 26.083432548999554,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2017_loan",
+  "file": "BPI Challenge 2017.xes.gz",
+  "bytes": 29658747,
+  "status": "error",
+  "wall_s": 114.08895429199765,
+  "tail": [
+   "    content = lib.dicts_to_array(data, pre_cols)",
+   "              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "  File \"pandas/_libs/lib.pyx\", line 388, in pandas._libs.lib.dicts_to_array",
+   "numpy._core._exceptions._ArrayMemoryError: Unable to allocate 174. MiB for an array with shape (1202267, 19) and data type object"
+  ]
+ },
+ {
+  "log": "bpic2020_domestic_declarations",
+  "file": "DomesticDeclarations.xes.gz",
+  "bytes": 933930,
+  "status": "ok",
+  "wall_s": 35.06627236199711,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2020_international_declarations",
+  "file": "InternationalDeclarations.xes.gz",
+  "bytes": 1581144,
+  "status": "ok",
+  "wall_s": 74.72376736500155,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2020_prepaid_travel_costs",
+  "file": "PrepaidTravelCost.xes.gz",
+  "bytes": 370047,
+  "status": "ok",
+  "wall_s": 11.325988755001163,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2020_request_for_payment",
+  "file": "RequestForPayment.xes.gz",
+  "bytes": 696896,
+  "status": "ok",
+  "wall_s": 26.85572158300056,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2020_travel_permit_data",
+  "file": "PermitLog.xes.gz",
+  "bytes": 1938192,
+  "status": "error",
+  "wall_s": 33.432224363001296,
+  "tail": [
+   "parsing log, completed traces ::  73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 5140/7065 [00:02<00:00, 2113.80it/s]",
+   "parsing log, completed traces :: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 7065/7065 [00:00<00:00, 9864.61it/s]",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "road_traffic_fines",
+  "file": "Road_Traffic_Fine_Management_Process.xes.gz",
+  "bytes": 3454978,
+  "status": "ok",
+  "wall_s": 72.99732636399858,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "sepsis",
+  "file": "Sepsis Cases - Event Log.xes.gz",
+  "bytes": 202508,
+  "status": "ok",
+  "wall_s": 19.911589821000234,
+  "tail": [
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)",
+   "See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.",
+   "  binary_encoded_log.rename(columns=new_col_names, inplace=True)"
+  ]
+ },
+ {
+  "log": "bpic2018_cap",
+  "file": "BPI Challenge 2018.xes.gz",
+  "bytes": 158270992,
+  "status": "error",
+  "wall_s": 139.5788937239995,
+  "tail": [
+   "                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "MemoryError",
+   "",
+   "parsing log, completed traces ::  64%|\u2588\u2588\u2588\u2588\u2588\u2588\u258d   | 28027/43809 [01:15<00:42, 372.73it/s]"
+  ]
+ },
+ {
+  "log": "bpic2019_purchase",
+  "file": "BPI_Challenge_2019.xes",
+  "bytes": 728558522,
+  "status": "error",
+  "wall_s": 66.51204877899727,
+  "tail": [
+   "  File \"/home/matteo/nesy_runtime_monitoring/.venv-declare4py/lib/python3.11/site-packages/pm4py/objects/conversion/log/variants/to_event_stream.py\", line 333, in __transform_event_log_to_event_stream",
+   "    new_event[case_attribute_prefix + key] = value",
+   "              ~~~~~~~~~~~~~~~~~~~~~~^~~~~",
+   "MemoryError"
+  ]
+ }
+]

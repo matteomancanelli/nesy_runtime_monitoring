@@ -1,0 +1,1992 @@
+{
+ "bpic2011_hospital__i0.75__s0.2": {
+  "Absence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2012_loan__i0.75__s0.2": {
+  "Absence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2013_closed_problems__i0.75__s0.2": {
+  "Absence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2013_incidents__i0.75__s0.2": {
+  "Absence": {
+   "agree": 300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2013_open_problems__i0.75__s0.2": {
+  "Absence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2015_m1__i0.75__s0.2": {
+  "Absence": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 4800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 4800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 9000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 3200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 9000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 9000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 4800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 1500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 6600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 4800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 9000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 4800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2015_m2__i0.75__s0.2": {
+  "Absence": {
+   "agree": 3300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 10700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 10700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 19800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 2200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 19700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 19700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 10700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 12200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 10700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 19800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 10700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2015_m3__i0.75__s0.2": {
+  "Absence": {
+   "agree": 3400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 8800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 8900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 16400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 3400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 16300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 16300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 8900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 1300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 10200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 8800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 16400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 8900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2015_m4__i0.75__s0.2": {
+  "Absence": {
+   "agree": 3500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 11400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 11400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 21200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 21100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 21100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 11400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 12700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 11400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 21200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 11400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2015_m5__i0.75__s0.2": {
+  "Absence": {
+   "agree": 4000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 13700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 13700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 25200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 3000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 25000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 25000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 13700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 15200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 13700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 25200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 13700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2017_loan__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 2800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 3400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 7200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 6400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 6400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 3000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 3000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 3600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 7200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 3600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2018_cap__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 4000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 3400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 11000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 2500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 9900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 9900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 4700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 5000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 5800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 11000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 5500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2019_purchase__i0.75__s0.2": {
+  "Absence": {
+   "agree": 800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2020_domestic_declarations__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 2000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 1700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 1800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 1300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 2000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2020_international_declarations__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 3300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 3300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 6600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 6200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 6200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 3500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 3600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 3300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 6600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 3300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2020_prepaid_travel_costs__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 2800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 2500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 2500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 2800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 1400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2020_request_for_payment__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 2000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 1700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 1800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 2000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "bpic2020_travel_permit_data__i0.75__s0.2": {
+  "Absence": {
+   "agree": 2100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 5400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "End": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 1800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 4900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 5100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 3100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 3800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 5400,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "road_traffic_fines__i0.75__s0.2": {
+  "Absence": {
+   "agree": 200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ },
+ "sepsis__i0.75__s0.2": {
+  "Absence": {
+   "agree": 1800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Precedence": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Alternate Response": {
+   "agree": 2800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Precedence": {
+   "agree": 500,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Chain Response": {
+   "agree": 600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Choice": {
+   "agree": 5200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exactly": {
+   "agree": 1100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Exclusive Choice": {
+   "agree": 1600,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Existence": {
+   "agree": 1300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Init": {
+   "agree": 100,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Precedence": {
+   "agree": 5000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Chain Response": {
+   "agree": 5000,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Precedence": {
+   "agree": 2700,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Responded Existence": {
+   "agree": 800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Not Response": {
+   "agree": 3300,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Precedence": {
+   "agree": 2900,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Responded Existence": {
+   "agree": 5200,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  },
+  "Response": {
+   "agree": 2800,
+   "disagree": 0,
+   "unknown": 0,
+   "examples": []
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"ok": false, "rc": 255, "tail": "((a17) -> F(a8))) & (G((a17) -> F(a9))) & (G((a17) -> F(a12))) & (G((a17) -> F(a13))) & (G((a17) -> F(a14))))\n[2026-11-22 04:50:01.412] [lydia] [info] [main] Transforming LTLf to LDLf...\n[2026-11-22 04:50:03.539] [lydia] [info] [main] Transforming to DFA...\n\n*** out of memory, execution aborted ***\n"}

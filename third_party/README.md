@@ -50,3 +50,50 @@ native batch path. Scope, measurement boundaries and current results are in
 Our experiments pair the reasoning engines on the paper's synthetic sensor
 tasks. They do not rerun NeSyA's complete driving/CAVIAR/DeepStochlog benchmark
 suite, and do not report the submodule's archived results as new measurements.
+
+# ∂LTLf (DiffLTLf) — cross-check only
+
+[DiffLTLf](https://github.com/andreoniriccardo/DiffLTLf) is the implementation
+linked by "Time to Reason" (arXiv 2608.16443; PDF in `papers/dLTLf_TimeToReason.pdf`).
+It is a Git submodule pinned at `a71820dc15c7c4343e8c868619d5d7546ed86e68`, GPL-3.0,
+unmodified. WS-B reimplements its product recursion from the paper and uses
+`src/logic/vectorized_eval_product.py` only as a cross-check
+([upstream_check.py](../experiments/fuzzy_exact/upstream_check.py)). Its package is
+also named `src`, so it runs in a separate process. The released evaluator has no
+Release operator and returns nothing for constant formulas.
+
+# Spot 2.16.3 (`ltlf2dfa`, MTDFA backend) — WS-A
+
+Winkler et al. (arXiv 2609.32912) build their Spot DFAs with MTDFAs (Duret-Lutz
+et al. 2025), i.e. Spot's `ltlf2dfa` tool, which Spot 2.12 (the system install in
+`/usr/local/bin`) lacks. WS-A therefore uses the released Spot 2.16.3, unmodified,
+built from the release tarball (pinned by its SHA-256) into the git-ignored
+`data/`:
+
+```bash
+mkdir -p data/spot_src && cd data/spot_src
+curl -O https://www.lrde.epita.fr/dload/spot/spot-2.16.3.tar.gz
+sha256sum spot-2.16.3.tar.gz   # c17eb7f3d7634c8b4e1587ab37303a118805bbf5740bdd28e90589db3c7d2034
+tar xzf spot-2.16.3.tar.gz && cd spot-2.16.3
+./configure --prefix="$PWD/../../spot-2.16.3" --disable-python && make -j2 && make install
+```
+
+[spot_mtdfa_worker.py](../experiments/winkler_pm/spot_mtdfa_worker.py) calls
+`data/spot-2.16.3/bin/ltlf2dfa` with its defaults (or `$SPOT_LTLF2DFA`). Spot is
+GPL-3.0. The Spot 2.12 column (`ltlfilt | ltl2tgba | autfilt --to-finite`) is
+kept as a second Spot route.
+
+# LTLZinc and DeepDFA — WS-E candidates (not yet used by any experiment)
+
+Both are Git submodules, unmodified:
+
+| Path | Upstream | Commit | License | Role |
+|---|---|---|---|---|
+| `third_party/LTLZinc` | [continual-nesy/LTLZinc](https://github.com/continual-nesy/LTLZinc) | `76044413b3da2ed73c7bcd11afcfa755ff466bac` | CC BY-NC-SA 4.0 (README badge) | Generator and tasks for an H8 image-sequence benchmark (arXiv 2507.17482). Images are fetched separately by its `download_images.py`. |
+| `third_party/DeepDFA` | [whitemech/DeepDFA](https://github.com/whitemech/DeepDFA) | `e74c5f5b7371952060d7b2abfae29b42fba784ce` | none stated in the repository | Official trainable ECAI 2024 baseline for H7/H9. Its forward step indexes transitions by discrete symbols. |
+
+```bash
+git submodule update --init third_party/LTLZinc third_party/DeepDFA
+```
+
+Audit: [WS-E report](../docs/reports/WS-E-benchmarks.md).

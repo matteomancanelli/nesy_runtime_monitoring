@@ -1,0 +1,25 @@
+{
+  "objectives": "passed",
+  "gradient": "passed",
+  "plant_audits": [
+    {
+      "seed": 10,
+      "n_constraints": 4,
+      "conjunctions": 18,
+      "crisp_checks": 288
+    },
+    {
+      "seed": 10,
+      "n_constraints": 8,
+      "conjunctions": 23,
+      "crisp_checks": 368
+    },
+    {
+      "seed": 10,
+      "n_constraints": 16,
+      "conjunctions": 26,
+      "crisp_checks": 416
+    }
+  ],
+  "wall_seconds": 89.23124683400238
+}

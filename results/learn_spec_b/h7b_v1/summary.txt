@@ -1,0 +1,1631 @@
+Gate convergence
+hard_gates n=all: capped 0/3240 (0.00%), other failures 0, selected caps 0/540, other selected failures 0. Iterations med/p95/max [176.0, 424.0, 1151.0], projected gradient [8.914946811199552e-05, 9.924641571044411e-05, 0.020144234922976567].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 3211, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 29}
+hard_gates n=4: capped 0/1080 (0.00%), other failures 0, selected caps 0/180, other selected failures 0. Iterations med/p95/max [156.5, 310.04999999999995, 564.0], projected gradient [8.918896281663938e-05, 9.9193656066578e-05, 0.020144234922976567].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 1071, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 9}
+hard_gates n=8: capped 0/1080 (0.00%), other failures 0, selected caps 0/180, other selected failures 0. Iterations med/p95/max [179.0, 412.0, 1049.0], projected gradient [8.887443385458688e-05, 9.925751436000926e-05, 0.012375088364682568].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 1072, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 8}
+hard_gates n=16: capped 0/1080 (0.00%), other failures 0, selected caps 0/180, other selected failures 0. Iterations med/p95/max [197.0, 545.4499999999996, 1151.0], projected gradient [8.924223095749251e-05, 9.921711738605908e-05, 0.0071212979936958465].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 1068, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 12}
+soft_gates n=all: capped 0/2700 (0.00%), other failures 0, selected caps 0/450, other selected failures 0. Iterations med/p95/max [161.0, 338.0, 740.0], projected gradient [8.875692828761578e-05, 9.964611694868071e-05, 0.02893704031055988].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 2621, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 79}
+soft_gates n=4: capped 0/900 (0.00%), other failures 0, selected caps 0/150, other selected failures 0. Iterations med/p95/max [135.0, 269.0999999999999, 515.0], projected gradient [8.399360079429374e-05, 9.933139861024072e-05, 0.02893704031055988].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 875, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 25}
+soft_gates n=8: capped 0/900 (0.00%), other failures 0, selected caps 0/150, other selected failures 0. Iterations med/p95/max [163.0, 330.14999999999986, 606.0], projected gradient [8.959305926429205e-05, 9.975167838710321e-05, 0.023632535905839108].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 872, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 28}
+soft_gates n=16: capped 0/900 (0.00%), other failures 0, selected caps 0/150, other selected failures 0. Iterations med/p95/max [190.0, 394.8999999999992, 740.0], projected gradient [9.076887290440736e-05, 9.970707009824146e-05, 0.026675456216359444].
+  Stops: {'CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL': 874, 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH': 26}
+
+Test perceptor calibration
+clean: mean per-plant error 0.00%, ambiguity 0.00%
+fixed_05: mean per-plant error 4.98%, ambiguity 14.28%
+fixed_10: mean per-plant error 10.01%, ambiguity 28.56%
+fixed_20: mean per-plant error 19.96%, ambiguity 57.16%
+gaussian_moderate: mean per-plant error 12.67%, ambiguity 21.95%
+  Pooled ECE 0.07%, mean per-plant ECE 0.55%, Brier 0.1798, NLL 0.3538; 330160 test events
+  0.1–0.2 (1): confidence 0.185, accuracy 0.000
+  0.2–0.3 (1011): confidence 0.277, accuracy 0.296
+  0.3–0.4 (7195): confidence 0.360, accuracy 0.358
+  0.4–0.5 (14740): confidence 0.455, accuracy 0.459
+  0.5–0.6 (19592): confidence 0.550, accuracy 0.552
+  0.6–0.7 (19509): confidence 0.650, accuracy 0.651
+  0.7–0.8 (21757): confidence 0.751, accuracy 0.751
+  0.8–0.9 (29481): confidence 0.854, accuracy 0.852
+  0.9–1.0 (216874): confidence 0.985, accuracy 0.985
+gaussian_high: mean per-plant error 35.07%, ambiguity 60.73%
+  Pooled ECE 0.15%, mean per-plant ECE 0.85%, Brier 0.4547, NLL 0.9216; 330160 test events
+  0.1–0.2 (155): confidence 0.194, accuracy 0.213
+  0.2–0.3 (23605): confidence 0.266, accuracy 0.269
+  0.3–0.4 (48562): confidence 0.351, accuracy 0.354
+  0.4–0.5 (45447): confidence 0.449, accuracy 0.450
+  0.5–0.6 (37895): confidence 0.548, accuracy 0.548
+  0.6–0.7 (30610): confidence 0.649, accuracy 0.649
+  0.7–0.8 (28231): confidence 0.750, accuracy 0.747
+  0.8–0.9 (31063): confidence 0.852, accuracy 0.853
+  0.9–1.0 (84592): confidence 0.970, accuracy 0.971
+
+* AUROC is printed when present in the raw run.
+
+H7 all, size=all, cells=360
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         53  83   0  5.82  76.80  57.01   94.99  86.03  84.61  92.43
+hard_gates       43  67   0  6.54  69.38  55.75   92.24  84.58  83.65  90.30
+soft_gates       43  68   0  6.55  73.01  57.07   93.81  85.45  84.76  91.50
+support_miner     0  18   0 29.97  24.21  73.26   80.89  75.03  72.32  80.50
+  hard_gates - symbolic, exact_recovery: -2.78 [-6.11, -0.56]
+  hard_gates - symbolic, clean_accuracy: -2.75 [-3.41, -2.08]
+  hard_gates - symbolic, argmax_accuracy: -1.45 [-1.80, -1.10]
+  hard_gates - symbolic, belief_product_accuracy: -0.96 [-1.25, -0.65]
+  hard_gates - symbolic, belief_product_auc: -2.14 [-2.72, -1.59]
+  soft_gates - hard_gates, exact_recovery: +0.00 [-2.50, +2.50]
+  soft_gates - hard_gates, clean_accuracy: +1.58 [+0.89, +2.27]
+  soft_gates - hard_gates, argmax_accuracy: +0.87 [+0.56, +1.18]
+  soft_gates - hard_gates, belief_product_accuracy: +1.11 [+0.81, +1.39]
+  soft_gates - hard_gates, belief_product_auc: +1.20 [+0.69, +1.76]
+  soft_gates - symbolic, exact_recovery: -2.78 [-5.56, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.17 [-1.70, -0.60]
+  soft_gates - symbolic, argmax_accuracy: -0.58 [-0.90, -0.25]
+  soft_gates - symbolic, belief_product_accuracy: +0.15 [-0.06, +0.37]
+  soft_gates - symbolic, belief_product_auc: -0.94 [-1.41, -0.39]
+
+H7 all, size=4, cells=120
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         49  71   0  3.54  88.06  78.96   99.36  90.71  90.35  96.74
+hard_gates       40  51   0  3.66  79.15  71.46   97.41  89.51  89.19  95.28
+soft_gates       40  49   0  3.63  81.80  73.12   98.55  90.20  90.27  96.08
+support_miner     0   5   0 24.28  17.23  71.88   77.65  73.49  71.99  77.78
+  hard_gates - symbolic, exact_recovery: -7.50 [-20.00, +3.33]
+  hard_gates - symbolic, clean_accuracy: -1.95 [-2.83, -1.08]
+  hard_gates - symbolic, argmax_accuracy: -1.21 [-1.85, -0.62]
+  hard_gates - symbolic, belief_product_accuracy: -1.16 [-1.92, -0.45]
+  hard_gates - symbolic, belief_product_auc: -1.46 [-2.20, -0.77]
+  soft_gates - hard_gates, exact_recovery: -0.00 [-7.50, +7.50]
+  soft_gates - hard_gates, clean_accuracy: +1.14 [+0.19, +2.09]
+  soft_gates - hard_gates, argmax_accuracy: +0.70 [+0.09, +1.35]
+  soft_gates - hard_gates, belief_product_accuracy: +1.09 [+0.48, +1.76]
+  soft_gates - hard_gates, belief_product_auc: +0.79 [+0.03, +1.58]
+  soft_gates - symbolic, exact_recovery: -7.50 [-20.83, +5.83]
+  soft_gates - symbolic, clean_accuracy: -0.82 [-1.33, -0.39]
+  soft_gates - symbolic, argmax_accuracy: -0.51 [-0.84, -0.24]
+  soft_gates - symbolic, belief_product_accuracy: -0.07 [-0.27, +0.17]
+  soft_gates - symbolic, belief_product_auc: -0.67 [-1.21, -0.25]
+
+H7 all, size=8, cells=120
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          4  12   0  5.72  73.47  53.96   95.47  86.13  84.45  92.98
+hard_gates        2  10   0  6.17  65.97  52.81   92.50  84.44  83.32  90.66
+soft_gates        2  14   0  6.35  71.81  55.62   94.55  85.42  84.52  92.23
+support_miner     0   6   0 28.90  23.19  75.21   80.91  75.37  72.70  80.63
+  hard_gates - symbolic, exact_recovery: -1.67 [-7.50, +2.50]
+  hard_gates - symbolic, clean_accuracy: -2.97 [-4.32, -1.75]
+  hard_gates - symbolic, argmax_accuracy: -1.69 [-2.38, -1.01]
+  hard_gates - symbolic, belief_product_accuracy: -1.13 [-1.83, -0.42]
+  hard_gates - symbolic, belief_product_auc: -2.32 [-3.39, -1.33]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +2.05 [+0.95, +3.22]
+  soft_gates - hard_gates, argmax_accuracy: +0.98 [+0.38, +1.53]
+  soft_gates - hard_gates, belief_product_accuracy: +1.20 [+0.63, +1.75]
+  soft_gates - hard_gates, belief_product_auc: +1.57 [+0.65, +2.50]
+  soft_gates - symbolic, exact_recovery: -1.67 [-7.50, +2.50]
+  soft_gates - symbolic, clean_accuracy: -0.92 [-2.02, +0.09]
+  soft_gates - symbolic, argmax_accuracy: -0.70 [-1.15, -0.26]
+  soft_gates - symbolic, belief_product_accuracy: +0.07 [-0.39, +0.51]
+  soft_gates - symbolic, belief_product_auc: -0.75 [-1.36, -0.14]
+
+H7 all, size=16, cells=120
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  8.20  68.89  38.12   90.13  81.24  79.03  87.58
+hard_gates        1   6   0  9.81  63.02  42.97   86.81  79.79  78.45  84.95
+soft_gates        1   5   0  9.68  65.41  42.45   88.35  80.72  79.49  86.18
+support_miner     0   7   0 36.72  32.21  72.71   84.13  76.22  72.25  83.10
+  hard_gates - symbolic, exact_recovery: +0.83 [+0.00, +2.50]
+  hard_gates - symbolic, clean_accuracy: -3.32 [-4.40, -2.08]
+  hard_gates - symbolic, argmax_accuracy: -1.45 [-2.03, -0.82]
+  hard_gates - symbolic, belief_product_accuracy: -0.58 [-0.99, -0.11]
+  hard_gates - symbolic, belief_product_auc: -2.63 [-3.56, -1.59]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +1.54 [+0.25, +2.82]
+  soft_gates - hard_gates, argmax_accuracy: +0.93 [+0.41, +1.45]
+  soft_gates - hard_gates, belief_product_accuracy: +1.04 [+0.66, +1.37]
+  soft_gates - hard_gates, belief_product_auc: +1.23 [+0.27, +2.20]
+  soft_gates - symbolic, exact_recovery: +0.83 [+0.00, +2.50]
+  soft_gates - symbolic, clean_accuracy: -1.78 [-2.59, -0.76]
+  soft_gates - symbolic, argmax_accuracy: -0.53 [-0.90, -0.06]
+  soft_gates - symbolic, belief_product_accuracy: +0.46 [+0.12, +0.88]
+  soft_gates - symbolic, belief_product_auc: -1.40 [-2.20, -0.41]
+
+H7 noisy, size=all, cells=330
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         45  71   0  5.66  75.72  55.34   94.58  84.81  83.26  91.79
+hard_gates       35  53   0  6.42  67.50  53.77   91.55  83.20  82.19  89.44
+soft_gates       35  54   0  6.43  71.46  55.21   93.27  84.14  83.40  90.74
+support_miner     0   0   0 30.94  21.63  70.83   79.16  72.76  69.80  78.74
+  hard_gates - symbolic, exact_recovery: -3.03 [-6.67, -0.30]
+  hard_gates - symbolic, clean_accuracy: -3.03 [-3.74, -2.33]
+  hard_gates - symbolic, argmax_accuracy: -1.61 [-1.97, -1.25]
+  hard_gates - symbolic, belief_product_accuracy: -1.07 [-1.38, -0.74]
+  hard_gates - symbolic, belief_product_auc: -2.36 [-2.97, -1.78]
+  soft_gates - hard_gates, exact_recovery: +0.00 [-2.73, +2.73]
+  soft_gates - hard_gates, clean_accuracy: +1.72 [+0.98, +2.48]
+  soft_gates - hard_gates, argmax_accuracy: +0.95 [+0.61, +1.29]
+  soft_gates - hard_gates, belief_product_accuracy: +1.21 [+0.88, +1.52]
+  soft_gates - hard_gates, belief_product_auc: +1.31 [+0.75, +1.92]
+  soft_gates - symbolic, exact_recovery: -3.03 [-6.67, +0.30]
+  soft_gates - symbolic, clean_accuracy: -1.31 [-1.87, -0.69]
+  soft_gates - symbolic, argmax_accuracy: -0.66 [-0.99, -0.31]
+  soft_gates - symbolic, belief_product_accuracy: +0.13 [-0.08, +0.35]
+  soft_gates - symbolic, belief_product_auc: -1.05 [-1.55, -0.45]
+
+H7 noisy, size=4, cells=110
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         42  62   0  3.53  87.58  78.18   99.30  89.87  89.47  96.45
+hard_gates       35  44   0  3.67  77.87  70.45   97.19  88.57  88.22  94.86
+soft_gates       35  42   0  3.65  80.75  72.27   98.43  89.33  89.40  95.73
+support_miner     0   0   0 25.76  13.52  69.32   75.62  71.08  69.45  75.76
+  hard_gates - symbolic, exact_recovery: -6.36 [-19.09, +4.55]
+  hard_gates - symbolic, clean_accuracy: -2.12 [-3.07, -1.17]
+  hard_gates - symbolic, argmax_accuracy: -1.30 [-2.00, -0.67]
+  hard_gates - symbolic, belief_product_accuracy: -1.25 [-2.08, -0.47]
+  hard_gates - symbolic, belief_product_auc: -1.58 [-2.38, -0.83]
+  soft_gates - hard_gates, exact_recovery: +0.00 [-8.18, +8.18]
+  soft_gates - hard_gates, clean_accuracy: +1.24 [+0.20, +2.28]
+  soft_gates - hard_gates, argmax_accuracy: +0.76 [+0.10, +1.47]
+  soft_gates - hard_gates, belief_product_accuracy: +1.19 [+0.53, +1.92]
+  soft_gates - hard_gates, belief_product_auc: +0.87 [+0.03, +1.72]
+  soft_gates - symbolic, exact_recovery: -6.36 [-19.09, +6.36]
+  soft_gates - symbolic, clean_accuracy: -0.88 [-1.43, -0.41]
+  soft_gates - symbolic, argmax_accuracy: -0.54 [-0.89, -0.25]
+  soft_gates - symbolic, belief_product_accuracy: -0.07 [-0.28, +0.21]
+  soft_gates - symbolic, belief_product_auc: -0.72 [-1.29, -0.27]
+
+H7 noisy, size=8, cells=110
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          3   9   0  5.65  72.26  52.39   95.08  84.89  83.07  92.37
+hard_gates        0   6   0  6.12  63.90  50.80   91.83  83.04  81.82  89.83
+soft_gates        0  10   0  6.32  70.28  53.86   94.07  84.11  83.13  91.54
+support_miner     0   0   0 29.85  20.97  72.95   79.18  73.14  70.23  78.87
+  hard_gates - symbolic, exact_recovery: -2.73 [-8.18, +0.00]
+  hard_gates - symbolic, clean_accuracy: -3.25 [-4.72, -1.93]
+  hard_gates - symbolic, argmax_accuracy: -1.85 [-2.60, -1.12]
+  hard_gates - symbolic, belief_product_accuracy: -1.25 [-2.00, -0.47]
+  hard_gates - symbolic, belief_product_auc: -2.54 [-3.71, -1.47]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +2.24 [+1.03, +3.51]
+  soft_gates - hard_gates, argmax_accuracy: +1.07 [+0.42, +1.67]
+  soft_gates - hard_gates, belief_product_accuracy: +1.31 [+0.69, +1.91]
+  soft_gates - hard_gates, belief_product_auc: +1.71 [+0.71, +2.73]
+  soft_gates - symbolic, exact_recovery: -2.73 [-8.18, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.02 [-2.20, +0.08]
+  soft_gates - symbolic, argmax_accuracy: -0.78 [-1.26, -0.30]
+  soft_gates - symbolic, belief_product_accuracy: +0.06 [-0.43, +0.54]
+  soft_gates - symbolic, belief_product_auc: -0.83 [-1.48, -0.17]
+
+H7 noisy, size=16, cells=110
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  7.82  67.32  35.45   89.36  79.66  77.25  86.57
+hard_gates        0   3   0  9.47  60.72  40.06   85.64  77.99  76.53  83.61
+soft_gates        0   2   0  9.33  63.34  39.49   87.32  79.00  77.66  84.96
+support_miner     0   0   0 37.20  30.41  70.23   82.69  74.06  69.73  81.57
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -3.71 [-4.84, -2.43]
+  hard_gates - symbolic, argmax_accuracy: -1.68 [-2.25, -1.06]
+  hard_gates - symbolic, belief_product_accuracy: -0.72 [-1.12, -0.28]
+  hard_gates - symbolic, belief_product_auc: -2.96 [-3.92, -1.90]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +1.68 [+0.28, +3.08]
+  soft_gates - hard_gates, argmax_accuracy: +1.01 [+0.44, +1.58]
+  soft_gates - hard_gates, belief_product_accuracy: +1.13 [+0.72, +1.50]
+  soft_gates - hard_gates, belief_product_auc: +1.34 [+0.30, +2.40]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -2.03 [-2.92, -0.91]
+  soft_gates - symbolic, argmax_accuracy: -0.67 [-1.05, -0.17]
+  soft_gates - symbolic, belief_product_accuracy: +0.41 [+0.08, +0.81]
+  soft_gates - symbolic, belief_product_auc: -1.61 [-2.47, -0.53]
+
+H7 clean, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          8  12   0  7.53  88.77  75.42   99.46  99.46  99.46  99.46
+hard_gates        8  14   0  7.90  90.10  77.50   99.78  99.78  99.78  99.78
+soft_gates        8  14   0  7.90  90.10  77.50   99.78  99.78  99.78  99.78
+support_miner     0  18   0 19.30  52.58 100.00   99.95  99.95  99.95  99.95
+  hard_gates - symbolic, exact_recovery: +0.00 [-10.00, +10.00]
+  hard_gates - symbolic, clean_accuracy: +0.32 [+0.01, +0.67]
+  hard_gates - symbolic, argmax_accuracy: +0.32 [+0.01, +0.67]
+  hard_gates - symbolic, belief_product_accuracy: +0.32 [+0.01, +0.67]
+  hard_gates - symbolic, belief_product_auc: +0.32 [+0.01, +0.67]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: +0.00 [-10.00, +10.00]
+  soft_gates - symbolic, clean_accuracy: +0.32 [+0.01, +0.67]
+  soft_gates - symbolic, argmax_accuracy: +0.32 [+0.01, +0.67]
+  soft_gates - symbolic, belief_product_accuracy: +0.32 [+0.01, +0.67]
+  soft_gates - symbolic, belief_product_auc: +0.32 [+0.01, +0.67]
+
+H7 clean, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          7   9   0  3.70  93.33  87.50  100.00 100.00 100.00 100.00
+hard_gates        5   7   0  3.50  93.33  82.50   99.86  99.86  99.86  99.86
+soft_gates        5   7   0  3.50  93.33  82.50   99.86  99.86  99.86  99.86
+support_miner     0   5   0  8.00  58.07 100.00   99.95  99.95  99.95  99.95
+  hard_gates - symbolic, exact_recovery: -20.00 [-50.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -0.14 [-0.34, +0.00]
+  hard_gates - symbolic, argmax_accuracy: -0.14 [-0.34, +0.00]
+  hard_gates - symbolic, belief_product_accuracy: -0.14 [-0.34, +0.00]
+  hard_gates - symbolic, belief_product_auc: -0.14 [-0.34, +0.00]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: -20.00 [-50.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.14 [-0.34, +0.00]
+  soft_gates - symbolic, argmax_accuracy: -0.14 [-0.34, +0.00]
+  soft_gates - symbolic, belief_product_accuracy: -0.14 [-0.34, +0.00]
+  soft_gates - symbolic, belief_product_auc: -0.14 [-0.34, +0.00]
+
+H7 clean, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          1   3   0  6.50  86.79  71.25   99.73  99.73  99.73  99.73
+hard_gates        2   4   0  6.70  88.71  75.00   99.84  99.84  99.84  99.84
+soft_gates        2   4   0  6.70  88.71  75.00   99.84  99.84  99.84  99.84
+support_miner     0   6   0 18.50  47.65 100.00   99.94  99.94  99.94  99.94
+  hard_gates - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  hard_gates - symbolic, clean_accuracy: +0.11 [+0.00, +0.31]
+  hard_gates - symbolic, argmax_accuracy: +0.11 [+0.00, +0.31]
+  hard_gates - symbolic, belief_product_accuracy: +0.11 [+0.00, +0.31]
+  hard_gates - symbolic, belief_product_auc: +0.11 [+0.00, +0.31]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_gates - symbolic, clean_accuracy: +0.11 [+0.00, +0.31]
+  soft_gates - symbolic, argmax_accuracy: +0.11 [+0.00, +0.31]
+  soft_gates - symbolic, belief_product_accuracy: +0.11 [+0.00, +0.31]
+  soft_gates - symbolic, belief_product_auc: +0.11 [+0.00, +0.31]
+
+H7 clean, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0 12.40  86.19  67.50   98.64  98.64  98.64  98.64
+hard_gates        1   3   0 13.50  88.24  75.00   99.63  99.63  99.63  99.63
+soft_gates        1   3   0 13.50  88.24  75.00   99.63  99.63  99.63  99.63
+support_miner     0   7   0 31.40  52.02 100.00   99.95  99.95  99.95  99.95
+  hard_gates - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  hard_gates - symbolic, clean_accuracy: +0.99 [+0.09, +1.96]
+  hard_gates - symbolic, argmax_accuracy: +0.99 [+0.09, +1.96]
+  hard_gates - symbolic, belief_product_accuracy: +0.99 [+0.09, +1.96]
+  hard_gates - symbolic, belief_product_auc: +0.99 [+0.09, +1.96]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_gates - symbolic, clean_accuracy: +0.99 [+0.09, +1.96]
+  soft_gates - symbolic, argmax_accuracy: +0.99 [+0.09, +1.96]
+  soft_gates - symbolic, belief_product_accuracy: +0.99 [+0.09, +1.96]
+  soft_gates - symbolic, belief_product_auc: +0.99 [+0.09, +1.96]
+
+H7 labels only, size=all, cells=60
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         12  20   0  7.15  85.64  71.25   99.06  99.06  99.06  99.06
+hard_gates        9  16   0  9.35  79.31  77.08   99.54  99.54  99.54  99.54
+soft_gates        9  16   0  9.35  79.31  77.08   99.54  99.54  99.54  99.54
+support_miner     0   0   0 33.33  24.35  85.21   85.16  85.16  85.16  85.16
+  hard_gates - symbolic, exact_recovery: -5.00 [-11.67, +0.00]
+  hard_gates - symbolic, clean_accuracy: +0.48 [+0.11, +0.91]
+  hard_gates - symbolic, argmax_accuracy: +0.48 [+0.11, +0.91]
+  hard_gates - symbolic, belief_product_accuracy: +0.48 [+0.11, +0.91]
+  hard_gates - symbolic, belief_product_auc: +0.48 [+0.11, +0.91]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: -5.00 [-11.67, +0.00]
+  soft_gates - symbolic, clean_accuracy: +0.48 [+0.11, +0.91]
+  soft_gates - symbolic, argmax_accuracy: +0.48 [+0.11, +0.91]
+  soft_gates - symbolic, belief_product_accuracy: +0.48 [+0.11, +0.91]
+  soft_gates - symbolic, belief_product_auc: +0.48 [+0.11, +0.91]
+
+H7 labels only, size=4, cells=20
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         10  14   0  3.75  87.83  83.75   99.76  99.76  99.76  99.76
+hard_gates        9  10   0  3.95  82.64  81.25   99.56  99.56  99.56  99.56
+soft_gates        9  10   0  3.95  82.64  81.25   99.56  99.56  99.56  99.56
+support_miner     0   0   0 28.30  11.83  78.75   77.09  77.09  77.09  77.09
+  hard_gates - symbolic, exact_recovery: -5.00 [-15.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -0.20 [-0.38, -0.03]
+  hard_gates - symbolic, argmax_accuracy: -0.20 [-0.38, -0.03]
+  hard_gates - symbolic, belief_product_accuracy: -0.20 [-0.38, -0.03]
+  hard_gates - symbolic, belief_product_auc: -0.20 [-0.38, -0.03]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: -5.00 [-15.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.20 [-0.38, -0.03]
+  soft_gates - symbolic, argmax_accuracy: -0.20 [-0.38, -0.03]
+  soft_gates - symbolic, belief_product_accuracy: -0.20 [-0.38, -0.03]
+  soft_gates - symbolic, belief_product_auc: -0.20 [-0.38, -0.03]
+
+H7 labels only, size=8, cells=20
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          2   6   0  6.60  86.28  71.88   99.63  99.63  99.63  99.63
+hard_gates        0   4   0  7.30  80.36  72.50   99.67  99.67  99.67  99.67
+soft_gates        0   4   0  7.30  80.36  72.50   99.67  99.67  99.67  99.67
+support_miner     0   0   0 31.50  23.41  86.25   85.22  85.22  85.22  85.22
+  hard_gates - symbolic, exact_recovery: -10.00 [-30.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: +0.04 [-0.33, +0.41]
+  hard_gates - symbolic, argmax_accuracy: +0.04 [-0.33, +0.41]
+  hard_gates - symbolic, belief_product_accuracy: +0.04 [-0.33, +0.41]
+  hard_gates - symbolic, belief_product_auc: +0.04 [-0.33, +0.41]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: -10.00 [-30.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +0.04 [-0.33, +0.41]
+  soft_gates - symbolic, argmax_accuracy: +0.04 [-0.33, +0.41]
+  soft_gates - symbolic, belief_product_accuracy: +0.04 [-0.33, +0.41]
+  soft_gates - symbolic, belief_product_auc: +0.04 [-0.33, +0.41]
+
+H7 labels only, size=16, cells=20
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0 11.10  82.82  58.13   97.80  97.80  97.80  97.80
+hard_gates        0   2   0 16.80  74.91  77.50   99.38  99.38  99.38  99.38
+soft_gates        0   2   0 16.80  74.91  77.50   99.38  99.38  99.38  99.38
+support_miner     0   0   0 40.20  37.81  90.62   93.16  93.16  93.16  93.16
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: +1.58 [+0.59, +2.71]
+  hard_gates - symbolic, argmax_accuracy: +1.58 [+0.59, +2.71]
+  hard_gates - symbolic, belief_product_accuracy: +1.58 [+0.59, +2.71]
+  hard_gates - symbolic, belief_product_auc: +1.58 [+0.59, +2.71]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, argmax_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_accuracy: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, belief_product_auc: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +1.58 [+0.59, +2.71]
+  soft_gates - symbolic, argmax_accuracy: +1.58 [+0.59, +2.71]
+  soft_gates - symbolic, belief_product_accuracy: +1.58 [+0.59, +2.71]
+  soft_gates - symbolic, belief_product_auc: +1.58 [+0.59, +2.71]
+
+H7 symbols only, size=all, cells=90
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         16  24   0  5.61  76.34  56.11   94.51  82.15  79.96  91.05
+hard_gates       14  21   0  6.91  71.10  59.31   94.51  82.02  79.88  91.02
+soft_gates       11  18   0  6.11  74.12  55.42   93.66  81.57  80.48  90.31
+support_miner     0   0   0 28.61  23.92  74.17   83.00  73.62  69.80  81.84
+  hard_gates - symbolic, exact_recovery: -2.22 [-5.56, +0.00]
+  hard_gates - symbolic, clean_accuracy: -0.00 [-0.73, +0.74]
+  hard_gates - symbolic, argmax_accuracy: -0.13 [-0.45, +0.15]
+  hard_gates - symbolic, belief_product_accuracy: -0.09 [-0.48, +0.30]
+  hard_gates - symbolic, belief_product_auc: -0.02 [-0.69, +0.56]
+  soft_gates - hard_gates, exact_recovery: -3.33 [-8.89, +2.22]
+  soft_gates - hard_gates, clean_accuracy: -0.85 [-1.67, +0.05]
+  soft_gates - hard_gates, argmax_accuracy: -0.45 [-0.82, -0.08]
+  soft_gates - hard_gates, belief_product_accuracy: +0.60 [+0.14, +1.04]
+  soft_gates - hard_gates, belief_product_auc: -0.71 [-1.28, -0.09]
+  soft_gates - symbolic, exact_recovery: -5.56 [-13.33, +1.11]
+  soft_gates - symbolic, clean_accuracy: -0.86 [-1.61, -0.02]
+  soft_gates - symbolic, argmax_accuracy: -0.58 [-0.97, -0.16]
+  soft_gates - symbolic, belief_product_accuracy: +0.52 [+0.24, +0.81]
+  soft_gates - symbolic, belief_product_auc: -0.74 [-1.35, -0.05]
+
+H7 symbols only, size=4, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         15  21   0  3.53  91.56  81.67   99.71  87.89  87.26  96.16
+hard_gates       14  19   0  3.77  81.98  76.67   99.09  87.79  86.91  95.91
+soft_gates       11  14   0  3.53  85.17  74.17   98.56  87.37  87.50  95.30
+support_miner     0   0   0 21.17  17.05  76.67   82.10  75.07  73.69  81.27
+  hard_gates - symbolic, exact_recovery: -3.33 [-13.33, +6.67]
+  hard_gates - symbolic, clean_accuracy: -0.62 [-1.02, -0.20]
+  hard_gates - symbolic, argmax_accuracy: -0.10 [-0.28, +0.08]
+  hard_gates - symbolic, belief_product_accuracy: -0.35 [-1.16, +0.34]
+  hard_gates - symbolic, belief_product_auc: -0.25 [-0.49, +0.02]
+  soft_gates - hard_gates, exact_recovery: -10.00 [-26.67, +6.67]
+  soft_gates - hard_gates, clean_accuracy: -0.53 [-1.41, +0.30]
+  soft_gates - hard_gates, argmax_accuracy: -0.42 [-0.91, -0.01]
+  soft_gates - hard_gates, belief_product_accuracy: +0.59 [+0.16, +1.27]
+  soft_gates - hard_gates, belief_product_auc: -0.60 [-1.35, +0.03]
+  soft_gates - symbolic, exact_recovery: -13.33 [-40.00, +10.00]
+  soft_gates - symbolic, clean_accuracy: -1.15 [-1.95, -0.48]
+  soft_gates - symbolic, argmax_accuracy: -0.52 [-0.93, -0.19]
+  soft_gates - symbolic, belief_product_accuracy: +0.24 [-0.12, +0.74]
+  soft_gates - symbolic, belief_product_auc: -0.85 [-1.67, -0.25]
+
+H7 symbols only, size=8, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          1   3   0  5.60  75.09  53.33   95.63  82.36  79.90  92.00
+hard_gates        0   1   0  7.03  65.47  57.92   95.46  81.95  79.52  91.79
+soft_gates        0   4   0  6.50  72.11  57.08   95.43  81.82  80.27  91.88
+support_miner     0   0   0 26.90  23.87  74.17   82.60  74.10  70.37  82.16
+  hard_gates - symbolic, exact_recovery: -3.33 [-10.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -0.17 [-1.45, +1.04]
+  hard_gates - symbolic, argmax_accuracy: -0.41 [-0.83, +0.07]
+  hard_gates - symbolic, belief_product_accuracy: -0.38 [-0.96, +0.29]
+  hard_gates - symbolic, belief_product_auc: -0.21 [-1.01, +0.57]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -0.03 [-1.82, +1.93]
+  soft_gates - hard_gates, argmax_accuracy: -0.13 [-0.80, +0.45]
+  soft_gates - hard_gates, belief_product_accuracy: +0.75 [-0.06, +1.62]
+  soft_gates - hard_gates, belief_product_auc: +0.09 [-1.17, +1.32]
+  soft_gates - symbolic, exact_recovery: -3.33 [-10.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.20 [-2.16, +2.14]
+  soft_gates - symbolic, argmax_accuracy: -0.54 [-1.16, +0.00]
+  soft_gates - symbolic, belief_product_accuracy: +0.37 [-0.29, +1.06]
+  soft_gates - symbolic, belief_product_auc: -0.13 [-1.32, +1.15]
+
+H7 symbols only, size=16, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  7.70  62.38  33.33   88.19  76.19  72.73  84.98
+hard_gates        0   1   0  9.93  65.83  43.33   88.98  76.31  73.20  85.37
+soft_gates        0   0   0  8.30  65.08  35.00   86.98  75.52  73.67  83.75
+support_miner     0   0   0 37.77  30.85  71.67   84.30  71.70  65.35  82.07
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: +0.79 [-0.82, +2.32]
+  hard_gates - symbolic, argmax_accuracy: +0.12 [-0.59, +0.78]
+  hard_gates - symbolic, belief_product_accuracy: +0.47 [-0.27, +1.18]
+  hard_gates - symbolic, belief_product_auc: +0.39 [-1.06, +1.71]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -2.00 [-3.76, -0.14]
+  soft_gates - hard_gates, argmax_accuracy: -0.79 [-1.75, +0.12]
+  soft_gates - hard_gates, belief_product_accuracy: +0.47 [-0.33, +1.34]
+  soft_gates - hard_gates, belief_product_auc: -1.62 [-2.92, -0.26]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.21 [-2.52, +0.06]
+  soft_gates - symbolic, argmax_accuracy: -0.67 [-1.51, +0.07]
+  soft_gates - symbolic, belief_product_accuracy: +0.94 [+0.30, +1.58]
+  soft_gates - symbolic, belief_product_auc: -1.23 [-2.40, +0.10]
+
+H7 combined, size=all, cells=180
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         17  27   0  5.19  72.09  49.65   93.12  81.38  79.65  89.75
+hard_gates       12  16   0  5.20  61.76  43.23   87.41  78.34  77.56  85.28
+soft_gates       15  20   0  5.62  67.51  47.81   90.99  80.30  79.48  88.03
+support_miner     0   0   0 31.30  19.58  64.38   75.24  68.20  64.69  75.05
+  hard_gates - symbolic, exact_recovery: -2.78 [-9.44, +2.22]
+  hard_gates - symbolic, clean_accuracy: -5.71 [-6.63, -4.69]
+  hard_gates - symbolic, argmax_accuracy: -3.04 [-3.55, -2.50]
+  hard_gates - symbolic, belief_product_accuracy: -2.08 [-2.58, -1.54]
+  hard_gates - symbolic, belief_product_auc: -4.47 [-5.27, -3.62]
+  soft_gates - hard_gates, exact_recovery: +1.67 [-2.22, +6.11]
+  soft_gates - hard_gates, clean_accuracy: +3.58 [+2.52, +4.65]
+  soft_gates - hard_gates, argmax_accuracy: +1.96 [+1.44, +2.46]
+  soft_gates - hard_gates, belief_product_accuracy: +1.91 [+1.43, +2.35]
+  soft_gates - hard_gates, belief_product_auc: +2.75 [+1.94, +3.62]
+  soft_gates - symbolic, exact_recovery: -1.11 [-5.00, +3.33]
+  soft_gates - symbolic, clean_accuracy: -2.13 [-2.96, -1.16]
+  soft_gates - symbolic, argmax_accuracy: -1.08 [-1.46, -0.63]
+  soft_gates - symbolic, belief_product_accuracy: -0.17 [-0.51, +0.13]
+  soft_gates - symbolic, belief_product_auc: -1.72 [-2.44, -0.86]
+
+H7 combined, size=4, cells=60
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic         17  27   0  3.45  85.50  74.58   98.95  87.56  87.15  95.49
+hard_gates       12  15   0  3.53  74.21  63.75   95.45  85.29  85.09  92.78
+soft_gates       15  18   0  3.60  77.92  68.33   97.98  86.89  86.97  94.67
+support_miner     0   0   0 27.22  12.32  62.50   71.89  67.08  64.78  72.57
+  hard_gates - symbolic, exact_recovery: -8.33 [-28.33, +6.67]
+  hard_gates - symbolic, clean_accuracy: -3.51 [-5.29, -1.80]
+  hard_gates - symbolic, argmax_accuracy: -2.27 [-3.55, -1.12]
+  hard_gates - symbolic, belief_product_accuracy: -2.06 [-3.46, -0.80]
+  hard_gates - symbolic, belief_product_auc: -2.71 [-4.20, -1.33]
+  soft_gates - hard_gates, exact_recovery: +5.00 [-6.67, +18.33]
+  soft_gates - hard_gates, clean_accuracy: +2.54 [+0.87, +4.25]
+  soft_gates - hard_gates, argmax_accuracy: +1.60 [+0.48, +2.81]
+  soft_gates - hard_gates, belief_product_accuracy: +1.88 [+0.72, +3.20]
+  soft_gates - hard_gates, belief_product_auc: +1.89 [+0.55, +3.30]
+  soft_gates - symbolic, exact_recovery: -3.33 [-15.00, +10.00]
+  soft_gates - symbolic, clean_accuracy: -0.97 [-1.67, -0.31]
+  soft_gates - symbolic, argmax_accuracy: -0.67 [-1.12, -0.27]
+  soft_gates - symbolic, belief_product_accuracy: -0.18 [-0.47, +0.14]
+  soft_gates - symbolic, belief_product_auc: -0.82 [-1.50, -0.23]
+
+H7 combined, size=8, cells=60
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  5.35  66.17  45.42   93.29  81.24  79.13  90.13
+hard_gates        0   1   0  5.27  57.62  40.00   87.40  78.04  77.02  85.57
+soft_gates        0   2   0  5.90  66.00  46.04   91.52  80.07  79.04  88.67
+support_miner     0   0   0 30.77  18.70  67.92   75.45  68.63  65.16  75.12
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -5.89 [-8.06, -3.83]
+  hard_gates - symbolic, argmax_accuracy: -3.20 [-4.43, -2.05]
+  hard_gates - symbolic, belief_product_accuracy: -2.11 [-3.33, -0.87]
+  hard_gates - symbolic, belief_product_auc: -4.56 [-6.46, -2.83]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +4.11 [+2.36, +5.91]
+  soft_gates - hard_gates, argmax_accuracy: +2.03 [+1.08, +2.94]
+  soft_gates - hard_gates, belief_product_accuracy: +2.02 [+1.06, +3.00]
+  soft_gates - hard_gates, belief_product_auc: +3.09 [+1.71, +4.48]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.77 [-3.42, -0.21]
+  soft_gates - symbolic, argmax_accuracy: -1.17 [-1.80, -0.55]
+  soft_gates - symbolic, belief_product_accuracy: -0.08 [-0.79, +0.53]
+  soft_gates - symbolic, belief_product_auc: -1.46 [-2.40, -0.49]
+
+H7 combined, size=16, cells=60
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  6.78  64.62  28.96   87.12  75.35  72.66  83.62
+hard_gates        0   0   0  6.80  53.44  25.94   79.40  71.69  70.57  77.48
+soft_gates        0   0   0  7.35  58.61  29.06   83.48  73.94  72.41  80.75
+support_miner     0   0   0 35.92  27.73  62.71   78.39  68.88  64.11  77.46
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -7.73 [-9.22, -6.07]
+  hard_gates - symbolic, argmax_accuracy: -3.66 [-4.48, -2.82]
+  hard_gates - symbolic, belief_product_accuracy: -2.09 [-2.85, -1.33]
+  hard_gates - symbolic, belief_product_auc: -6.14 [-7.43, -4.71]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +4.08 [+2.22, +5.93]
+  soft_gates - hard_gates, argmax_accuracy: +2.25 [+1.32, +3.21]
+  soft_gates - hard_gates, belief_product_accuracy: +1.84 [+1.13, +2.60]
+  soft_gates - hard_gates, belief_product_auc: +3.28 [+1.79, +4.79]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -3.64 [-5.15, -1.97]
+  soft_gates - symbolic, argmax_accuracy: -1.41 [-2.08, -0.66]
+  soft_gates - symbolic, belief_product_accuracy: -0.25 [-0.84, +0.31]
+  soft_gates - symbolic, belief_product_auc: -2.87 [-4.33, -1.29]
+
+gaussian_moderate, size=all, cells=90
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          6  10   0  5.13  71.91  49.24   93.71  80.24  78.46  89.18
+hard_gates       12  14   0  5.87  67.98  48.75   90.10  78.18  77.15  86.19
+soft_gates        9  10   0  5.92  71.91  51.46   93.24  79.70  78.47  88.52
+soft_symbolic    12  16   0  4.98  71.02  48.33   92.57  79.77  79.00  88.22
+support_miner     0   0   0 32.08  19.14  64.38   76.53  68.25  64.43  76.80
+  hard_gates - symbolic, exact_recovery: +6.67 [+2.22, +11.11]
+  hard_gates - symbolic, clean_accuracy: -3.61 [-4.62, -2.65]
+  hard_gates - symbolic, argmax_accuracy: -2.06 [-2.63, -1.48]
+  hard_gates - symbolic, belief_product_accuracy: -1.31 [-1.90, -0.71]
+  hard_gates - symbolic, belief_product_auc: -2.99 [-3.86, -2.16]
+  soft_gates - hard_gates, exact_recovery: -3.33 [-7.78, +1.11]
+  soft_gates - hard_gates, clean_accuracy: +3.14 [+1.91, +4.44]
+  soft_gates - hard_gates, argmax_accuracy: +1.52 [+0.91, +2.20]
+  soft_gates - hard_gates, belief_product_accuracy: +1.32 [+0.80, +1.92]
+  soft_gates - hard_gates, belief_product_auc: +2.33 [+1.45, +3.24]
+  soft_gates - symbolic, exact_recovery: +3.33 [+0.00, +6.67]
+  soft_gates - symbolic, clean_accuracy: -0.47 [-1.92, +0.83]
+  soft_gates - symbolic, argmax_accuracy: -0.54 [-1.18, -0.03]
+  soft_gates - symbolic, belief_product_accuracy: +0.01 [-0.55, +0.49]
+  soft_gates - symbolic, belief_product_auc: -0.65 [-1.57, +0.14]
+  soft_gates - soft_symbolic, exact_recovery: -3.33 [-7.78, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +0.67 [-0.34, +1.41]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.07 [-0.61, +0.35]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.52 [-0.91, -0.19]
+  soft_gates - soft_symbolic, belief_product_auc: +0.30 [-0.48, +0.96]
+  soft_symbolic - symbolic, exact_recovery: +6.67 [+2.22, +11.11]
+  soft_symbolic - symbolic, clean_accuracy: -1.14 [-2.30, -0.16]
+  soft_symbolic - symbolic, argmax_accuracy: -0.48 [-0.90, -0.08]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.53 [+0.32, +0.74]
+  soft_symbolic - symbolic, belief_product_auc: -0.96 [-1.73, -0.29]
+
+gaussian_moderate, size=4, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          6  10   0  3.37  85.78  71.67   99.24  85.75  85.66  94.78
+hard_gates       12  12   0  3.50  84.44  71.67   97.65  85.06  84.94  93.72
+soft_gates        8   9   0  3.47  83.89  70.00   98.54  85.37  85.49  94.18
+soft_symbolic    12  16   0  3.50  86.00  75.83   99.66  86.01  86.00  95.04
+support_miner     0   0   0 28.80  10.80  68.33   74.54  67.49  64.63  75.67
+  hard_gates - symbolic, exact_recovery: +20.00 [+6.67, +33.33]
+  hard_gates - symbolic, clean_accuracy: -1.60 [-2.97, -0.42]
+  hard_gates - symbolic, argmax_accuracy: -0.69 [-1.45, -0.05]
+  hard_gates - symbolic, belief_product_accuracy: -0.72 [-1.55, +0.01]
+  hard_gates - symbolic, belief_product_auc: -1.06 [-1.85, -0.24]
+  soft_gates - hard_gates, exact_recovery: -13.33 [-23.33, -3.33]
+  soft_gates - hard_gates, clean_accuracy: +0.89 [-0.68, +2.44]
+  soft_gates - hard_gates, argmax_accuracy: +0.30 [-0.55, +1.12]
+  soft_gates - hard_gates, belief_product_accuracy: +0.55 [-0.33, +1.41]
+  soft_gates - hard_gates, belief_product_auc: +0.46 [-0.53, +1.38]
+  soft_gates - symbolic, exact_recovery: +6.67 [+0.00, +16.67]
+  soft_gates - symbolic, clean_accuracy: -0.71 [-1.71, +0.12]
+  soft_gates - symbolic, argmax_accuracy: -0.38 [-1.05, +0.19]
+  soft_gates - symbolic, belief_product_accuracy: -0.17 [-0.73, +0.36]
+  soft_gates - symbolic, belief_product_auc: -0.60 [-1.39, +0.02]
+  soft_gates - soft_symbolic, exact_recovery: -13.33 [-26.67, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.12 [-2.16, -0.22]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.64 [-1.29, -0.09]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.51 [-0.98, -0.10]
+  soft_gates - soft_symbolic, belief_product_auc: -0.86 [-1.72, -0.13]
+  soft_symbolic - symbolic, exact_recovery: +20.00 [+6.67, +33.33]
+  soft_symbolic - symbolic, clean_accuracy: +0.41 [+0.21, +0.65]
+  soft_symbolic - symbolic, argmax_accuracy: +0.26 [+0.09, +0.44]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.33 [+0.11, +0.62]
+  soft_symbolic - symbolic, belief_product_auc: +0.26 [+0.01, +0.58]
+
+gaussian_moderate, size=8, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  5.60  77.21  52.50   95.63  81.17  79.01  90.28
+hard_gates        0   2   0  5.80  66.55  47.08   89.81  77.57  76.02  85.83
+soft_gates        1   1   0  6.40  72.27  54.17   94.19  79.92  78.31  89.08
+soft_symbolic     0   0   0  5.40  73.06  48.33   93.93  80.29  79.45  89.03
+support_miner     0   0   0 28.93  17.84  59.58   75.01  67.64  64.90  76.03
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -5.82 [-7.99, -3.58]
+  hard_gates - symbolic, argmax_accuracy: -3.60 [-5.13, -2.05]
+  hard_gates - symbolic, belief_product_accuracy: -2.99 [-4.34, -1.52]
+  hard_gates - symbolic, belief_product_auc: -4.45 [-6.26, -2.63]
+  soft_gates - hard_gates, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_gates - hard_gates, clean_accuracy: +4.38 [+1.75, +7.10]
+  soft_gates - hard_gates, argmax_accuracy: +2.35 [+0.97, +3.87]
+  soft_gates - hard_gates, belief_product_accuracy: +2.29 [+1.09, +3.71]
+  soft_gates - hard_gates, belief_product_auc: +3.24 [+1.30, +5.28]
+  soft_gates - symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_gates - symbolic, clean_accuracy: -1.44 [-3.93, +0.47]
+  soft_gates - symbolic, argmax_accuracy: -1.25 [-2.62, -0.16]
+  soft_gates - symbolic, belief_product_accuracy: -0.70 [-1.90, +0.37]
+  soft_gates - symbolic, belief_product_auc: -1.20 [-2.83, +0.03]
+  soft_gates - soft_symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_gates - soft_symbolic, clean_accuracy: +0.26 [-1.62, +1.79]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.37 [-1.50, +0.62]
+  soft_gates - soft_symbolic, belief_product_accuracy: -1.14 [-2.18, -0.25]
+  soft_gates - soft_symbolic, belief_product_auc: +0.05 [-1.38, +1.30]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.70 [-3.19, -0.26]
+  soft_symbolic - symbolic, argmax_accuracy: -0.88 [-1.60, -0.20]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.44 [-0.00, +0.84]
+  soft_symbolic - symbolic, belief_product_auc: -1.25 [-2.16, -0.35]
+
+gaussian_moderate, size=16, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  6.43  52.74  23.54   86.26  73.81  70.72  82.47
+hard_gates        0   0   0  8.30  52.95  27.50   82.84  71.90  70.49  79.02
+soft_gates        0   0   0  7.90  59.56  30.21   87.00  73.81  71.62  82.31
+soft_symbolic     0   0   0  6.03  53.98  20.83   84.13  73.00  71.55  80.60
+support_miner     0   0   0 38.50  28.79  65.21   80.05  69.63  63.77  78.70
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -3.42 [-5.63, -1.53]
+  hard_gates - symbolic, argmax_accuracy: -1.90 [-2.86, -0.98]
+  hard_gates - symbolic, belief_product_accuracy: -0.23 [-0.99, +0.58]
+  hard_gates - symbolic, belief_product_auc: -3.45 [-5.08, -1.97]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +4.16 [+1.99, +6.14]
+  soft_gates - hard_gates, argmax_accuracy: +1.91 [+0.92, +2.87]
+  soft_gates - hard_gates, belief_product_accuracy: +1.14 [+0.53, +1.85]
+  soft_gates - hard_gates, belief_product_auc: +3.29 [+1.70, +4.66]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +0.74 [-2.12, +3.25]
+  soft_gates - symbolic, argmax_accuracy: +0.01 [-1.07, +1.02]
+  soft_gates - symbolic, belief_product_accuracy: +0.90 [-0.12, +1.84]
+  soft_gates - symbolic, belief_product_auc: -0.16 [-1.92, +1.35]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +2.86 [+1.14, +4.24]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.81 [-0.05, +1.54]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.07 [-0.74, +0.86]
+  soft_gates - soft_symbolic, belief_product_auc: +1.71 [+0.39, +2.92]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -2.13 [-4.65, +0.01]
+  soft_symbolic - symbolic, argmax_accuracy: -0.81 [-1.81, +0.11]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.83 [+0.27, +1.45]
+  soft_symbolic - symbolic, belief_product_auc: -1.88 [-3.53, -0.37]
+
+gaussian_moderate label=0, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          3   5   0  5.10  77.64  52.08   94.61  80.73  78.86  89.91
+hard_gates        6   7   0  7.53  74.56  61.25   95.75  80.83  78.26  90.67
+soft_gates        3   4   0  6.03  77.50  56.04   94.55  80.52  79.09  89.67
+soft_symbolic     5   7   0  4.83  76.27  51.46   93.32  80.23  79.34  88.90
+support_miner     0   0   0 28.80  21.64  67.92   79.91  71.24  67.67  80.21
+  hard_gates - symbolic, exact_recovery: +10.00 [+0.00, +20.00]
+  hard_gates - symbolic, clean_accuracy: +1.14 [+0.53, +1.85]
+  hard_gates - symbolic, argmax_accuracy: +0.11 [-0.19, +0.38]
+  hard_gates - symbolic, belief_product_accuracy: -0.60 [-1.40, +0.10]
+  hard_gates - symbolic, belief_product_auc: +0.76 [+0.20, +1.43]
+  soft_gates - hard_gates, exact_recovery: -10.00 [-20.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -1.20 [-3.03, +0.09]
+  soft_gates - hard_gates, argmax_accuracy: -0.31 [-0.77, +0.06]
+  soft_gates - hard_gates, belief_product_accuracy: +0.83 [+0.34, +1.40]
+  soft_gates - hard_gates, belief_product_auc: -1.01 [-2.35, -0.04]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.06 [-1.44, +1.12]
+  soft_gates - symbolic, argmax_accuracy: -0.20 [-0.69, +0.22]
+  soft_gates - symbolic, belief_product_accuracy: +0.23 [-0.20, +0.69]
+  soft_gates - symbolic, belief_product_auc: -0.25 [-1.16, +0.58]
+  soft_gates - soft_symbolic, exact_recovery: -6.67 [-16.67, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +1.22 [+0.26, +2.10]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.29 [-0.04, +0.61]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.25 [-0.54, +0.06]
+  soft_gates - soft_symbolic, belief_product_auc: +0.77 [-0.02, +1.57]
+  soft_symbolic - symbolic, exact_recovery: +6.67 [+0.00, +16.67]
+  soft_symbolic - symbolic, clean_accuracy: -1.29 [-2.06, -0.49]
+  soft_symbolic - symbolic, argmax_accuracy: -0.50 [-0.87, -0.12]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.48 [+0.22, +0.79]
+  soft_symbolic - symbolic, belief_product_auc: -1.01 [-1.58, -0.46]
+
+gaussian_moderate label=0, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          3   5   0  3.30  90.00  75.00   99.66  86.06  86.03  95.07
+hard_gates        6   6   0  3.70  89.00  80.00   99.46  86.01  85.44  94.88
+soft_gates        3   4   0  3.30  89.17  72.50   98.70  85.40  85.48  94.33
+soft_symbolic     5   7   0  3.50  90.00  80.00   99.81  86.11  86.03  95.23
+support_miner     0   0   0 27.10  15.61  85.00   81.19  72.23  68.92  84.00
+  hard_gates - symbolic, exact_recovery: +30.00 [+0.00, +60.00]
+  hard_gates - symbolic, clean_accuracy: -0.20 [-0.67, +0.28]
+  hard_gates - symbolic, argmax_accuracy: -0.05 [-0.33, +0.23]
+  hard_gates - symbolic, belief_product_accuracy: -0.59 [-1.49, +0.04]
+  hard_gates - symbolic, belief_product_auc: -0.18 [-0.65, +0.23]
+  soft_gates - hard_gates, exact_recovery: -30.00 [-60.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -0.76 [-2.03, +0.29]
+  soft_gates - hard_gates, argmax_accuracy: -0.61 [-1.42, +0.07]
+  soft_gates - hard_gates, belief_product_accuracy: +0.04 [-1.02, +1.20]
+  soft_gates - hard_gates, belief_product_auc: -0.55 [-1.49, +0.20]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.96 [-2.47, +0.16]
+  soft_gates - symbolic, argmax_accuracy: -0.66 [-1.63, +0.03]
+  soft_gates - symbolic, belief_product_accuracy: -0.55 [-1.28, +0.03]
+  soft_gates - symbolic, belief_product_auc: -0.74 [-1.90, +0.10]
+  soft_gates - soft_symbolic, exact_recovery: -20.00 [-50.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.11 [-2.68, +0.10]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.71 [-1.73, +0.03]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.55 [-1.30, +0.04]
+  soft_gates - soft_symbolic, belief_product_auc: -0.90 [-2.16, +0.06]
+  soft_symbolic - symbolic, exact_recovery: +20.00 [+0.00, +50.00]
+  soft_symbolic - symbolic, clean_accuracy: +0.15 [+0.00, +0.36]
+  soft_symbolic - symbolic, argmax_accuracy: +0.05 [+0.00, +0.15]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.00 [-0.03, +0.03]
+  soft_symbolic - symbolic, belief_product_auc: +0.16 [+0.00, +0.41]
+
+gaussian_moderate label=0, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  5.60  83.82  57.50   97.22  81.75  79.19  91.21
+hard_gates        0   1   0  7.00  72.53  61.25   97.69  81.60  78.34  91.99
+soft_gates        0   0   0  6.50  74.70  60.00   95.91  81.03  79.25  90.41
+soft_symbolic     0   0   0  5.10  80.31  52.50   95.13  80.89  79.74  89.98
+support_miner     0   0   0 25.80  20.81  61.25   78.97  70.56  67.41  78.96
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: +0.47 [-1.46, +2.24]
+  hard_gates - symbolic, argmax_accuracy: -0.15 [-0.81, +0.36]
+  hard_gates - symbolic, belief_product_accuracy: -0.85 [-1.77, -0.05]
+  hard_gates - symbolic, belief_product_auc: +0.78 [-0.48, +2.17]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -1.78 [-5.65, +1.43]
+  soft_gates - hard_gates, argmax_accuracy: -0.57 [-1.75, +0.49]
+  soft_gates - hard_gates, belief_product_accuracy: +0.91 [+0.01, +1.79]
+  soft_gates - hard_gates, belief_product_auc: -1.58 [-4.51, +0.84]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.31 [-4.79, +2.13]
+  soft_gates - symbolic, argmax_accuracy: -0.72 [-1.96, +0.42]
+  soft_gates - symbolic, belief_product_accuracy: +0.06 [-0.66, +0.77]
+  soft_gates - symbolic, belief_product_auc: -0.80 [-3.18, +1.62]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +0.78 [-1.81, +3.39]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.14 [-0.61, +0.95]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.49 [-0.95, -0.08]
+  soft_gates - soft_symbolic, belief_product_auc: +0.43 [-1.40, +2.32]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -2.09 [-3.52, -0.64]
+  soft_symbolic - symbolic, argmax_accuracy: -0.86 [-1.64, -0.09]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.55 [+0.10, +1.01]
+  soft_symbolic - symbolic, belief_product_auc: -1.23 [-2.16, -0.25]
+
+gaussian_moderate label=0, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  6.40  59.11  23.75   86.95  74.37  71.37  83.46
+hard_gates        0   0   0 11.90  62.15  42.50   90.10  74.89  71.00  85.14
+soft_gates        0   0   0  8.30  68.62  35.62   89.03  75.14  72.55  84.26
+soft_symbolic     0   0   0  5.90  58.49  21.88   85.03  73.69  72.26  81.48
+support_miner     0   0   0 33.50  28.51  57.50   79.56  70.93  66.68  77.66
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: +3.15 [+1.96, +4.35]
+  hard_gates - symbolic, argmax_accuracy: +0.52 [-0.09, +1.18]
+  hard_gates - symbolic, belief_product_accuracy: -0.37 [-1.46, +0.90]
+  hard_gates - symbolic, belief_product_auc: +1.68 [+0.92, +2.45]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -1.07 [-3.32, +1.07]
+  soft_gates - hard_gates, argmax_accuracy: +0.25 [-0.62, +1.21]
+  soft_gates - hard_gates, belief_product_accuracy: +1.55 [+0.91, +2.25]
+  soft_gates - hard_gates, belief_product_auc: -0.88 [-2.39, +0.49]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +2.08 [-0.31, +4.77]
+  soft_gates - symbolic, argmax_accuracy: +0.77 [-0.28, +1.83]
+  soft_gates - symbolic, belief_product_accuracy: +1.18 [+0.15, +2.22]
+  soft_gates - symbolic, belief_product_auc: +0.80 [-0.66, +2.41]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +4.00 [+1.36, +6.75]
+  soft_gates - soft_symbolic, argmax_accuracy: +1.45 [+0.27, +2.66]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.29 [-0.62, +1.25]
+  soft_gates - soft_symbolic, belief_product_auc: +2.78 [+0.89, +4.61]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.92 [-3.07, -0.87]
+  soft_symbolic - symbolic, argmax_accuracy: -0.68 [-1.39, -0.04]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.89 [+0.14, +1.75]
+  soft_symbolic - symbolic, belief_product_auc: -1.98 [-3.01, -1.05]
+
+gaussian_moderate label=0.1, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          3   4   0  5.00  69.63  46.67   93.51  80.22  78.60  89.02
+hard_gates        4   5   0  5.83  66.65  50.62   92.18  79.51  78.80  87.73
+soft_gates        4   4   0  6.30  73.12  54.37   94.47  80.17  78.62  89.43
+soft_symbolic     4   5   0  4.83  66.56  47.08   92.01  79.48  78.88  87.92
+support_miner     0   0   0 33.73  18.09  62.92   76.70  68.24  64.05  76.15
+  hard_gates - symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  hard_gates - symbolic, clean_accuracy: -1.33 [-3.41, +0.69]
+  hard_gates - symbolic, argmax_accuracy: -0.71 [-1.83, +0.31]
+  hard_gates - symbolic, belief_product_accuracy: +0.20 [-0.67, +0.95]
+  hard_gates - symbolic, belief_product_auc: -1.29 [-2.86, +0.19]
+  soft_gates - hard_gates, exact_recovery: +0.00 [-10.00, +10.00]
+  soft_gates - hard_gates, clean_accuracy: +2.29 [+0.53, +4.09]
+  soft_gates - hard_gates, argmax_accuracy: +0.66 [-0.06, +1.39]
+  soft_gates - hard_gates, belief_product_accuracy: -0.18 [-0.68, +0.33]
+  soft_gates - hard_gates, belief_product_auc: +1.70 [+0.31, +3.11]
+  soft_gates - symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_gates - symbolic, clean_accuracy: +0.95 [-0.88, +2.76]
+  soft_gates - symbolic, argmax_accuracy: -0.05 [-0.69, +0.52]
+  soft_gates - symbolic, belief_product_accuracy: +0.02 [-0.60, +0.55]
+  soft_gates - symbolic, belief_product_auc: +0.42 [-0.70, +1.61]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [-10.00, +10.00]
+  soft_gates - soft_symbolic, clean_accuracy: +2.45 [+0.66, +4.04]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.69 [-0.03, +1.27]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.26 [-0.79, +0.20]
+  soft_gates - soft_symbolic, belief_product_auc: +1.52 [+0.30, +2.64]
+  soft_symbolic - symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.50 [-2.96, -0.44]
+  soft_symbolic - symbolic, argmax_accuracy: -0.74 [-1.25, -0.32]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.28 [+0.11, +0.45]
+  soft_symbolic - symbolic, belief_product_auc: -1.10 [-2.02, -0.37]
+
+gaussian_moderate label=0.1, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          3   4   0  3.30  85.00  70.00   99.36  85.83  85.85  94.76
+hard_gates        4   4   0  3.90  81.00  75.00   99.03  85.83  85.87  94.83
+soft_gates        3   3   0  3.20  89.00  70.00   98.68  85.38  85.59  94.20
+soft_symbolic     4   5   0  3.70  83.00  77.50   99.65  85.96  85.95  94.99
+support_miner     0   0   0 29.10   8.86  62.50   74.13  67.65  65.00  74.06
+  hard_gates - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  hard_gates - symbolic, clean_accuracy: -0.33 [-1.39, +0.63]
+  hard_gates - symbolic, argmax_accuracy: +0.00 [-0.55, +0.53]
+  hard_gates - symbolic, belief_product_accuracy: +0.02 [-0.48, +0.45]
+  hard_gates - symbolic, belief_product_auc: +0.07 [-0.74, +0.90]
+  soft_gates - hard_gates, exact_recovery: -10.00 [-30.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: -0.35 [-2.21, +1.30]
+  soft_gates - hard_gates, argmax_accuracy: -0.45 [-1.52, +0.46]
+  soft_gates - hard_gates, belief_product_accuracy: -0.28 [-1.15, +0.48]
+  soft_gates - hard_gates, belief_product_auc: -0.64 [-2.11, +0.66]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.68 [-1.94, +0.36]
+  soft_gates - symbolic, argmax_accuracy: -0.45 [-1.29, +0.30]
+  soft_gates - symbolic, belief_product_accuracy: -0.26 [-0.93, +0.30]
+  soft_gates - symbolic, belief_product_auc: -0.57 [-1.58, +0.27]
+  soft_gates - soft_symbolic, exact_recovery: -10.00 [-30.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -0.97 [-2.43, +0.20]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.58 [-1.51, +0.22]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.36 [-1.12, +0.26]
+  soft_gates - soft_symbolic, belief_product_auc: -0.80 [-1.97, +0.18]
+  soft_symbolic - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_symbolic - symbolic, clean_accuracy: +0.29 [+0.06, +0.59]
+  soft_symbolic - symbolic, argmax_accuracy: +0.13 [+0.00, +0.32]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.10 [+0.00, +0.21]
+  soft_symbolic - symbolic, belief_product_auc: +0.23 [-0.09, +0.62]
+
+gaussian_moderate label=0.1, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  5.60  74.06  50.00   95.21  81.21  79.13  90.04
+hard_gates        0   1   0  6.60  65.64  52.50   93.50  79.54  78.08  88.45
+soft_gates        1   1   0  7.10  70.14  60.00   96.26  80.87  78.75  90.88
+soft_symbolic     0   0   0  5.60  64.62  46.25   93.61  80.06  79.38  88.84
+support_miner     0   0   0 26.90  17.08  55.00   74.69  68.02  65.87  74.88
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -1.71 [-5.43, +1.41]
+  hard_gates - symbolic, argmax_accuracy: -1.67 [-3.90, +0.10]
+  hard_gates - symbolic, belief_product_accuracy: -1.05 [-2.65, +0.09]
+  hard_gates - symbolic, belief_product_auc: -1.59 [-4.36, +0.71]
+  soft_gates - hard_gates, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_gates - hard_gates, clean_accuracy: +2.76 [-0.26, +6.23]
+  soft_gates - hard_gates, argmax_accuracy: +1.33 [-0.18, +2.97]
+  soft_gates - hard_gates, belief_product_accuracy: +0.67 [-0.15, +1.65]
+  soft_gates - hard_gates, belief_product_auc: +2.43 [-0.11, +5.20]
+  soft_gates - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_gates - symbolic, clean_accuracy: +1.05 [-1.71, +4.08]
+  soft_gates - symbolic, argmax_accuracy: -0.34 [-1.31, +0.57]
+  soft_gates - symbolic, belief_product_accuracy: -0.38 [-1.30, +0.44]
+  soft_gates - symbolic, belief_product_auc: +0.84 [-0.72, +2.65]
+  soft_gates - soft_symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_gates - soft_symbolic, clean_accuracy: +2.65 [+0.16, +5.35]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.81 [-0.13, +1.70]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.63 [-1.24, -0.08]
+  soft_gates - soft_symbolic, belief_product_auc: +2.04 [+0.46, +3.80]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.60 [-3.08, +0.06]
+  soft_symbolic - symbolic, argmax_accuracy: -1.15 [-1.69, -0.67]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.25 [-0.16, +0.66]
+  soft_symbolic - symbolic, belief_product_auc: -1.20 [-1.86, -0.55]
+
+gaussian_moderate label=0.1, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  6.10  49.83  20.00   85.97  73.63  70.82  82.26
+hard_gates        0   0   0  7.00  53.31  24.38   84.01  73.16  72.46  79.91
+soft_gates        0   0   0  8.60  60.21  33.12   88.46  74.26  71.53  83.23
+soft_symbolic     0   0   0  5.20  52.05  17.50   82.78  72.42  71.31  79.92
+support_miner     0   0   0 45.20  28.33  71.25   81.28  69.06  61.29  79.50
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -1.96 [-6.26, +1.87]
+  hard_gates - symbolic, argmax_accuracy: -0.47 [-2.19, +1.34]
+  hard_gates - symbolic, belief_product_accuracy: +1.64 [+0.31, +3.16]
+  hard_gates - symbolic, belief_product_auc: -2.35 [-5.40, +0.50]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +4.45 [+1.07, +7.51]
+  soft_gates - hard_gates, argmax_accuracy: +1.10 [+0.09, +2.20]
+  soft_gates - hard_gates, belief_product_accuracy: -0.93 [-1.86, -0.12]
+  soft_gates - hard_gates, belief_product_auc: +3.32 [+0.63, +5.85]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +2.49 [-1.52, +6.50]
+  soft_gates - symbolic, argmax_accuracy: +0.63 [-0.79, +2.02]
+  soft_gates - symbolic, belief_product_accuracy: +0.71 [-0.64, +2.05]
+  soft_gates - symbolic, belief_product_auc: +0.97 [-1.64, +3.62]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +5.68 [+1.92, +8.51]
+  soft_gates - soft_symbolic, argmax_accuracy: +1.84 [+0.20, +3.15]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.22 [-1.11, +1.49]
+  soft_gates - soft_symbolic, belief_product_auc: +3.31 [+0.59, +5.54]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -3.19 [-6.63, -0.32]
+  soft_symbolic - symbolic, argmax_accuracy: -1.21 [-2.49, -0.01]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.49 [-0.14, +1.15]
+  soft_symbolic - symbolic, belief_product_auc: -2.34 [-4.64, -0.29]
+
+gaussian_moderate label=0.2, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   1   0  5.30  68.45  48.96   93.01  79.78  77.93  88.60
+hard_gates        2   2   0  4.23  62.73  34.38   82.36  74.19  74.38  80.17
+soft_gates        2   2   0  5.43  65.11  43.96   90.71  78.41  77.70  86.47
+soft_symbolic     3   4   0  5.27  70.22  46.46   92.38  79.59  78.77  87.85
+support_miner     0   0   0 33.70  17.69  62.29   72.99  65.28  61.58  74.04
+  hard_gates - symbolic, exact_recovery: +6.67 [+0.00, +16.67]
+  hard_gates - symbolic, clean_accuracy: -10.65 [-13.92, -7.71]
+  hard_gates - symbolic, argmax_accuracy: -5.59 [-7.21, -4.12]
+  hard_gates - symbolic, belief_product_accuracy: -3.54 [-4.81, -2.34]
+  hard_gates - symbolic, belief_product_auc: -8.43 [-11.33, -5.91]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +8.34 [+5.57, +11.55]
+  soft_gates - hard_gates, argmax_accuracy: +4.22 [+2.52, +6.20]
+  soft_gates - hard_gates, belief_product_accuracy: +3.32 [+1.84, +5.14]
+  soft_gates - hard_gates, belief_product_auc: +6.30 [+3.92, +9.02]
+  soft_gates - symbolic, exact_recovery: +6.67 [+0.00, +16.67]
+  soft_gates - symbolic, clean_accuracy: -2.30 [-4.01, -0.58]
+  soft_gates - symbolic, argmax_accuracy: -1.37 [-2.38, -0.51]
+  soft_gates - symbolic, belief_product_accuracy: -0.22 [-1.24, +0.68]
+  soft_gates - symbolic, belief_product_auc: -2.13 [-3.42, -0.82]
+  soft_gates - soft_symbolic, exact_recovery: -3.33 [-13.33, +6.67]
+  soft_gates - soft_symbolic, clean_accuracy: -1.67 [-3.00, -0.52]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.18 [-2.02, -0.46]
+  soft_gates - soft_symbolic, belief_product_accuracy: -1.07 [-1.73, -0.51]
+  soft_gates - soft_symbolic, belief_product_auc: -1.38 [-2.80, -0.13]
+  soft_symbolic - symbolic, exact_recovery: +10.00 [+0.00, +20.00]
+  soft_symbolic - symbolic, clean_accuracy: -0.63 [-2.45, +1.14]
+  soft_symbolic - symbolic, argmax_accuracy: -0.19 [-0.84, +0.47]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.84 [+0.42, +1.29]
+  soft_symbolic - symbolic, belief_product_auc: -0.75 [-2.11, +0.49]
+
+gaussian_moderate label=0.2, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   1   0  3.50  82.33  70.00   98.71  85.36  85.11  94.50
+hard_gates        2   2   0  2.90  83.33  60.00   94.45  83.35  83.51  91.43
+soft_gates        2   2   0  3.90  73.50  67.50   98.23  85.32  85.40  94.00
+soft_symbolic     3   4   0  3.30  85.00  70.00   99.51  85.95  86.01  94.89
+support_miner     0   0   0 30.20   7.92  57.50   68.29  62.60  59.98  68.94
+  hard_gates - symbolic, exact_recovery: +20.00 [+0.00, +50.00]
+  hard_gates - symbolic, clean_accuracy: -4.26 [-7.54, -1.29]
+  hard_gates - symbolic, argmax_accuracy: -2.01 [-3.87, -0.28]
+  hard_gates - symbolic, belief_product_accuracy: -1.60 [-3.69, +0.34]
+  hard_gates - symbolic, belief_product_auc: -3.07 [-5.13, -0.98]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +3.78 [+1.15, +6.66]
+  soft_gates - hard_gates, argmax_accuracy: +1.97 [+0.66, +3.38]
+  soft_gates - hard_gates, belief_product_accuracy: +1.89 [+0.52, +3.51]
+  soft_gates - hard_gates, belief_product_auc: +2.57 [+0.99, +4.35]
+  soft_gates - symbolic, exact_recovery: +20.00 [+0.00, +50.00]
+  soft_gates - symbolic, clean_accuracy: -0.48 [-1.65, +0.66]
+  soft_gates - symbolic, argmax_accuracy: -0.04 [-0.90, +0.79]
+  soft_gates - symbolic, belief_product_accuracy: +0.29 [-0.66, +1.38]
+  soft_gates - symbolic, belief_product_auc: -0.50 [-1.62, +0.65]
+  soft_gates - soft_symbolic, exact_recovery: -10.00 [-40.00, +20.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.28 [-2.29, -0.28]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.63 [-1.25, -0.07]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.61 [-1.14, -0.13]
+  soft_gates - soft_symbolic, belief_product_auc: -0.88 [-1.84, +0.04]
+  soft_symbolic - symbolic, exact_recovery: +30.00 [+0.00, +60.00]
+  soft_symbolic - symbolic, clean_accuracy: +0.80 [+0.29, +1.35]
+  soft_symbolic - symbolic, argmax_accuracy: +0.59 [+0.13, +1.14]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.90 [+0.23, +1.78]
+  soft_symbolic - symbolic, belief_product_auc: +0.39 [+0.01, +0.78]
+
+gaussian_moderate label=0.2, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  5.60  73.75  50.00   94.46  80.55  78.70  89.60
+hard_gates        0   0   0  3.80  61.48  27.50   78.23  71.56  71.64  77.06
+soft_gates        0   0   0  5.60  71.97  42.50   90.39  77.86  76.92  85.95
+soft_symbolic     0   0   0  5.50  74.25  46.25   93.04  79.93  79.22  88.27
+support_miner     0   0   0 34.10  15.63  62.50   71.37  64.34  61.42  74.25
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -16.23 [-22.40, -9.97]
+  hard_gates - symbolic, argmax_accuracy: -8.99 [-12.86, -5.15]
+  hard_gates - symbolic, belief_product_accuracy: -7.06 [-10.64, -3.58]
+  hard_gates - symbolic, belief_product_auc: -12.54 [-17.89, -7.35]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +12.16 [+5.59, +19.33]
+  soft_gates - hard_gates, argmax_accuracy: +6.30 [+2.57, +10.48]
+  soft_gates - hard_gates, belief_product_accuracy: +5.28 [+1.87, +9.33]
+  soft_gates - hard_gates, belief_product_auc: +8.88 [+3.56, +14.86]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -4.07 [-8.83, +0.05]
+  soft_gates - symbolic, argmax_accuracy: -2.69 [-5.48, -0.30]
+  soft_gates - symbolic, belief_product_accuracy: -1.78 [-3.90, +0.16]
+  soft_gates - symbolic, belief_product_auc: -3.65 [-8.14, -0.01]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -2.65 [-7.35, +1.20]
+  soft_gates - soft_symbolic, argmax_accuracy: -2.07 [-4.88, +0.21]
+  soft_gates - soft_symbolic, belief_product_accuracy: -2.30 [-4.46, -0.45]
+  soft_gates - soft_symbolic, belief_product_auc: -2.32 [-7.07, +1.47]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.42 [-3.67, +0.88]
+  soft_symbolic - symbolic, argmax_accuracy: -0.62 [-1.71, +0.48]
+  soft_symbolic - symbolic, belief_product_accuracy: +0.52 [-0.12, +1.16]
+  soft_symbolic - symbolic, belief_product_auc: -1.33 [-3.03, +0.48]
+
+gaussian_moderate label=0.2, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  6.80  49.27  26.88   85.86  73.42  69.97  81.70
+hard_gates        0   0   0  6.00  43.39  15.62   74.41  67.66  68.00  72.02
+soft_gates        0   0   0  6.80  49.85  21.88   83.50  72.04  70.79  79.45
+soft_symbolic     0   0   0  7.00  51.41  23.12   84.59  72.89  71.08  80.39
+support_miner     0   0   0 36.80  29.53  66.88   79.32  68.90  63.33  78.93
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -11.45 [-16.64, -6.58]
+  hard_gates - symbolic, argmax_accuracy: -5.76 [-7.81, -3.64]
+  hard_gates - symbolic, belief_product_accuracy: -1.97 [-3.11, -0.85]
+  hard_gates - symbolic, belief_product_auc: -9.69 [-14.04, -5.64]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +9.09 [+5.50, +12.66]
+  soft_gates - hard_gates, argmax_accuracy: +4.38 [+2.08, +6.59]
+  soft_gates - hard_gates, belief_product_accuracy: +2.79 [+1.10, +4.52]
+  soft_gates - hard_gates, belief_product_auc: +7.43 [+4.59, +10.26]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -2.36 [-6.89, +2.08]
+  soft_gates - symbolic, argmax_accuracy: -1.38 [-3.21, +0.73]
+  soft_gates - symbolic, belief_product_accuracy: +0.82 [-0.90, +2.69]
+  soft_gates - symbolic, belief_product_auc: -2.25 [-5.20, +0.68]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.09 [-2.99, +1.10]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.85 [-1.96, +0.55]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.29 [-1.57, +1.30]
+  soft_gates - soft_symbolic, belief_product_auc: -0.94 [-2.51, +0.74]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.27 [-5.67, +2.54]
+  soft_symbolic - symbolic, argmax_accuracy: -0.53 [-2.26, +0.98]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.11 [+0.22, +2.25]
+  soft_symbolic - symbolic, belief_product_auc: -1.31 [-4.24, +1.27]
+
+gaussian_high, size=all, cells=90
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.49  40.54  20.42   82.07  64.86  63.64  73.35
+hard_gates        0   0   0  2.58  30.91  13.12   67.72  58.86  59.14  64.99
+soft_gates        0   0   0  4.27  48.13  25.62   80.17  64.23  65.65  73.23
+soft_symbolic     1   1   0  3.67  37.43  20.28   80.82  64.73  65.95  73.10
+support_miner     0   0   0 31.04  13.10  44.72   68.30  58.16  54.21  63.58
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -14.35 [-17.09, -11.68]
+  hard_gates - symbolic, argmax_accuracy: -6.00 [-7.19, -4.83]
+  hard_gates - symbolic, belief_product_accuracy: -4.51 [-5.99, -3.02]
+  hard_gates - symbolic, belief_product_auc: -8.36 [-10.36, -6.41]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +12.45 [+10.15, +14.78]
+  soft_gates - hard_gates, argmax_accuracy: +5.37 [+4.24, +6.34]
+  soft_gates - hard_gates, belief_product_accuracy: +6.51 [+5.42, +7.53]
+  soft_gates - hard_gates, belief_product_auc: +8.23 [+6.79, +9.69]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.90 [-3.36, -0.69]
+  soft_gates - symbolic, argmax_accuracy: -0.63 [-1.26, -0.04]
+  soft_gates - symbolic, belief_product_accuracy: +2.00 [+1.14, +3.00]
+  soft_gates - symbolic, belief_product_auc: -0.13 [-0.79, +0.59]
+  soft_gates - soft_symbolic, exact_recovery: -1.11 [-3.33, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -0.65 [-2.70, +1.22]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.50 [-1.10, +0.10]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.30 [-0.87, +0.24]
+  soft_gates - soft_symbolic, belief_product_auc: +0.12 [-0.45, +0.82]
+  soft_symbolic - symbolic, exact_recovery: +1.11 [+0.00, +3.33]
+  soft_symbolic - symbolic, clean_accuracy: -1.25 [-2.98, +0.51]
+  soft_symbolic - symbolic, argmax_accuracy: -0.13 [-0.68, +0.47]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.31 [+1.56, +3.12]
+  soft_symbolic - symbolic, belief_product_auc: -0.25 [-1.20, +0.82]
+
+gaussian_high, size=4, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.07  56.44  37.50   90.76  68.83  69.21  79.21
+hard_gates        0   0   0  2.37  44.72  25.83   75.16  61.89  62.76  69.44
+soft_gates        0   0   0  3.10  64.83  43.33   90.19  68.66  70.21  79.40
+soft_symbolic     1   1   0  3.30  55.06  40.83   91.27  68.77  71.14  79.61
+support_miner     0   0   0 25.67   6.42  42.50   65.57  56.63  54.99  61.12
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -15.60 [-20.47, -10.60]
+  hard_gates - symbolic, argmax_accuracy: -6.93 [-9.52, -4.50]
+  hard_gates - symbolic, belief_product_accuracy: -6.45 [-8.86, -4.16]
+  hard_gates - symbolic, belief_product_auc: -9.77 [-13.90, -6.12]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +15.03 [+10.07, +20.05]
+  soft_gates - hard_gates, argmax_accuracy: +6.77 [+4.77, +8.66]
+  soft_gates - hard_gates, belief_product_accuracy: +7.45 [+5.19, +9.44]
+  soft_gates - hard_gates, belief_product_auc: +9.96 [+6.63, +13.58]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -0.57 [-3.70, +2.63]
+  soft_gates - symbolic, argmax_accuracy: -0.17 [-1.26, +0.81]
+  soft_gates - symbolic, belief_product_accuracy: +1.00 [-0.06, +2.07]
+  soft_gates - symbolic, belief_product_auc: +0.20 [-0.66, +1.04]
+  soft_gates - soft_symbolic, exact_recovery: -3.33 [-10.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.08 [-5.30, +2.87]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.11 [-1.34, +1.04]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.94 [-2.12, -0.04]
+  soft_gates - soft_symbolic, belief_product_auc: -0.21 [-1.58, +1.24]
+  soft_symbolic - symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_symbolic - symbolic, clean_accuracy: +0.51 [-1.89, +3.29]
+  soft_symbolic - symbolic, argmax_accuracy: -0.06 [-0.77, +0.73]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.93 [+1.00, +2.86]
+  soft_symbolic - symbolic, belief_product_auc: +0.40 [-0.56, +1.46]
+
+gaussian_high, size=8, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.40  41.22  15.42   80.66  64.73  63.14  72.84
+hard_gates        0   0   0  2.37  20.15   7.08   64.46  57.58  57.73  62.84
+soft_gates        0   0   0  4.50  43.39  21.67   77.02  62.80  64.89  71.79
+soft_symbolic     0   0   0  3.30  33.17  12.50   78.10  64.12  64.94  71.94
+support_miner     0   0   0 29.17  12.91  48.75   69.05  58.37  54.10  63.68
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -16.20 [-19.87, -12.79]
+  hard_gates - symbolic, argmax_accuracy: -7.15 [-9.15, -5.20]
+  hard_gates - symbolic, belief_product_accuracy: -5.41 [-8.28, -2.48]
+  hard_gates - symbolic, belief_product_auc: -10.00 [-13.47, -6.71]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +12.57 [+7.53, +17.44]
+  soft_gates - hard_gates, argmax_accuracy: +5.22 [+3.01, +7.41]
+  soft_gates - hard_gates, belief_product_accuracy: +7.16 [+4.92, +9.55]
+  soft_gates - hard_gates, belief_product_auc: +8.95 [+5.52, +12.25]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -3.64 [-7.14, -0.34]
+  soft_gates - symbolic, argmax_accuracy: -1.93 [-2.90, -0.97]
+  soft_gates - symbolic, belief_product_accuracy: +1.75 [+0.68, +2.99]
+  soft_gates - symbolic, belief_product_auc: -1.05 [-2.15, +0.24]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.07 [-4.35, +1.94]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.32 [-2.50, -0.20]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.05 [-1.22, +0.94]
+  soft_gates - soft_symbolic, belief_product_auc: -0.15 [-1.82, +1.29]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -2.56 [-4.74, -0.57]
+  soft_symbolic - symbolic, argmax_accuracy: -0.61 [-1.55, +0.18]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.80 [+0.70, +2.97]
+  soft_symbolic - symbolic, belief_product_auc: -0.90 [-2.11, +0.41]
+
+gaussian_high, size=16, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  4.00  23.94   8.33   74.79  61.03  58.58  68.02
+hard_gates        0   0   0  3.00  27.85   6.46   63.53  57.11  56.92  62.71
+soft_gates        0   0   0  5.20  36.16  11.88   73.28  61.23  61.84  68.49
+soft_symbolic     0   0   0  4.40  24.05   7.50   73.08  61.30  61.76  67.76
+support_miner     0   0   0 38.30  19.97  42.92   70.26  59.47  53.55  65.93
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -11.25 [-15.36, -7.07]
+  hard_gates - symbolic, argmax_accuracy: -3.92 [-5.45, -2.41]
+  hard_gates - symbolic, belief_product_accuracy: -1.66 [-3.14, -0.07]
+  hard_gates - symbolic, belief_product_auc: -5.32 [-8.13, -2.58]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +9.75 [+5.67, +13.46]
+  soft_gates - hard_gates, argmax_accuracy: +4.11 [+2.35, +5.79]
+  soft_gates - hard_gates, belief_product_accuracy: +4.92 [+2.97, +6.56]
+  soft_gates - hard_gates, belief_product_auc: +5.78 [+3.89, +7.66]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.50 [-3.69, +0.68]
+  soft_gates - symbolic, argmax_accuracy: +0.20 [-0.69, +1.13]
+  soft_gates - symbolic, belief_product_accuracy: +3.26 [+1.27, +5.18]
+  soft_gates - symbolic, belief_product_auc: +0.46 [-0.90, +1.85]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +0.20 [-1.40, +1.64]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.07 [-0.74, +0.60]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.08 [-1.26, +1.61]
+  soft_gates - soft_symbolic, belief_product_auc: +0.73 [-0.48, +2.09]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.70 [-4.45, +0.74]
+  soft_symbolic - symbolic, argmax_accuracy: +0.27 [-0.33, +0.91]
+  soft_symbolic - symbolic, belief_product_accuracy: +3.19 [+1.64, +4.76]
+  soft_symbolic - symbolic, belief_product_auc: -0.26 [-1.82, +1.34]
+
+gaussian_high label=0, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.03  51.17  24.79   84.80  65.74  64.30  74.01
+hard_gates        0   0   0  3.83  42.93  21.25   77.68  63.46  63.95  71.71
+soft_gates        0   0   0  4.67  51.67  28.96   81.75  65.11  66.99  74.29
+soft_symbolic     1   1   0  3.67  49.56  26.67   82.49  65.47  66.18  73.97
+support_miner     0   0   0 29.43  13.67  46.25   70.27  59.25  54.48  65.02
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -7.12 [-11.01, -3.76]
+  hard_gates - symbolic, argmax_accuracy: -2.27 [-3.95, -0.73]
+  hard_gates - symbolic, belief_product_accuracy: -0.34 [-2.31, +1.32]
+  hard_gates - symbolic, belief_product_auc: -2.30 [-4.45, -0.43]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +4.07 [+0.61, +7.91]
+  soft_gates - hard_gates, argmax_accuracy: +1.65 [+0.44, +2.87]
+  soft_gates - hard_gates, belief_product_accuracy: +3.04 [+1.39, +4.64]
+  soft_gates - hard_gates, belief_product_auc: +2.59 [+1.19, +4.17]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -3.05 [-4.79, -1.42]
+  soft_gates - symbolic, argmax_accuracy: -0.62 [-1.57, +0.22]
+  soft_gates - symbolic, belief_product_accuracy: +2.69 [+1.13, +4.33]
+  soft_gates - symbolic, belief_product_auc: +0.28 [-0.97, +1.75]
+  soft_gates - soft_symbolic, exact_recovery: -3.33 [-10.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -0.74 [-3.27, +2.13]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.36 [-0.99, +0.33]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.81 [+0.00, +1.70]
+  soft_gates - soft_symbolic, belief_product_auc: +0.33 [-0.80, +1.47]
+  soft_symbolic - symbolic, exact_recovery: +3.33 [+0.00, +10.00]
+  soft_symbolic - symbolic, clean_accuracy: -2.31 [-4.86, +0.00]
+  soft_symbolic - symbolic, argmax_accuracy: -0.26 [-0.96, +0.37]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.88 [+0.79, +2.94]
+  soft_symbolic - symbolic, belief_product_auc: -0.04 [-1.44, +1.29]
+
+gaussian_high label=0, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.20  66.67  47.50   93.29  69.48  69.93  79.81
+hard_gates        0   0   0  4.00  48.33  40.00   88.38  67.57  69.47  78.57
+soft_gates        0   0   0  3.00  68.00  45.00   92.29  69.55  71.43  80.41
+soft_symbolic     1   1   0  3.40  66.17  52.50   93.40  69.19  71.40  80.11
+support_miner     0   0   0 22.30   6.75  45.00   67.50  57.89  55.27  63.43
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -4.91 [-10.20, -0.83]
+  hard_gates - symbolic, argmax_accuracy: -1.91 [-3.66, -0.46]
+  hard_gates - symbolic, belief_product_accuracy: -0.46 [-2.10, +1.11]
+  hard_gates - symbolic, belief_product_auc: -1.24 [-2.85, +0.24]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +3.91 [+0.64, +7.19]
+  soft_gates - hard_gates, argmax_accuracy: +1.98 [+0.74, +3.36]
+  soft_gates - hard_gates, belief_product_accuracy: +1.96 [+0.39, +3.97]
+  soft_gates - hard_gates, belief_product_auc: +1.84 [+0.36, +3.50]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.00 [-3.76, +1.27]
+  soft_gates - symbolic, argmax_accuracy: +0.07 [-0.56, +0.72]
+  soft_gates - symbolic, belief_product_accuracy: +1.50 [+0.25, +2.85]
+  soft_gates - symbolic, belief_product_auc: +0.60 [-0.02, +1.20]
+  soft_gates - soft_symbolic, exact_recovery: -10.00 [-30.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.11 [-5.13, +2.82]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.36 [-0.50, +1.29]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.03 [-0.88, +1.01]
+  soft_gates - soft_symbolic, belief_product_auc: +0.30 [-1.03, +1.86]
+  soft_symbolic - symbolic, exact_recovery: +10.00 [+0.00, +30.00]
+  soft_symbolic - symbolic, clean_accuracy: +0.11 [-2.62, +3.10]
+  soft_symbolic - symbolic, argmax_accuracy: -0.29 [-1.07, +0.52]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.47 [+0.57, +2.56]
+  soft_symbolic - symbolic, belief_product_auc: +0.30 [-1.00, +1.60]
+
+gaussian_high label=0, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.20  60.67  21.25   84.62  66.01  64.04  74.08
+hard_gates        0   0   0  3.50  38.11  13.75   74.56  62.55  62.57  70.10
+soft_gates        0   0   0  5.20  46.48  27.50   80.20  64.25  66.44  73.88
+soft_symbolic     0   0   0  3.30  60.00  21.25   81.60  65.49  65.87  73.57
+support_miner     0   0   0 26.20  13.43  47.50   70.61  59.32  54.16  64.26
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -10.06 [-15.26, -5.41]
+  hard_gates - symbolic, argmax_accuracy: -3.46 [-5.66, -1.40]
+  hard_gates - symbolic, belief_product_accuracy: -1.47 [-4.55, +1.37]
+  hard_gates - symbolic, belief_product_auc: -3.98 [-7.39, -1.00]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +5.64 [-1.86, +12.88]
+  soft_gates - hard_gates, argmax_accuracy: +1.70 [-0.61, +4.09]
+  soft_gates - hard_gates, belief_product_accuracy: +3.87 [+1.40, +6.42]
+  soft_gates - hard_gates, belief_product_auc: +3.78 [+0.59, +7.70]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -4.42 [-9.31, -0.14]
+  soft_gates - symbolic, argmax_accuracy: -1.76 [-3.24, -0.42]
+  soft_gates - symbolic, belief_product_accuracy: +2.40 [-0.04, +5.01]
+  soft_gates - symbolic, belief_product_auc: -0.21 [-2.31, +1.98]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.40 [-6.55, +3.03]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.24 [-2.38, -0.23]
+  soft_gates - soft_symbolic, belief_product_accuracy: +0.57 [-0.83, +2.22]
+  soft_gates - soft_symbolic, belief_product_auc: +0.31 [-2.06, +2.75]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -3.02 [-6.28, -0.53]
+  soft_symbolic - symbolic, argmax_accuracy: -0.52 [-1.22, +0.19]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.83 [+0.04, +4.22]
+  soft_symbolic - symbolic, belief_product_auc: -0.51 [-1.61, +0.48]
+
+gaussian_high label=0, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  2.70  26.19   5.62   76.50  61.72  58.92  68.14
+hard_gates        0   0   0  4.00  42.33  10.00   70.10  60.27  59.82  66.46
+soft_gates        0   0   0  5.80  40.52  14.37   72.77  61.54  63.10  68.59
+soft_symbolic     0   0   0  4.30  22.50   6.25   72.47  61.74  61.26  68.23
+support_miner     0   0   0 39.80  20.83  46.25   72.70  60.54  54.01  67.36
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -6.40 [-12.36, -1.34]
+  hard_gates - symbolic, argmax_accuracy: -1.45 [-3.85, +0.60]
+  hard_gates - symbolic, belief_product_accuracy: +0.90 [-1.55, +3.27]
+  hard_gates - symbolic, belief_product_auc: -1.68 [-4.64, +0.94]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +2.67 [-1.80, +8.09]
+  soft_gates - hard_gates, argmax_accuracy: +1.27 [-0.15, +2.85]
+  soft_gates - hard_gates, belief_product_accuracy: +3.28 [+1.25, +5.28]
+  soft_gates - hard_gates, belief_product_auc: +2.13 [+1.20, +3.20]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -3.73 [-7.31, -0.84]
+  soft_gates - symbolic, argmax_accuracy: -0.18 [-2.24, +1.14]
+  soft_gates - symbolic, belief_product_accuracy: +4.18 [+1.34, +7.14]
+  soft_gates - symbolic, belief_product_auc: +0.45 [-2.10, +2.92]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +0.30 [-2.47, +4.09]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.20 [-1.74, +0.94]
+  soft_gates - soft_symbolic, belief_product_accuracy: +1.84 [-0.05, +4.04]
+  soft_gates - soft_symbolic, belief_product_auc: +0.37 [-1.21, +1.96]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -4.03 [-8.04, -0.59]
+  soft_symbolic - symbolic, argmax_accuracy: +0.02 [-0.96, +0.95]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.34 [-0.04, +5.18]
+  soft_symbolic - symbolic, belief_product_auc: +0.09 [-2.18, +2.36]
+
+gaussian_high label=0.1, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.97  39.85  20.83   82.02  64.80  63.15  73.64
+hard_gates        0   0   0  2.20  30.40  12.29   66.26  58.32  58.79  64.32
+soft_gates        0   0   0  4.07  50.75  25.62   80.51  64.62  65.70  73.17
+soft_symbolic     0   0   0  3.10  29.05  15.83   80.13  64.42  65.95  72.70
+support_miner     0   0   0 30.40  13.08  45.00   68.44  58.30  54.79  63.69
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -15.77 [-19.36, -11.91]
+  hard_gates - symbolic, argmax_accuracy: -6.48 [-7.98, -5.18]
+  hard_gates - symbolic, belief_product_accuracy: -4.36 [-5.85, -2.73]
+  hard_gates - symbolic, belief_product_auc: -9.32 [-11.45, -7.26]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +14.25 [+11.57, +16.62]
+  soft_gates - hard_gates, argmax_accuracy: +6.30 [+5.00, +7.80]
+  soft_gates - hard_gates, belief_product_accuracy: +6.91 [+6.10, +7.70]
+  soft_gates - hard_gates, belief_product_auc: +8.85 [+7.00, +10.96]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.52 [-4.09, +1.07]
+  soft_gates - symbolic, argmax_accuracy: -0.18 [-1.29, +0.81]
+  soft_gates - symbolic, belief_product_accuracy: +2.55 [+1.02, +4.01]
+  soft_gates - symbolic, belief_product_auc: -0.47 [-1.41, +0.48]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +0.38 [-2.21, +2.72]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.19 [-0.80, +1.21]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.24 [-1.41, +0.97]
+  soft_gates - soft_symbolic, belief_product_auc: +0.48 [-0.75, +1.80]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.90 [-3.98, +0.25]
+  soft_symbolic - symbolic, argmax_accuracy: -0.38 [-1.12, +0.30]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.79 [+1.73, +3.99]
+  soft_symbolic - symbolic, belief_product_auc: -0.94 [-1.94, +0.08]
+
+gaussian_high label=0.1, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.20  53.33  35.00   91.89  68.93  68.74  79.83
+hard_gates        0   0   0  1.80  57.50  25.00   74.96  62.16  62.87  69.45
+soft_gates        0   0   0  3.30  69.50  47.50   89.52  68.90  70.83  79.10
+soft_symbolic     0   0   0  3.10  48.33  35.00   90.80  68.52  70.92  79.35
+support_miner     0   0   0 27.50   6.84  47.50   65.79  56.81  55.19  61.51
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -16.93 [-25.90, -8.09]
+  hard_gates - symbolic, argmax_accuracy: -6.77 [-11.00, -3.13]
+  hard_gates - symbolic, belief_product_accuracy: -5.87 [-9.70, -2.70]
+  hard_gates - symbolic, belief_product_auc: -10.38 [-17.37, -4.63]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +14.56 [+5.46, +25.20]
+  soft_gates - hard_gates, argmax_accuracy: +6.74 [+2.61, +11.66]
+  soft_gates - hard_gates, belief_product_accuracy: +7.96 [+3.32, +13.44]
+  soft_gates - hard_gates, belief_product_auc: +9.64 [+2.93, +18.02]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -2.37 [-7.94, +3.07]
+  soft_gates - symbolic, argmax_accuracy: -0.03 [-1.81, +1.52]
+  soft_gates - symbolic, belief_product_accuracy: +2.09 [-0.07, +4.31]
+  soft_gates - symbolic, belief_product_auc: -0.74 [-2.46, +0.97]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.28 [-6.25, +3.31]
+  soft_gates - soft_symbolic, argmax_accuracy: +0.38 [-1.16, +1.95]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.09 [-1.66, +1.39]
+  soft_gates - soft_symbolic, belief_product_auc: -0.26 [-2.06, +1.38]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.09 [-3.85, +2.02]
+  soft_symbolic - symbolic, argmax_accuracy: -0.41 [-1.02, +0.14]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.18 [+0.79, +3.80]
+  soft_symbolic - symbolic, belief_product_auc: -0.48 [-1.56, +0.64]
+
+gaussian_high label=0.1, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.60  37.67  16.25   80.70  65.07  62.88  73.22
+hard_gates        0   0   0  1.70  19.00   6.25   62.08  56.47  56.74  61.04
+soft_gates        0   0   0  4.10  45.89  20.00   77.07  62.83  64.61  71.26
+soft_symbolic     0   0   0  2.60  21.19   7.50   77.15  63.79  64.77  71.38
+support_miner     0   0   0 30.90  14.04  52.50   70.24  59.13  54.60  64.60
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -18.62 [-24.02, -12.95]
+  hard_gates - symbolic, argmax_accuracy: -8.60 [-11.42, -5.55]
+  hard_gates - symbolic, belief_product_accuracy: -6.14 [-10.29, -1.81]
+  hard_gates - symbolic, belief_product_auc: -12.18 [-16.90, -7.56]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +14.99 [+9.75, +20.03]
+  soft_gates - hard_gates, argmax_accuracy: +6.36 [+3.76, +9.13]
+  soft_gates - hard_gates, belief_product_accuracy: +7.87 [+4.90, +10.96]
+  soft_gates - hard_gates, belief_product_auc: +10.22 [+6.39, +14.06]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -3.63 [-6.14, -0.66]
+  soft_gates - symbolic, argmax_accuracy: -2.24 [-3.54, -0.86]
+  soft_gates - symbolic, belief_product_accuracy: +1.73 [-0.29, +3.98]
+  soft_gates - symbolic, belief_product_auc: -1.96 [-3.57, -0.39]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -0.08 [-3.64, +3.33]
+  soft_gates - soft_symbolic, argmax_accuracy: -0.96 [-2.41, +0.85]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.16 [-1.69, +1.44]
+  soft_gates - soft_symbolic, belief_product_auc: -0.13 [-2.48, +2.13]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -3.55 [-7.81, +0.07]
+  soft_symbolic - symbolic, argmax_accuracy: -1.28 [-3.00, +0.15]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.89 [+0.40, +3.55]
+  soft_symbolic - symbolic, belief_product_auc: -1.83 [-4.34, +0.47]
+
+gaussian_high label=0.1, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  5.10  28.56  11.25   73.48  60.40  57.84  67.87
+hard_gates        0   0   0  3.10  14.70   5.62   61.73  56.32  56.77  62.46
+soft_gates        0   0   0  4.80  36.86   9.38   74.93  62.12  61.67  69.16
+soft_symbolic     0   0   0  3.60  17.62   5.00   72.43  60.96  62.15  67.36
+support_miner     0   0   0 32.80  18.34  35.00   69.30  58.95  54.58  64.95
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -11.75 [-16.71, -6.67]
+  hard_gates - symbolic, argmax_accuracy: -4.08 [-5.85, -2.39]
+  hard_gates - symbolic, belief_product_accuracy: -1.07 [-3.66, +1.17]
+  hard_gates - symbolic, belief_product_auc: -5.41 [-8.51, -2.42]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +13.20 [+6.95, +18.96]
+  soft_gates - hard_gates, argmax_accuracy: +5.80 [+3.51, +7.82]
+  soft_gates - hard_gates, belief_product_accuracy: +4.90 [+2.40, +7.23]
+  soft_gates - hard_gates, belief_product_auc: +6.70 [+3.50, +9.90]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +1.45 [-2.99, +5.98]
+  soft_gates - symbolic, argmax_accuracy: +1.72 [+0.32, +3.28]
+  soft_gates - symbolic, belief_product_accuracy: +3.83 [+1.60, +6.08]
+  soft_gates - symbolic, belief_product_auc: +1.29 [+0.27, +2.53]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: +2.50 [-1.46, +6.59]
+  soft_gates - soft_symbolic, argmax_accuracy: +1.16 [-0.39, +2.86]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.48 [-2.05, +1.17]
+  soft_gates - soft_symbolic, belief_product_auc: +1.81 [-0.30, +4.21]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.05 [-4.11, +2.19]
+  soft_symbolic - symbolic, argmax_accuracy: +0.56 [-0.26, +1.39]
+  soft_symbolic - symbolic, belief_product_accuracy: +4.31 [+2.42, +6.32]
+  soft_symbolic - symbolic, belief_product_auc: -0.52 [-2.71, +1.45]
+
+gaussian_high label=0.2, size=all, cells=30
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.47  30.58  15.62   79.38  64.05  63.48  72.41
+hard_gates        0   0   0  1.70  19.39   5.83   59.21  54.80  54.66  58.95
+soft_gates        0   0   0  4.07  41.96  22.29   78.24  62.96  64.24  72.21
+soft_symbolic     0   0   0  4.23  33.68  18.33   79.83  64.29  65.72  72.64
+support_miner     0   0   0 33.30  12.56  42.92   66.17  56.93  53.36  62.02
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -20.17 [-24.32, -16.07]
+  hard_gates - symbolic, argmax_accuracy: -9.24 [-11.34, -7.10]
+  hard_gates - symbolic, belief_product_accuracy: -8.82 [-11.29, -6.41]
+  hard_gates - symbolic, belief_product_auc: -13.46 [-17.16, -9.84]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +19.03 [+15.19, +23.05]
+  soft_gates - hard_gates, argmax_accuracy: +8.15 [+6.06, +10.32]
+  soft_gates - hard_gates, belief_product_accuracy: +9.58 [+7.33, +12.17]
+  soft_gates - hard_gates, belief_product_auc: +13.26 [+10.15, +16.44]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -1.14 [-3.87, +1.34]
+  soft_gates - symbolic, argmax_accuracy: -1.09 [-2.39, +0.12]
+  soft_gates - symbolic, belief_product_accuracy: +0.77 [-0.83, +2.20]
+  soft_gates - symbolic, belief_product_auc: -0.20 [-1.60, +1.39]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.59 [-4.22, +0.84]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.33 [-2.68, -0.08]
+  soft_gates - soft_symbolic, belief_product_accuracy: -1.48 [-2.76, -0.32]
+  soft_gates - soft_symbolic, belief_product_auc: -0.43 [-1.68, +0.86]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: +0.45 [-1.57, +2.70]
+  soft_symbolic - symbolic, argmax_accuracy: +0.24 [-0.47, +1.11]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.24 [+1.30, +3.23]
+  soft_symbolic - symbolic, belief_product_auc: +0.23 [-0.76, +1.55]
+
+gaussian_high label=0.2, size=4, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  2.80  49.33  30.00   87.10  68.07  68.96  77.98
+hard_gates        0   0   0  1.30  28.33  12.50   62.13  55.95  55.94  60.30
+soft_gates        0   0   0  3.00  57.00  37.50   88.76  67.53  68.36  78.70
+soft_symbolic     0   0   0  3.40  50.67  35.00   89.60  68.60  71.11  79.36
+support_miner     0   0   0 27.20   5.69  35.00   63.43  55.19  54.50  58.41
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -24.97 [-34.31, -15.34]
+  hard_gates - symbolic, argmax_accuracy: -12.12 [-16.98, -7.28]
+  hard_gates - symbolic, belief_product_accuracy: -13.02 [-17.61, -8.00]
+  hard_gates - symbolic, belief_product_auc: -17.68 [-24.67, -10.72]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +26.63 [+17.64, +35.60]
+  soft_gates - hard_gates, argmax_accuracy: +11.58 [+7.55, +15.62]
+  soft_gates - hard_gates, belief_product_accuracy: +12.42 [+7.40, +17.18]
+  soft_gates - hard_gates, belief_product_auc: +18.41 [+12.90, +23.97]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: +1.66 [-4.34, +7.58]
+  soft_gates - symbolic, argmax_accuracy: -0.54 [-3.38, +1.64]
+  soft_gates - symbolic, belief_product_accuracy: -0.60 [-3.75, +1.93]
+  soft_gates - symbolic, belief_product_auc: +0.73 [-2.28, +3.44]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -0.84 [-6.45, +4.90]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.07 [-3.80, +0.66]
+  soft_gates - soft_symbolic, belief_product_accuracy: -2.75 [-5.92, -0.61]
+  soft_gates - soft_symbolic, belief_product_auc: -0.66 [-3.46, +1.56]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: +2.50 [-1.07, +6.97]
+  soft_symbolic - symbolic, argmax_accuracy: +0.53 [-0.68, +2.06]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.15 [+0.98, +3.40]
+  soft_symbolic - symbolic, belief_product_auc: +1.39 [+0.01, +3.17]
+
+gaussian_high label=0.2, size=8, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  3.40  25.33   8.75   76.66  63.10  62.50  71.21
+hard_gates        0   0   0  1.90   3.33   1.25   56.73  53.71  53.87  57.37
+soft_gates        0   0   0  4.20  37.79  17.50   73.80  61.32  63.62  70.23
+soft_symbolic     0   0   0  4.00  18.33   8.75   75.54  63.08  64.17  70.86
+support_miner     0   0   0 30.40  11.26  46.25   66.31  56.66  53.53  62.18
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -19.93 [-23.86, -15.50]
+  hard_gates - symbolic, argmax_accuracy: -9.39 [-11.57, -7.41]
+  hard_gates - symbolic, belief_product_accuracy: -8.63 [-12.07, -5.50]
+  hard_gates - symbolic, belief_product_auc: -13.84 [-19.01, -8.97]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +17.07 [+10.88, +23.41]
+  soft_gates - hard_gates, argmax_accuracy: +7.61 [+3.98, +10.76]
+  soft_gates - hard_gates, belief_product_accuracy: +9.75 [+5.95, +13.61]
+  soft_gates - hard_gates, belief_product_auc: +12.86 [+7.17, +18.45]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -2.86 [-9.20, +4.00]
+  soft_gates - symbolic, argmax_accuracy: -1.78 [-4.76, +1.00]
+  soft_gates - symbolic, belief_product_accuracy: +1.12 [-1.68, +3.82]
+  soft_gates - symbolic, belief_product_auc: -0.97 [-4.18, +2.14]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -1.74 [-8.49, +4.99]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.76 [-5.03, +1.13]
+  soft_gates - soft_symbolic, belief_product_accuracy: -0.55 [-3.22, +2.12]
+  soft_gates - soft_symbolic, belief_product_auc: -0.63 [-3.98, +2.45]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -1.12 [-3.83, +1.04]
+  soft_symbolic - symbolic, argmax_accuracy: -0.02 [-1.17, +0.97]
+  soft_symbolic - symbolic, belief_product_accuracy: +1.67 [+0.44, +2.95]
+  soft_symbolic - symbolic, belief_product_auc: -0.35 [-1.62, +1.16]
+
+gaussian_high label=0.2, size=16, cells=10
+method          exact equiv cap rules   prec    rec   clean argmax   soft  AUROC*
+symbolic          0   0   0  4.20  17.08   8.12   74.38  60.97  58.97  68.06
+hard_gates        0   0   0  1.90  26.50   3.75   58.77  54.75  54.17  59.19
+soft_gates        0   0   0  5.00  31.10  11.88   72.15  60.02  60.75  67.71
+soft_symbolic     0   0   0  5.30  32.04  11.25   74.35  61.19  61.88  67.70
+support_miner     0   0   0 42.30  20.73  47.50   68.78  58.93  52.06  65.47
+  hard_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  hard_gates - symbolic, clean_accuracy: -15.61 [-21.38, -9.65]
+  hard_gates - symbolic, argmax_accuracy: -6.22 [-9.08, -3.74]
+  hard_gates - symbolic, belief_product_accuracy: -4.80 [-7.69, -2.42]
+  hard_gates - symbolic, belief_product_auc: -8.87 [-13.53, -4.63]
+  soft_gates - hard_gates, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - hard_gates, clean_accuracy: +13.38 [+8.08, +18.20]
+  soft_gates - hard_gates, argmax_accuracy: +5.27 [+2.39, +8.10]
+  soft_gates - hard_gates, belief_product_accuracy: +6.58 [+2.80, +9.86]
+  soft_gates - hard_gates, belief_product_auc: +8.51 [+4.96, +12.50]
+  soft_gates - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - symbolic, clean_accuracy: -2.23 [-5.19, +0.70]
+  soft_gates - symbolic, argmax_accuracy: -0.95 [-2.09, +0.20]
+  soft_gates - symbolic, belief_product_accuracy: +1.78 [-0.60, +3.75]
+  soft_gates - symbolic, belief_product_auc: -0.36 [-1.74, +1.04]
+  soft_gates - soft_symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_gates - soft_symbolic, clean_accuracy: -2.20 [-4.52, -0.05]
+  soft_gates - soft_symbolic, argmax_accuracy: -1.17 [-2.39, +0.03]
+  soft_gates - soft_symbolic, belief_product_accuracy: -1.13 [-3.03, +0.75]
+  soft_gates - soft_symbolic, belief_product_auc: +0.01 [-1.95, +2.41]
+  soft_symbolic - symbolic, exact_recovery: +0.00 [+0.00, +0.00]
+  soft_symbolic - symbolic, clean_accuracy: -0.03 [-3.27, +3.42]
+  soft_symbolic - symbolic, argmax_accuracy: +0.22 [-0.90, +1.43]
+  soft_symbolic - symbolic, belief_product_accuracy: +2.91 [+1.33, +4.41]
+  soft_symbolic - symbolic, belief_product_auc: -0.36 [-2.35, +1.47]

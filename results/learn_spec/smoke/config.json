@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    0
+  ],
+  "sizes": [
+    4,
+    8,
+    16
+  ],
+  "label_rates": [
+    0.0,
+    0.2
+  ],
+  "symbol_rates": [
+    0.0,
+    0.2
+  ],
+  "split_sizes": {
+    "train": 800,
+    "validation": 200,
+    "test": 1000
+  },
+  "ambiguous_confidence": 0.65,
+  "penalties": [
+    0.0,
+    0.002,
+    0.01
+  ],
+  "gate_thresholds": [
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "support_thresholds": [
+    1.0,
+    0.995,
+    0.99,
+    0.98,
+    0.95,
+    0.9,
+    0.85,
+    0.8,
+    0.7,
+    0.6,
+    0.5
+  ],
+  "activities": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "candidate_raw_count": 438,
+  "candidate_count": 378,
+  "max_local_states": 6,
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.11.15",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "torch": "2.6.0+cu124"
+}

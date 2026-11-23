@@ -49,42 +49,61 @@ There are no GPU claims.
   readout matters when observations arrive slowly. In one scenario the
   difference is 127 minutes. Raw data: `arrival*.csv` in `results/q1_followup`.
 
-## C3: root-factored progression network [P]
+## C3: root-factored progression network [E] / [P]
 
-Code: [experiments/declare_pilot](../experiments/declare_pilot/). Raw data:
-[results/declare_pilot](../results/declare_pilot/).
+**T1 [E].** Separately initialized root-local residuals combine by union
+at every prefix. The local circuit size is additive in per-constraint
+compiled size and is `O(n)` for `n` constraints with uniformly bounded
+compilations, as in the fixed Declare template library. The circuit's
+crisp "stop now" verdict is exact. The pilot stores dense tensors padded
+to shared widths. Both its dense entry count and its nonzero entry
+count, which includes output biases, can grow quadratically.
+[Proof and size example](theory/root_factorization.md#t1-root-union-and-size)
 
-**Network.** The aggregate head for permanent verdicts is dropped and only the
-"stop now" output is kept.
+**T2 [E].** Exact individual-root validity and satisfiability tests
+over the shared continuation alphabet give exact permanent satisfaction
+and sound but incomplete permanent violation. After one event,
+`X true` and `WX false` emit `F true` and `G false`. The first requires a
+nonempty continuation and the second requires the empty continuation.
+[Proof and minimal counterexample](theory/root_factorization.md#t2-permanent-verdicts-from-individual-roots)
+
+### Declare pilot [P]
+
+The pilot measures the crisp "stop now" output on one-hot events. It
+uses an aggregate head with empty sink and trap sets.
+[Pilot code](../experiments/declare_pilot/) · [Frozen results](../results/declare_pilot/) · [WS-C audit](reports/WS-C-theory.md)
 
 **Specifications.** The models come from simulated workflow logs:
 - 6–16 activities;
 - every Declare constraint that holds on all traces is mined;
 - 41 models in total, with 4–484 constraints.
 
-**Construction, 180 s and 2.5 GB caps:**
+**Construction.** The DFA workers had 180 s and 2.5 GB caps. The root
+worker had a 600 s timeout.
 
 | Tool | Models built | Notes |
 |---|---|---|
 | ltlf2dfa/MONA (the NeSyA and DeepDFA pipeline) | 17/41 | 8 timeouts measured. 16 models skipped after two failures in the same family |
 | Lydia | 41/41 | ≤16,362 states, ≤6.3 s |
-| Root network | 41/41 | ≤495 roots, ≤1.13 M nonzero weights, ≤15.3 s |
+| Root network | 41/41 | ≤495 roots, ≤5.81 M dense entries, ≤1.13 M nonzero entries including biases, ≤15.3 s |
 
-**Exactness.**
+**Stop-now agreement.**
 - 0 mismatches against per-constraint progression, on 92,177 prefixes.
 - 0 mismatches against the MONA DFA, on 32,825 prefixes.
 
-**Roots of a conjunction equal the union of the per-constraint roots.**
-- m10_p0_n219: 222 = 222.
-- m6_p1_n138: 149 = 149.
-- Each Declare template has at most 6 roots.
+**Compiled vocabulary.** Rebuilding all 41 models gave exact key-set
+equality with the per-constraint root unions. The 219-constraint
+10-activity model had 222 roots, and the 138-constraint 6-activity
+model had 149. Across all 17 templates and both activity orders for
+binary templates, the maximum was six roots per constraint.
+[WS-C audit](reports/WS-C-theory.md#evidence-and-checks)
 
-**Aggregate root sets** (needed by the permanent-verdict head, and by exact
-probabilistic belief over roots):
-- 70,902 sets with 10 activities;
-- more than 300,000 with 16 activities.
-
-So existing progression RuleRunner is *worse* than the DFA on these models.
+**Aggregate reachability.** The separate one-hot search counted 70,902
+aggregate root sets on one 10-activity model and exceeded 300,000 sets
+on each of the two largest 16-activity models before reaching its cap.
+The standard structured monitor uses aggregate reachability for its
+exact permanent verdict head.
+[Pilot search](../experiments/declare_pilot/measure.py) · [Structured monitor](../src/monitors/progression/structured.py)
 
 **Synthetic families.** These were run inline; script task E3.
 
