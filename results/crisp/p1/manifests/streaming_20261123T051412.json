@@ -1,0 +1,64 @@
+{
+ "protocol": {
+  "L": 32,
+  "batches": [
+   1,
+   16,
+   128
+  ],
+  "threads": 1,
+  "seeds": [
+   1103,
+   2207,
+   3301,
+   4409,
+   5501
+  ],
+  "repetitions": 5,
+  "warmup": 2,
+  "blocks": 7,
+  "min_block_s": 0.03,
+  "k_grid": [
+   1,
+   10,
+   100,
+   1000
+  ],
+  "deepdfa_temp": 0.001,
+  "mem_cap_bytes": 2684354560,
+  "spot_timeout_s": 180,
+  "build_timeout_s": 900,
+  "worker_timeout_s": 1800,
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "CUDA_VISIBLE_DEVICES": "",
+   "PYTHONHASHSEED": "0"
+  }
+ },
+ "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
+ "python_executable": "/home/matteo/nesy_runtime_monitoring/data/venv-deepdfa/bin/python",
+ "torch": "2.6.0+cu124",
+ "torch_file": "/home/matteo/miniconda3/envs/nesy-monitoring/lib/python3.11/site-packages/torch/__init__.py",
+ "numpy": "2.4.4",
+ "pythomata": "0.3.2",
+ "spot": [
+  "/home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltlf2dfa (spot) 2.16.3"
+ ],
+ "deepdfa_commit": "e74c5f5b7371952060d7b2abfae29b42fba784ce",
+ "deepdfa_dirty": "?? __pycache__/",
+ "git_head": "4823296ee852db46703b3692eaa05643d525c8a3",
+ "git_status_porcelain_src_experiments": "?? experiments/crisp/",
+ "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+ "nproc": 20,
+ "memtotal": "MemTotal:        7963088 kB",
+ "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+ "loadavg": [
+  1.0078125,
+  1.07177734375,
+  0.96533203125
+ ],
+ "time_utc": "2026-11-23T04:14:12Z",
+ "grid": "streaming"
+}

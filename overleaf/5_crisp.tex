@@ -11,7 +11,7 @@ The evaluated constructions have different structural costs and semantic admissi
 \begin{itemize}
     \item \textbf{Symbolic DFA: state-space blow-up.} The \ltlf-to-DFA translation is doubly exponential in the worst case, so the compiled automaton (and hence the compile-time cost and memory) can explode.
     \item \textbf{DeepDFA: explicit transition cost.} The transition tensor is indexed by the full alphabet $2^{|\calP|}$. A factored backend can replace that unconditional tensor by disjoint guard cubes, which is often compact but remains exponential in the worst case, and the evaluated dense and factored backends retain a dense $|Q|^2$ matrix update (see Section~\ref{sec:deepdfa-alphabet}).
-    \item \textbf{RuleRunner: shared-register conflation.} The one-register-per-subformula state can merge evaluations of the same subformula originating at different temporal offsets, so it can return wrong verdicts (Section~\ref{sec:rulerunner-limitation}). Bounded-future instances admit a fixed pipeline repair (Section~\ref{sec:rulerunner-bounded}), and full \ltlf completeness is recovered through the residual vocabulary of progression (Section~\ref{sec:rulerunner-progression}). The repairs are not free of blow-up: the exact-online bounded readout enumerates composite states whose buffer alone has up to $2^{|\calP|H}$ contents, and the progression root vocabulary $\mathcal R_\varphi$, as well as the reachable root sets classified for exact early verdicts, can be exponential in the worst case.
+    \item \textbf{RuleRunner: shared-register conflation.} The one-register-per-subformula state can merge evaluations of the same subformula originating at different temporal offsets, so it can return wrong verdicts (Section~\ref{sec:rulerunner-limitation}). Bounded-future instances admit a fixed pipeline repair (Section~\ref{sec:rulerunner-bounded}), and full \ltlf completeness is recovered through the residual vocabulary of progression (Section~\ref{sec:rulerunner-progression}). The repairs are not free of blow-up: the anticipatory bounded readout enumerates composite states whose buffer alone has up to $2^{|\calP|H}$ contents, and the progression root vocabulary $\mathcal R_\varphi$, as well as the reachable root sets classified for anticipatory verdicts, can be exponential in the worst case.
 \end{itemize}
 %
 Note that the state-space blow-up is not exclusive to the symbolic paradigm: DeepDFA is compiled from the \emph{same} minimal DFA, so it inherits $|Q|$, and suffers the same doubly-exponential worst case.
@@ -67,7 +67,7 @@ The reason to keep both lineages is what each could expose beyond crisp monitori
 Construction
  & \shortstack{\scriptsize All\\\scriptsize\ltlf}
  & \shortstack{\scriptsize Exact\\\scriptsize final}
- & \shortstack{\scriptsize Exact\\\scriptsize online}
+ & \shortstack{\scriptsize Antici-\\\scriptsize patory}
  & \shortstack{\scriptsize No DFA\\\scriptsize translation}
  & \shortstack{\scriptsize Fixed\\\scriptsize network}
  & \shortstack{\scriptsize Soft\\\scriptsize inputs}
@@ -83,7 +83,7 @@ RuleRunner
  & \cmn & \cmc{a} & \cmn & \cmc{e} & \cmy & \cmn & \cmn & \cmy \\
 Bounded-event
  & \cmn & \cmc{b} & \cmn & \cmc{e} & \cmy & \cmn & \cmn & \cmy \\
-Bounded-event, exact-online
+Bounded-event, anticipatory
  & \cmn & \cmc{b} & \cmc{b} & \cmc{e} & \cmy & \cmn & \cmn & \cmy \\
 Progression, eager
  & \cmy & \cmy & \cmy & \cmc{c} & \cmy & \cmn & \cmn & \cmc{d} \\
@@ -96,7 +96,7 @@ Progression, lazy
 {\footnotesize
 \begin{tabular}{@{}p{0.04\textwidth}p{0.92\textwidth}@{}}
 \textsuperscript{a} & With certified language equivalence and prefix soundness;
-$\F_{RR}$ is sufficient. Exact online timing is not guaranteed in general. \\
+$\F_{RR}$ is sufficient. Anticipation is not guaranteed in general. \\
 \textsuperscript{b} & With a certified skeleton; $\F_{BE}$ is sufficient.
 Default online labels are sound but may be late. \\
 \textsuperscript{c} & No external LTLf-to-DFA translation is needed, but eager
@@ -127,7 +127,7 @@ definite verdict, where observations are indexed $0,\ldots,L-1$ and the end-of-t
 %
 The results show that, for $F(a\land Xb)$, every decision matches the reference DFA on the enumerated traces, while for the other formulas some decisions are delayed.
 The largest discrepancy occurs for $G(Xa)$. As discussed in Section~\ref{sec:rulerunner-bounded}, Strong Next makes this formula unsatisfiable on every non-empty finite trace. The reference DFA rejects after the first observation, while the bounded monitor can remain undecided until the trace ends. 
-As expected, the exact-online correction eliminates delayed decisions
+As expected, the anticipatory readout eliminates delayed decisions
 on every enumerated trace.
 
 \begin{table}[t]
@@ -160,12 +160,12 @@ We measure construction and execution separately. Construction (native compilati
 C_M+K\,T_M(b),
 \)
 where $C_M$ is the construction time of $M$ and $T_M(b)$ its execution time per batch.
-\textcolor{red}{TODO: rerun all cost experiments under one protocol (same $L$, batch sizes, input format, Python version, and threads). Currently: repairs $L=32$, $b=1,64$; streaming $L=32$; automata comparison $L=64$, $b=1,32,128$ (deployment $b=1,64$), Python 3.10, 10 threads; compactness $L=32$, $b=4$, 1 thread. The same monitor on the same formula has different construction times in Tables~\ref{tab:cost-repairs} and~\ref{tab:cpu-automata} (e.g., O: 42.5 vs 57.5\,ms).}
+\textcolor{red}{TODO: rerun all cost experiments under one protocol (same $L$, batch sizes, input format, Python version, and threads). Currently: repairs $L=32$, $b=1,64$; streaming $L=32$; automata comparison $L=64$, $b=1,32,128$ (deployment $b=1,64$), 10 threads; compactness $L=32$, $b=4$, 1 thread. The same monitor on the same formula has different construction times in Tables~\ref{tab:cost-repairs} and~\ref{tab:cpu-automata} (e.g., O: 42.5 vs 57.5\,ms).}
 
 \paragraph{The cost of the repairs.}
 We compare the flat implementations of the RuleRunner constructions on seven formulas. Each construction is run on the formulas it admits, on traces of length $L=32$ drawn from a uniform Bernoulli distribution, with batch sizes $b=1$ and $b=64$ and early termination disabled. %Bounded construction uses cached skeleton certificates, whose offline generation takes 83--86\,ms per formula.
 %
-Table~\ref{tab:cost-repairs} shows that the repairs do not form a uniform cost hierarchy. Where the original construction is admitted, bounded monitoring pays for its buffer and derived-trace circuit with about twice the construction time and a 3--5$\times$ slowdown in batch execution, while the exact-online readout only adds construction time and storage. Progression, instead, is built in about the same time as the original construction and has the lowest execution time on every formula, despite supporting all of \ltlf. It also allocates smaller persistent tensors than bounded monitoring on every formula admitted by both.
+Table~\ref{tab:cost-repairs} shows that the repairs do not form a uniform cost hierarchy. Where the original construction is admitted, bounded monitoring pays for its buffer and derived-trace circuit with about twice the construction time and a 3--5$\times$ slowdown in batch execution, while the anticipatory readout only adds construction time and storage. Progression, instead, is built in about the same time as the original construction and has the lowest execution time on every formula, despite supporting all of \ltlf. It also allocates smaller persistent tensors than bounded monitoring on every formula admitted by both.
 
 \begin{table}[t]
 \centering\small
@@ -205,7 +205,7 @@ $a\,U\,(b\land Xc)$ & B & 90.5 & 5.34 & 621.6 & 5\,366 \\
 $G(a\to Fb)$ & P & 44.2 & 2.45 & 59.3 & 356 \\
 \bottomrule
 \end{tabular}
-\caption{Construction and execution costs of the flat RuleRunner implementations (medians over five workers). O: original; B: bounded default; B+: bounded with exact-online readout; P: eager progression. Missing combinations fail admission. Storage counts the persistent tensor bytes (compiled network tensors and retained state and buffer tensors).} %Batch execution returns final verdicts only, so B+ stores the exact-online readout without evaluating it.}
+\caption{Construction and execution costs of the flat RuleRunner implementations (medians over five workers). O: original; B: bounded default; B+: bounded with anticipatory readout; P: eager progression. Missing combinations fail admission. Storage counts the persistent tensor bytes (compiled network tensors and retained state and buffer tensors).} %Batch execution returns final verdicts only, so B+ stores the exact-online readout without evaluating it.}
 \label{tab:cost-repairs}
 \end{table}
 
@@ -243,10 +243,10 @@ $G(a\to Fb)$ & P & 44.2 & 2.45 & 59.3 & 356 \\
 % \end{table}
 % End of your old text.
 
-\paragraph{Exact timing in streaming execution.}
-Bounded monitoring can emit its verdicts in two ways. By default (B), the verdict is that of the skeleton, which can come later than the verdict of the minimal DFA. With exact-online extrapolation (B+), an additional classifier labels the whole state of the pipeline, i.e., skeleton, buffer, and flags, and emits a verdict as soon as the minimal DFA does (Theorem~\ref{thm:rulerunner-bounded-online}). Since batch execution returns final verdicts only, it cannot show this difference. We therefore run the six formulas admitted by bounded monitoring in streaming mode: each of five runs feeds the same 16 traces of length 32 to both configurations, one observation at a time, until a definite verdict or the end of the trace. Every B+ verdict matches the reference DFA, and B and B+ return the same final verdicts.
+\paragraph{Anticipation in streaming execution.}
+Bounded monitoring can emit its verdicts in two ways. By default (B), the verdict is that of the skeleton, which can come later than the verdict of the minimal DFA. With anticipatory extrapolation (B+), an additional classifier labels the whole state of the pipeline, i.e., skeleton, buffer, and flags, and emits a verdict as soon as the minimal DFA does (Theorem~\ref{thm:rulerunner-bounded-online}). Since batch execution returns final verdicts only, it cannot show this difference. We therefore run the six formulas admitted by bounded monitoring in streaming mode: each of five runs feeds the same 16 traces of length 32 to both configurations, one observation at a time, until a definite verdict or the end of the trace. Every B+ verdict matches the reference DFA, and B and B+ return the same final verdicts.
 
-Table~\ref{tab:streaming} shows that exact timing pays off only when it decides earlier. When both configurations read the same number of observations, B+ only adds the cost of its classifier, e.g., from 0.32 to 0.56\,ms per trace on $X(Xa)$. When B+ decides earlier, the saved observations outweigh this cost. Since $G(Xa)$ is unsatisfiable, B+ rejects every trace after the first observation, whereas B waits for an observation without $a$. On random traces, the time falls from 0.53 to 0.21\,ms; on $\{a\}^{32}$, where B can only reject at the end of the trace, it falls from 8.28 to 0.21\,ms. Exact timing also has a storage price: on $a\,U\,(b\land Xc)$, the persistent tensors grow from 5\,366 to 13\,154 bytes (Table~\ref{tab:cost-repairs}).
+Table~\ref{tab:streaming} shows that anticipation pays off only when it decides earlier. When both configurations read the same number of observations, B+ only adds the cost of its classifier, e.g., from 0.32 to 0.56\,ms per trace on $X(Xa)$. When B+ decides earlier, the saved observations outweigh this cost. Since $G(Xa)$ is unsatisfiable, B+ rejects every trace after the first observation, whereas B waits for an observation without $a$. On random traces, the time falls from 0.53 to 0.21\,ms; on $\{a\}^{32}$, where B can only reject at the end of the trace, it falls from 8.28 to 0.21\,ms. Anticipation also has a storage price: on $a\,U\,(b\land Xc)$, the persistent tensors grow from 5\,366 to 13\,154 bytes (Table~\ref{tab:cost-repairs}).
 
 \begin{table}[t]
 \centering\small
@@ -266,7 +266,7 @@ $G(Xa)$ & 2.94 & 1.00 & 0.53 & 0.21 \\
 $G(Xa)$ on $\{a\}^{32}$ & 32.00 & 1.00 & 8.28 & 0.21 \\
 \bottomrule
 \end{tabular}
-\caption{Streaming execution of bounded monitoring with default (B) and exact-online (B+) verdicts: observations read before a definite verdict and time per trace (medians over five runs). Traces are drawn from a uniform Bernoulli distribution, except in the last row, where every observation is $\{a\}$.}
+\caption{Streaming execution of bounded monitoring with default (B) and anticipatory (B+) verdicts: observations read before a definite verdict and time per trace (medians over five runs). Traces are drawn from a uniform Bernoulli distribution, except in the last row, where every observation is $\{a\}$.}
 \label{tab:streaming}
 \end{table}
 

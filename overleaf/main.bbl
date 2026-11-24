@@ -1,9 +1,48 @@
 \begin{thebibliography}{10}
 
+\bibitem{andreoni2026timetoreason}
+Riccardo Andreoni, Andrei Buliga, Alessandro Daniele, Paolo Felli, Chiara
+  Ghidini, Marco Montali, and Massimiliano Ronzani.
+\newblock Time to reason: Scalable neurosymbolic learning for {LTL}$_f$ via
+  fuzzy semantics.
+\newblock arXiv:2608.16443, 2026.
+
+\bibitem{andreoni2025tilr}
+Riccardo Andreoni, Andrei Buliga, Alessandro Daniele, Chiara Ghidini, Marco
+  Montali, and Massimiliano Ronzani.
+\newblock {T-ILR}: a neurosymbolic integration for {LTL}$_f$.
+\newblock In {\em Proceedings of the 19th International Conference on
+  Neurosymbolic Learning and Reasoning}, volume 284 of {\em Proceedings of
+  Machine Learning Research}, pages 252--265. PMLR, 2025.
+
 \bibitem{arafat2005runtime}
 Oliver Arafat, Andreas Bauer, Martin Leucker, and Christian Schallhart.
 \newblock Runtime verification revisited.
 \newblock 2005.
+
+\bibitem{bacchus&kabanza98}
+Fahiem Bacchus and Froduald Kabanza.
+\newblock Planning for temporally extended goals.
+\newblock {\em Annals of Mathematics and Artificial Intelligence},
+  22(1--2):5--27, 1998.
+
+\bibitem{LTN}
+Samy Badreddine, Artur~S. d'Avila Garcez, Luciano Serafini, and Michael
+  Spranger.
+\newblock Logic tensor networks.
+\newblock {\em Artif. Intell.}, 303:103649, 2022.
+
+\bibitem{bathie2026bolt}
+Gabriel Bathie, Nathana{\"e}l Fijalkow, Th{\'e}o Matricon, Baptiste Mouillon,
+  and Pierre Vandenhove.
+\newblock {LTL}$_f$ learning meets {B}oolean set cover.
+\newblock arXiv:2509.24616. Extended version of a TACAS 2026 paper, 2026.
+
+\bibitem{bauer2012decentralised}
+Andreas Bauer and Yli{\`e}s Falcone.
+\newblock Decentralised {LTL} monitoring.
+\newblock In {\em FM 2012: Formal Methods}, volume 7436 of {\em Lecture Notes
+  in Computer Science}, pages 85--100. Springer, 2012.
 
 \bibitem{bauer2006monitoring}
 Andreas Bauer, Martin Leucker, and Christian Schallhart.
@@ -21,10 +60,21 @@ Alberto Camacho, Meghyn Bienvenu, and Sheila~A. McIlraith.
 \newblock Towards a unified view of {AI} planning and reactive synthesis.
 \newblock In {\em {ICAPS}}, pages 58--67. {AAAI} Press, 2019.
 
+\bibitem{garcez1999cilp}
+Artur~S. d'Avila Garcez and Gerson Zaverucha.
+\newblock The connectionist inductive learning and logic programming system.
+\newblock {\em Applied Intelligence}, 11(1):59--77, 1999.
+
 \bibitem{de2020pure}
 Giuseppe De~Giacomo, Antonio Di~Stasio, Francesco Fuggitti, Sasha Rubin, et~al.
 \newblock Pure-past linear temporal and dynamic logic on finite traces.
 \newblock In {\em IJCAI}, pages 4959--4965, 2020.
+
+\bibitem{DeGiacomoF21}
+Giuseppe {De Giacomo} and Marco Favorito.
+\newblock Compositional approach to translate {LTL}$_f$/{LDL}$_f$ into
+  deterministic finite automata.
+\newblock In {\em {ICAPS}}, 2021.
 
 \bibitem{LTLf}
 Giuseppe {De Giacomo} and Moshe~Y. Vardi.
@@ -43,6 +93,22 @@ Giuseppe De~Giacomo and Moshe~Y Vardi.
 \newblock Synthesis for {LTL} and {LDL} on finite traces.
 \newblock In {\em {IJCAI}}, pages 1558--1564. {AAAI} Press, 2015.
 
+\bibitem{fuzzyLog_donadello}
+Ivan Donadello, Paolo Felli, Craig Innes, Fabrizio~Maria Maggi, and Marco
+  Montali.
+\newblock Conformance checking of fuzzy logs against declarative temporal
+  specifications.
+\newblock In {\em Business Process Management - 22nd International Conference,
+  {BPM} 2024, Krakow, Poland, September 1-6, 2024, Proceedings}, pages 39--56,
+  2024.
+
+\bibitem{DuretLutzZPGV25}
+Alexandre Duret{-}Lutz, Shufang Zhu, Nir Piterman, Giuseppe {De Giacomo}, and
+  Moshe~Y. Vardi.
+\newblock Engineering an ltlf synthesis tool.
+\newblock In {\em {CIAA}}, volume 15981 of {\em Lecture Notes in Computer
+  Science}, pages 129--147. Springer, 2025.
+
 \bibitem{eisner2003reasoning}
 Cindy Eisner, Dana Fisman, John Havlicek, Yoad Lustig, Anthony McIsaac, and
   David Van~Campenhout.
@@ -50,10 +116,32 @@ Cindy Eisner, Dana Fisman, John Havlicek, Yoad Lustig, Anthony McIsaac, and
 \newblock In {\em International conference on computer aided verification},
   pages 27--39. Springer, 2003.
 
+\bibitem{emerson90}
+E.~Allen Emerson.
+\newblock Temporal and modal logic.
+\newblock In {\em Handbook of Theoretical Computer Science, Volume B}, pages
+  995--1072. Elsevier, 1990.
+
+\bibitem{finkbeiner2009monitor}
+Bernd Finkbeiner and Lars Kuhtz.
+\newblock Monitor circuits for {LTL} with bounded and unbounded future.
+\newblock In {\em Runtime Verification}, volume 5779 of {\em Lecture Notes in
+  Computer Science}, pages 60--75. Springer, 2009.
+
 \bibitem{fischer1979propositional}
 Michael~J Fischer and Richard~E Ladner.
 \newblock Propositional dynamic logic of regular programs.
 \newblock {\em Journal of computer and system sciences}, 18(2):194--211, 1979.
+
+\bibitem{fuggitti-ltlf2dfa}
+Francesco Fuggitti.
+\newblock Ltlf2dfa.
+\newblock {\em Zenodo}, 2019.
+
+\bibitem{gatterbauer2014oblivious}
+Wolfgang Gatterbauer and Dan Suciu.
+\newblock Oblivious bounds on the probability of {B}oolean functions.
+\newblock {\em {ACM} Transactions on Database Systems}, 39(1):5:1--5:34, 2014.
 
 \bibitem{geatti2022linear}
 Luca Geatti, Alessandro Gianola, Nicola Gigante, et~al.
@@ -66,22 +154,27 @@ David Harel, Dexter Kozen, and Jerzy Tiuryn.
 \newblock In {\em Handbook of philosophical logic}, pages 99--217. Springer,
   2000.
 
+\bibitem{HenriksenJJKPRS95}
+Jesper~G. Henriksen, Jakob~L. Jensen, Michael~E. J{\o}rgensen, Nils Klarlund,
+  Robert Paige, Theis Rauhe, and Anders Sandholm.
+\newblock Mona: Monadic second-order logic in practice.
+\newblock In {\em {TACAS}}, 1995.
+
 \bibitem{hopcroft2001introduction}
 John~E Hopcroft, Rajeev Motwani, and Jeffrey~D Ullman.
 \newblock Introduction to automata theory, languages, and computation.
 \newblock {\em Acm Sigact News}, 32(1):60--65, 2001.
 
-\bibitem{gumb_sftmx_1}
-Eric Jang, Shixiang Gu, and Ben Poole.
-\newblock Categorical reparameterization with gumbel-softmax.
-\newblock In {\em 5th International Conference on Learning Representations,
-  {ICLR} 2017, Toulon, France, April 24-26, 2017, Conference Track
-  Proceedings}. OpenReview.net, 2017.
-
 \bibitem{khoussainov2012automata}
 Bakhadyr Khoussainov and Anil Nerode.
 \newblock {\em Automata theory and its applications}.
 \newblock Springer Science \& Business Media, 2012.
+
+\bibitem{leucker2007rltl}
+Martin Leucker and C{\'e}sar S{\'a}nchez.
+\newblock Regular linear temporal logic.
+\newblock In {\em Theoretical Aspects of Computing -- ICTAC 2007}, volume 4711
+  of {\em Lecture Notes in Computer Science}, pages 291--305. Springer, 2007.
 
 \bibitem{lichtenstein1985glory}
 Orna Lichtenstein, Amir Pnueli, and Lenore Zuck.
@@ -89,13 +182,19 @@ Orna Lichtenstein, Amir Pnueli, and Lenore Zuck.
 \newblock In {\em Workshop on Logic of Programs}, pages 196--218. Springer,
   1985.
 
-\bibitem{gumb_sftmx_2}
-Chris~J. Maddison, Andriy Mnih, and Yee~Whye Teh.
-\newblock The concrete distribution: {A} continuous relaxation of discrete
-  random variables.
-\newblock In {\em 5th International Conference on Learning Representations,
-  {ICLR} 2017, Toulon, France, April 24-26, 2017, Conference Track
-  Proceedings}. OpenReview.net, 2017.
+\bibitem{lorello2025ltlzinc}
+Luca~Salvatore Lorello, Nikolaos Manginas, Marco Lippi, and Stefano Melacci.
+\newblock {LTLZinc}: a benchmarking framework for continual learning and
+  neuro-symbolic temporal reasoning.
+\newblock arXiv:2507.17482, 2025.
+
+\bibitem{maggi2011runtime}
+Fabrizio~Maria Maggi, Michael Westergaard, Marco Montali, and Wil M.~P. van~der
+  Aalst.
+\newblock Runtime verification of {LTL}-based declarative process models.
+\newblock In Sarfraz Khurshid and Koushik Sen, editors, {\em Runtime
+  Verification (RV 2011)}, volume 7186 of {\em Lecture Notes in Computer
+  Science}, pages 131--146. Springer, 2012.
 
 \bibitem{NesyA}
 Nikolaos Manginas, George Paliouras, and Luc~De Raedt.
@@ -108,6 +207,13 @@ Nikolaos Manginas, George Paliouras, and Luc~De Raedt.
 Zohar Manna and Amir Pnueli.
 \newblock {\em Temporal Verification of Reactive Systems}, volume~1.
 \newblock Springer-Verlag, 1995.
+
+\bibitem{marconato2023shortcuts}
+Emanuele Marconato, Stefano Teso, Antonio Vergari, and Andrea Passerini.
+\newblock Not all neuro-symbolic concepts are created equal: Analysis and
+  mitigation of reasoning shortcuts.
+\newblock In {\em Advances in Neural Information Processing Systems 36 (NeurIPS
+  2023)}, 2023.
 
 \bibitem{mezini2025neuro}
 Axel Mezini, Elena Umili, Ivan Donadello, Fabrizio~Maria Maggi, Matteo
@@ -141,6 +247,18 @@ Amir Pnueli.
   Providence, Rhode Island, USA, 31 October - 1 November 1977}, pages 46--57.
   {IEEE} Computer Society, 1977.
 
+\bibitem{desantis2026ltn}
+Fabrizio~De Santis, Gyunam Park, and Francesco Zanichelli.
+\newblock Neuro-symbolic learning for predictive process monitoring via
+  two-stage logic tensor networks with rule pruning.
+\newblock arXiv:2603.26944, 2026.
+
+\bibitem{umili2026deepdfa}
+Elena Umili, Francesco Argenziano, and Roberto Capobianco.
+\newblock {DeepDFA}: Injecting temporal logic in deep learning for sequential
+  subsymbolic applications.
+\newblock arXiv:2602.03486, 2026.
+
 \bibitem{deepdfa_ecai2024}
 Elena Umili and Roberto Capobianco.
 \newblock Deepdfa: Automata learning through neural probabilistic relaxations.
@@ -149,10 +267,35 @@ Elena Umili and Roberto Capobianco.
   13th Conference on Prestigious Applications of Intelligent Systems {(PAIS}
   2024)}, pages 1051--1058, 2024.
 
+\bibitem{umili_kr23}
+Elena Umili, Roberto Capobianco, and Giuseppe {De Giacomo}.
+\newblock Grounding ltlf specifications in image sequences.
+\newblock In {\em Proceedings of the 20th International Conference on
+  Principles of Knowledge Representation and Reasoning, {KR} 2023, Rhodes,
+  Greece, September 2-8, 2023}, pages 668--678, 2023.
+
+\bibitem{vankrieken2022analyzing}
+Emile van Krieken, Erman Acar, and Frank van Harmelen.
+\newblock Analyzing differentiable fuzzy logic operators.
+\newblock {\em Artificial Intelligence}, 302:103602, 2022.
+
 \bibitem{vardi2011rise}
 Moshe~Y Vardi.
 \newblock The rise and fall of linear temporal logic.
 \newblock {\em Proceedings of the 2nd International Syposium on Games,
   Automata, Logics, and Formal Verification (11)}, 2011.
+
+\bibitem{winkler2026progmon}
+Sarah Winkler, Toryn Klassen, Sheila McIlraith, and Marco Montali.
+\newblock Progression- vs automata-based anticipatory monitoring of {LTL} over
+  finite traces (extended version).
+\newblock arXiv:2609.32912, 2026.
+
+\bibitem{yang2024nstpp}
+Yang Yang, Chao Yang, Boyang Li, Yinghao Fu, and Shuang Li.
+\newblock Neuro-symbolic temporal point processes.
+\newblock In {\em Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of {\em Proceedings of Machine Learning Research},
+  pages 56665--56680. PMLR, 2024.
 
 \end{thebibliography}

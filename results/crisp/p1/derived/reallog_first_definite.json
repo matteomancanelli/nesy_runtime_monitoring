@@ -1,0 +1,34 @@
+{
+ "model": "bpic2017_loan__i0.75__s0.8",
+ "cases": 31509,
+ "dfa_states": 24,
+ "three_codes_seen": [
+  0,
+  2
+ ],
+ "accepted_at_end": 17174,
+ "definite_before_or_at_end": 14335,
+ "permanently_violated": 14335,
+ "permanently_satisfied": 0,
+ "undecided_at_end": 17174,
+ "undecided_at_end_accepted": 17174,
+ "violated_cases_rejected_at_end": 14335,
+ "rejected_at_end": 14335,
+ "first_definite_prefix_len_violated": {
+  "10": 2.0,
+  "25": 6.0,
+  "50": 12.0,
+  "75": 16.0,
+  "90": 24.0
+ },
+ "first_definite_fraction_of_case_violated": {
+  "10": 0.058823529411764705,
+  "25": 0.11940298507462686,
+  "50": 0.30434782608695654,
+  "75": 0.4797260273972602,
+  "90": 0.6485298485298486
+ },
+ "first_definite_at_last_event_violated": 0,
+ "events_saved_if_stop_at_first_definite": 408068,
+ "events_total": 1202267
+}

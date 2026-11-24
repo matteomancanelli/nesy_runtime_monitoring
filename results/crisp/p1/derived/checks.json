@@ -1,0 +1,5 @@
+{
+ "storage_all_equal_archive": true,
+ "streaming_counts_equal_archive": true,
+ "rq2_delay_spot_vs_mona_reference_agree": "4400/4400"
+}

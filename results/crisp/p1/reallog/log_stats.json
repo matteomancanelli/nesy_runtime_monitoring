@@ -1,0 +1,45 @@
+{
+ "log": "data/winkler_pm/slim/bpic2017_loan.xes.gz",
+ "log_sha256": "ae43ffaf1d776498fb1eef096c4de0e959d9463ba8cce3eed3f0b0f78995a7be",
+ "model": "bpic2017_loan__i0.75__s0.8",
+ "constraints": 478,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8"
+ ],
+ "activity_map": {
+  "A_Accepted": "a0",
+  "A_Complete": "a1",
+  "A_Concept": "a2",
+  "A_Create Application": "a3",
+  "O_Create Offer": "a4",
+  "O_Created": "a5",
+  "O_Sent (mail and online)": "a6",
+  "W_Call after offers": "a7",
+  "W_Complete application": "a8"
+ },
+ "cases": 31509,
+ "events": 1202267,
+ "length": {
+  "min": 10,
+  "p10": 21,
+  "p25": 25,
+  "median": 35,
+  "p75": 47,
+  "p90": 60,
+  "p99": 93,
+  "max": 180,
+  "mean": 38.15630454790695
+ },
+ "events_on_model_activities": 591578,
+ "fraction_on_model": 0.49205209824439994,
+ "unique_projected_cases": 10665,
+ "projection": "one-hot over the 9 model propositions; every other activity -> 'other' (all false)"
+}

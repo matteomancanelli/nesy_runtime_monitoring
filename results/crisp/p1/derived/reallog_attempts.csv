@@ -1,0 +1,7 @@
+task,monitor,mona_timeout_s,status,failure_reason,admitted,admission_s,construction_s,product_states,worker_wall_s,watchdog_peak_tree_rss,superseded,gate
+admission,O,,not_admitted,TypeError: argument of type 'bool' is not iterable,,30.467534572992008,,,32.181031340005575,657469440,superseded: ltlf2dfa 1.0.2 hit its hard-coded 30 s MONA timeout (invoke_mona returned False); not a non-admission. See the mona_timeout_s=1500 row.,null
+admission,B,,not_admitted,TypeError: argument of type 'bool' is not iterable,,31.118359321000753,,,33.5010189129971,701890560,superseded: ltlf2dfa 1.0.2 hit its hard-coded 30 s MONA timeout (invoke_mona returned False); not a non-admission. See the mona_timeout_s=1500 row.,null
+admission,O,1500,cap,ltlf2dfa/MONA reference DFA not built within 1500 s,,1500.575375428,,,1504.429985484,655167488,,null
+admission,B,1500,cap,ltlf2dfa/MONA reference DFA not built within 1500 s,,1501.198542777,,,1504.8037178929999,702189568,,null
+timing,P,,cap,TimeoutError: construction exceeded 900 s,,,,,903.3435058509995,517812224,,null
+timing,O,,cap,memory cap: process tree RSS 2738311168 > 2684354560 B,,,,,4.310360125999978,2738311168,,null

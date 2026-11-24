@@ -29,6 +29,11 @@
 
 \newcommand{\Math}[1]{\ensuremath{#1}}
 
+% --- Writer markers. \provisional{source}{text}: text backed only by an
+% unmerged report or proof sketch; rendered red, source in the margin.
+% Remove the macro body (keep #2) once the source is merged into EVIDENCE.md.
+\newcommand{\provisional}[2]{\textcolor{red}{#2}\marginpar{\raggedright\tiny\textcolor{red}{prov.: #1}}}
+
 \newcommand{\modesf}[1]{{\Math{\mathsf{#1}}}}
 \newcommand{\modecal}[1]{{\Math{\mathcal{#1}}}}
 \newcommand{\modeit}[1]{{\Math{\mathit{#1}}}}

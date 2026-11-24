@@ -616,3 +616,269 @@ for either variant.
    the appendix or comments rather than deleting it.
 3. Add the bib entries in §1 after checking each against papers/ or the
    official page.
+
+---
+
+## 5. Work block 2026-11-23 · Related Work (Section 3)
+
+Author instructions:
+- keep the ICML option open;
+- write as if this were the final version;
+- read the original papers, not summaries;
+- delete the empty background subsection;
+- turn Section 3 (DeepDFA) into Related Work.
+
+`git diff -- overleaf/` was clean before I started.
+
+### Changes in `overleaf/`
+
+- **New `3_related_work.tex`**, about 1,190 words. Rendered, that is two
+  single-column pages, roughly one IJCAI page. Its four subsections:
+  1. runtime verification of LTLf;
+  2. neural and NeSy temporal reasoning;
+  3. fuzzy scores and probabilities;
+  4. learning temporal specifications.
+- **`main.tex`** now inputs `3_related_work` instead of `3_deepdfa`.
+  `3_deepdfa.tex` is **kept untouched** on disk, because its soft-observation
+  derivation (Bernoulli law, M(p_t)) is the material for the future
+  soft-input section.
+- **`2_background.tex`**: removed the empty "NeSy Monitoring" subsection.
+  It compiled as 2.4, not 2.3. I took "the empty one" to be what you
+  meant, and "Symbolic Monitoring" (2.3) is unchanged.
+- **`4_rulerunner.tex:406`**: one reference retargeted, `sec:deepdfa` →
+  `sec:rw-nesy`. The text is unchanged.
+- **`7_conclusion.tex`**: added `\label{sec:conclusion}`. This also fixes the
+  old broken reference in 5_crisp.
+- **`preamble.tex`**: `\provisional{source}{text}` (red text, source in the
+  margin).
+- **`citations.bib`**: 13 new entries, each checked against the paper or the
+  publisher page (list below).
+- **Build check** (scratch copy, latexmk): it compiles, and every citation
+  resolves. The undefined references left are the old ones:
+  - `sec:q3-capabilities` (×2);
+  - `sec:experiments`;
+  - `sec:deepdfa-alphabet`;
+  - `fig:rulerunner-cpu-costs`.
+
+### Provisional text in the section
+
+- Section 3.3, the T3 statement and the sentence after it (marked, with
+  sources "WS-B report; T3 proof sketch" and "T3"). Remove the markers
+  once R5 lands and the author merges WS-B.
+- Every other claim about *our* work in the section rests on [E]:
+  - T1 and T2 (`docs/theory/root_factorization.md`);
+  - NeSyA parity and its narrower scope (EVIDENCE C4);
+  - the defect (C1).
+
+### Sources read (originals)
+
+**From `papers/`:**
+- NeSyA;
+- T-ILR;
+- ∂LTLf (the full method, RQ2/RQ3, Appendix A on baselines, threats);
+- Winkler et al. (method, evaluation, discussion);
+- DeepDFA (ECAI 2024) and DeepDFA (arXiv 2602.03486);
+- Mezini et al.;
+- De Santis et al.;
+- LTLZinc and Lorello et al. (IJCAI-25);
+- Marconato et al.;
+- Bolt;
+- NS-TPP;
+- the RuleRunner PDFs (IJCNN 2014, IJCNN 2015, forward chaining);
+- Finkbeiner–Kuhtz.
+
+**Downloaded open-access originals** (now in the session scratchpad; file
+into `papers/` if you want them kept):
+- Maggi et al. RV 2011 (vdaalst.com p677);
+- Maggi et al. colored automata (p646);
+- Bauer & Falcone (arXiv 1111.5133);
+- Bauer, Leucker & Schallhart TOSEM;
+- Lydia (ICAPS OJS);
+- Spot MTDFA (arXiv 2507.02491);
+- Umili et al. KR 2023 (KR proceedings);
+- van Krieken et al. (arXiv 2002.06100);
+- Gatterbauer & Suciu (arXiv 1409.6052);
+- Donadello et al. fuzzy logs (arXiv 2406.12078).
+
+**Cited but not re-read:** MONA and ltlf2dfa (tool citations only, with no
+content claims) and Bacchus & Kabanza (named as the origin of progression,
+as Winkler et al. and Bauer & Falcone name it).
+
+### Findings while reading that matter beyond this section
+
+1. **Prior art for T3 (⇐).** van Krieken et al. (AIJ 2022, Prop. 19 and
+   App. E):
+   - product fuzzy logic equals the semantic-loss probability when every
+     ground atom occurs once;
+   - otherwise it is one iteration of loopy belief propagation.
+
+   That is our sufficiency direction in the propositional case. T3's
+   novelty is limited to three things:
+   - the length-dependent temporal unrolling of ∂LTLf;
+   - the constant folding;
+   - the converse (the two differ almost everywhere).
+
+   Gatterbauer & Suciu's dissociation is the bound-theoretic counterpart.
+   **R5 must cite both and state novelty this way.** The related-work
+   text already does.
+2. **∂LTLf presents the product semantics as "akin to probabilistic
+   information",** with ⊗ and ⊕ "behaving as the probability of
+   intersection and union of independent events" (§4.1). T3 answers that
+   sentence directly. Cite it neutrally.
+3. **The FuzzyA in ∂LTLf** is the LTLZinc variant. It differs from the
+   original in state normalisation and loss, and the authors report that
+   this variant is better (App. A.1). Their NeSyA is a re-implementation
+   that compiles the guards to d-DNNF (App. A.2). The related-work text says
+   "its own re-implementation of NeSyA". Our earlier code-reading note
+   (WS-B) concerns a *different* in-repo baseline. Do not conflate them.
+4. **Winkler et al. state that progression can report per-conjunct states**
+   (citing Bauer & Falcone), and they see cross-trace caching as "a lazy
+   construction of a DFA". Both support positioning our root network as
+   complementary rather than new in kind.
+5. **Bibliography discrepancy (not fixed; coauthor entry).**
+   `papers/RuleRunner.pdf` is the HCVS 2014 workshop version
+   (EPTCS 169, pp. 68–81). `perotti2015runtime` cites the RV 2015 LNCS
+   version, which per the web search is a later version of the same paper.
+   Keep the RV 2015 entry if that is the version you intend.
+
+### Length plan
+
+At about one IJCAI page the section is over the ~0.5-page budget of the 2a
+outline. If we go to IJCAI, cut in this order:
+1. the LTLZinc and LTN-PPM sentences;
+2. the Finkbeiner–Kuhtz sentence (it moves to §4.1, where it is already a
+   footnote);
+3. the learning subsection, reduced to one sentence (D2);
+4. merge "Neural monitors" into the opening of 3.2.
+
+The ICML version can keep it all and grow 3.4 if D2 goes that way.
+
+---
+
+## 6. Work block 2026-11-23 · Sections 2 and 4 (check and terminology)
+
+`git diff -- overleaf/` before the block showed only this session's own
+earlier changes.
+
+### Related Work follow-ups
+
+- Dropped the "(NeSy)" abbreviation; "neuro-symbolic" is now spelled out
+  (NeSyA stays, as a system name).
+- Dropped the ProgMon counts in favour of a qualitative sentence.
+
+### Terminology aligned with the originals
+
+The terms were checked in Bauer–Leucker–Schallhart (TOSEM), Maggi et al.
+(RV 2011), Winkler et al., Lydia and Spot.
+
+- **Verdict values.** The paper now uses the RV-LTL vocabulary of Maggi et
+  al. and Winkler et al.: *permanently satisfied/violated* and *currently
+  satisfied/violated*. "Stop-now" in our internal notes = the *current
+  value* in the paper.
+- **The tokens SATISFY / VIOLATE / UNDECIDED are kept** (used throughout
+  §4–§5 and the appendix). They are tied to LTL₃'s three values and to
+  RV-LTL.
+- **States.** "Trap" and "accepting sink" are replaced by *permanently
+  accepting* and *permanently rejecting*, both defined by reachability:
+  - In LTL₃ (TOSEM §), a "trap" is any absorbing monitor state: a good, bad
+    or "ugly" trap.
+  - Lydia writes "sink state" and "sink accepting state".
+  - So neither old term matched our reachability definitions.
+  - In a minimal DFA each class collapses to one accepting or rejecting sink.
+    The text says so.
+- **Timing.** *Anticipatory* (Winkler et al.) is defined in §2.3. "Exact
+  online" is kept as the paper's name for "same three-valued output as the
+  DFA monitor after every prefix", which is the same as anticipatory.
+  Tables and §5 use "exact online" unchanged.
+- **Weak next.** `W` → `X_w` everywhere (§2, §4, app_proofs), as in
+  Winkler et al. and ∂LTLf. In LTL, `W` usually denotes weak until.
+
+### Section 2 edits
+
+- §2.1:
+  - "As detailed in Section …" (grammar);
+  - X_w.
+- §2.2:
+  - one sentence on RV-LTL (cited to Maggi et al. and Winkler et al.);
+  - the TODO is reduced to "RLTL, TRLTL".
+- §2.3:
+  - verdict paragraph rewritten (RV-LTL values, permanently
+    accepting/rejecting states, prefix soundness, anticipatory, exact online);
+  - "neural constructions" replaces "neuro-symbolic paradigms".
+
+### Section 4 edits
+
+- §4.1:
+  - broken `sec:experiments` → `sec:crisp`;
+  - "terminal state" → "accepting state";
+  - the conflation paragraph now names the defect as instance alignment
+    (claim discipline), and the state-collision argument is unchanged.
+- Certifier: the new state terms.
+- §4.2:
+  - opening tightened (same content);
+  - **the exact-online head is defined again** in live text, condensed from
+    the commented block, which stays in the file. Theorem 3 had referred to
+    an undefined object.
+- §4.3:
+  - grammar of the residual-verdict sentence fixed;
+  - the evaluation phase is tied to the current value;
+  - the early-verdict step gets the alphabet qualifier: exact when root sets
+    are explored over the trace alphabet; sound but possibly late when
+    explored over 2^P and run on single-event traces. This follows from
+    `docs/theory/root_factorization.md` ("The alphabet must agree").
+- app_proofs: the new state terms in the Theorem 3 proof.
+
+### Build
+
+- It compiles.
+- Undefined references remaining (all pre-existing, in §1 and §5):
+  - `sec:q3-capabilities` (×2);
+  - `sec:deepdfa-alphabet`;
+  - `fig:rulerunner-cpu-costs`.
+
+---
+
+## 7. Work block 2026-11-23 · §4.4, "anticipatory", §2.2 TODO
+
+**§4.4 Root Factorization** (end of `4_rulerunner.tex`, label
+`sec:rulerunner-factorization`):
+- setting (deployment alphabet Σ, root-local emissions);
+- **Proposition 1** (T1: residual invariant, current value, size bound);
+- the size discussion:
+  - guard factor;
+  - padded storage Θ(n²) on F a₁∧…∧F aₙ;
+  - n responses: 2ⁿ DFA states against 2n roots;
+  - F(a∧X^k b): 2^k roots;
+  - not specific to neural networks;
+- **Proposition 2** (T2: permanent satisfaction exact, violation sound but
+  incomplete), with the X⊤∧X_w⊥ witness and a Declare conflict:
+  - response(a,b) ∧ not-succession(c,b) after ⟨c,a⟩, derived by hand
+    (Fb and G¬b both active);
+  - alphabet dependence of the labels.
+
+The proofs of both propositions are appended to `app_proofs.tex`, condensed
+from `docs/theory/root_factorization.md`. Everything here is [E]: the
+counting claims are mathematical, and no measured numbers are used. The
+Related Work reference now points to §4.4.
+
+**"Exact online" → "anticipatory".** Live text in
+§1, §2.3, §4.2 (paragraph title "Anticipatory Extrapolation"), §4.3, §5
+(capability-table column "Anticipatory", footnote, delay text, cost caption,
+streaming paragraph "Anticipation in streaming execution") and `tables.tex`.
+Commented-out blocks are untouched.
+
+**§2.2.**
+- One sentence on RLTL (Leucker & Sánchez, ICTAC 2007; read from the TUM
+  copy; new bib entry `leucker2007rltl`).
+- The TODO is reduced to TRLTL, which still needs to be identified (see the
+  open question below).
+
+**Build.** It compiles. Undefined references are only the pre-existing ones
+in §1 and §5.
+
+**Open question: TRLTL.** The only exact match in the literature is TrLTL
+(Adsul & Sohoni, ICALP 2002), a logic for Mazurkiewicz traces of distributed
+systems, unrelated to finite-trace monitoring. Plausible intended targets:
+- TLTL, Bauer et al.'s timed LTL (in the TOSEM paper already cited);
+- "truncated LTL" (Li et al.), used for RL rewards;
+- the truncated-path semantics of Eisner et al., already cited as LTL∓.

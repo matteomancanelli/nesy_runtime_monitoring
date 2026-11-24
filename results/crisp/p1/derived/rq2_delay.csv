@@ -1,0 +1,5 @@
+formula_id,H,L,traces,delayed_pct,max_lag,archived_delayed_pct,archived_max_lag
+eventual_next_alias,1,4,256,0.0,0,0.0,0
+next_offset_alias,2,4,16,50.0,1,50.0,1
+globally_next_alias,1,5,32,100.0,5,100.0,5
+until_next_alias,1,4,4096,39.208984375,1,39.208984375,1

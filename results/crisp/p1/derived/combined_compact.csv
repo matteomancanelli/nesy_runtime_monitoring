@@ -1,0 +1,81 @@
+k,monitor,b,K,workers_ok,measured_total_s,lo,hi,spot_only_total_s,construction_s,status,reason
+12,B,1,1,5,0.05894720699870959,0.0576739149983041,0.059837729000719264,,0.05017559800762683,"[""ok""]",
+12,B,1,10,5,0.13078993000090122,0.12333613701048307,0.13556976299150847,,0.05124148400500417,"[""ok""]",
+12,B,1,100,5,0.7929261809913442,0.772380565002095,0.814126295997994,,0.04930223198607564,"[""ok""]",
+12,B,1,1000,5,7.532940344011877,7.373440619005123,7.573170698015019,,0.04886890499619767,"[""ok""]",
+12,B,128,1,5,0.05921728600515053,0.057610585005022585,0.061144550010794774,,0.04939696899964474,"[""ok""]",
+12,B,128,10,5,0.06456638799863867,0.06134573798044585,0.06815103397821076,,0.05072498501976952,"[""ok""]",
+12,B,128,100,5,0.10485934800817631,0.10417030300595798,0.10937544802436605,,0.050673721998464316,"[""ok""]",
+12,B,128,1000,5,0.5953732409980148,0.5883191140019335,0.6082241749973036,,0.05084037099732086,"[""ok""]",
+12,B+,1,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,1,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,1,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,1,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,128,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,128,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,128,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,B+,128,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+12,DFA,1,1,5,0.07379283200134523,0.07291126600466669,0.0767011700081639,0.02348496500053443,0.0737530960177537,"[""ok""]",
+12,DFA,1,10,5,0.07448239700170234,0.07295244198758155,0.07765358599135652,0.024174530000891536,0.07440116399084218,"[""ok""]",
+12,DFA,1,100,5,0.07851010700687766,0.07717130199307576,0.09034679000615142,0.02820224000606686,0.07806373102357611,"[""ok""]",
+12,DFA,1,1000,5,0.07990960101597011,0.0762952109798789,0.08904631901532412,0.02960173401515931,0.07677320300717838,"[""ok""]",
+12,DFA,128,1,5,0.07440514498739503,0.0742458250024356,0.07658948699827306,0.02409727798658423,0.07437411198043264,"[""ok""]",
+12,DFA,128,10,5,0.08001103901187889,0.07354019198101014,0.0882613260182552,0.02970317201106809,0.07994825200876221,"[""ok""]",
+12,DFA,128,100,5,0.07756343099754304,0.07347246501012705,0.08037689901539125,0.027255563996732235,0.07743613299680874,"[""ok""]",
+12,DFA,128,1000,5,0.0753974340041168,0.07395104999886826,0.07652028900338337,0.025089567003306,0.07433615499758162,"[""ok""]",
+12,DeepDFA,1,1,5,257.6437244449917,255.66868385398993,261.45836570998654,,253.10921164500178,"[""ok""]",
+12,DeepDFA,1,10,5,301.4927004420024,297.90651841901126,305.27229293598793,,255.64467784401495,"[""ok""]",
+12,DeepDFA,1,100,5,735.4271365299937,709.5768804120016,792.3470583310118,,272.6111560749996,"[""ok""]",
+12,DeepDFA,1,1000,0,nan,nan,nan,,,"[""not_run""]",not run: estimated C+K*T = 4522 s exceeds 80% of the 1800 s cap
+12,DeepDFA,128,1,0,nan,nan,nan,,,"[""not_run""]",not run: batch 128 capped in the timing grid
+12,DeepDFA,128,10,0,nan,nan,nan,,,"[""not_run""]",not run: batch 128 capped in the timing grid
+12,DeepDFA,128,100,0,nan,nan,nan,,,"[""not_run""]",not run: batch 128 capped in the timing grid
+12,DeepDFA,128,1000,0,nan,nan,nan,,,"[""not_run""]",not run: batch 128 capped in the timing grid
+12,P,1,1,1,445.6475010880022,445.6475010880022,445.6475010880022,,445.0667924320005,"[""not_run"", ""ok""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,1,10,0,nan,nan,nan,,,"[""not_run""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,1,100,0,nan,nan,nan,,,"[""not_run""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,1,1000,1,1058.6379641070016,1058.6379641070016,1058.6379641070016,,450.500380382,"[""not_run"", ""ok""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,128,1,1,431.4204221969994,431.4204221969994,431.4204221969994,,430.7850802069988,"[""not_run"", ""ok""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,128,10,0,nan,nan,nan,,,"[""not_run""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,128,100,0,nan,nan,nan,,,"[""not_run""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+12,P,128,1000,1,519.441893105999,519.441893105999,519.441893105999,,441.1780869139984,"[""not_run"", ""ok""]","not run: cut by dashboard audit 2026-11-23 (author approved); P block at k=12 reduced to rep 0 and K in {1, 1000} (each run rebuilds P, about 450 s)"
+20,B,1,1,5,0.07039440498920158,0.06721119297435507,0.08228621000307612,,0.05594556298456155,"[""ok""]",
+20,B,1,10,5,0.17511403901153244,0.162293639004929,0.18035539099946618,,0.05416220199549571,"[""ok""]",
+20,B,1,100,5,1.2053535559971351,1.1977435360022355,1.2291308320127428,,0.05496350102475844,"[""ok""]",
+20,B,1,1000,5,11.46921928197844,11.435975017986493,11.609826791012892,,0.05440687300870195,"[""ok""]",
+20,B,128,1,5,0.0656285029835999,0.06540949898771942,0.06766800599871203,,0.05335952798486687,"[""ok""]",
+20,B,128,10,5,0.0703540570102632,0.06900360298459418,0.07327734099817462,,0.053292583994334564,"[""ok""]",
+20,B,128,100,5,0.12192857600166462,0.11961555798188783,0.12473362998571247,,0.055733029992552474,"[""ok""]",
+20,B,128,1000,5,0.701383067003917,0.6636895840056241,0.7176788060169201,,0.05448865899234079,"[""ok""]",
+20,B+,1,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,1,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,1,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,1,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,128,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,128,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,128,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,B+,128,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DFA,1,1,5,34.155903716018656,33.07348109601298,36.10831275000237,12.162075440020999,34.15582834900124,"[""ok""]",
+20,DFA,1,10,5,33.66383854401647,33.500398895994294,34.00947850101511,11.670010268018814,33.663632039009826,"[""ok""]",
+20,DFA,1,100,5,33.31985691701993,32.96323673601728,33.494750119018136,11.326028641022276,33.318796448002104,"[""ok""]",
+20,DFA,1,1000,5,33.3913261879934,32.839501873997506,33.72779703600099,11.397497911995742,33.38345438800752,"[""ok""]",
+20,DFA,128,1,5,32.77715840601013,32.644510819984134,33.34622684400529,10.783330130012473,32.77707754299627,"[""ok""]",
+20,DFA,128,10,5,32.88125259699882,32.789698104024865,33.097708543995395,10.887424321001163,32.88110297700041,"[""ok""]",
+20,DFA,128,100,5,32.803626238019206,32.56963463299326,33.50927173800301,10.809797962021548,32.80289836900192,"[""ok""]",
+20,DFA,128,1000,5,32.71326264599338,32.567637018015375,33.26823964199866,10.719434369995724,32.70762356600608,"[""ok""]",
+20,DeepDFA,1,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,1,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,1,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,1,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,128,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,128,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,128,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,DeepDFA,128,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,1,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,1,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,1,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,1,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,128,1,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,128,10,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,128,100,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid
+20,P,128,1000,0,nan,nan,nan,,,"[""not_run""]",not run: monitor did not build in the timing grid

@@ -1,0 +1,20 @@
+template,constraints,O_admitted,O_admitted_agree,B_admitted,B_admitted_agree,B+_admitted,B+_admitted_agree,P_admitted,P_admitted_agree,O_not_admitted_disagree_on_log,O_not_admitted_cases_wrong_max,O_not_admitted_cases_wrong_median
+Choice,72,72,72,72,72,72,72,72,72,0,0,0
+Responded Existence,72,72,72,72,72,72,72,72,72,0,0,0
+Not Chain Precedence,60,0,0,60,60,60,60,60,60,39,31509,16819.0
+Not Chain Response,60,0,0,60,60,60,60,60,60,39,31509,16819.0
+Precedence,36,36,36,36,36,36,36,36,36,0,0,0
+Response,36,0,0,0,0,0,0,36,36,35,6029,147.0
+Not Precedence,29,29,29,29,29,29,29,29,29,0,0,0
+Not Response,29,29,29,29,29,29,29,29,29,0,0,0
+Alternate Response,28,0,0,0,0,0,0,28,28,28,31509,31050.0
+Alternate Precedence,19,0,0,0,0,0,0,19,19,19,31509,31362.0
+Existence1,9,9,9,9,9,9,9,9,9,0,0,0
+Absence3,7,0,0,0,0,0,0,7,7,6,31509,29528.0
+Absence2,4,0,0,0,0,0,0,4,4,3,31509,31435.5
+Chain Precedence,4,0,0,4,4,4,4,4,4,4,31509,29741.0
+Chain Response,4,0,0,4,4,4,4,4,4,4,31509,30181.0
+Exactly1,4,0,0,0,0,0,0,4,4,3,31509,31435.5
+Existence2,2,0,0,0,0,0,0,2,2,2,0,0.0
+Existence3,2,0,0,0,0,0,0,2,2,2,1863,931.5
+Init,1,1,1,1,1,1,1,1,1,0,0,0
