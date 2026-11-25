@@ -1,0 +1,58 @@
+{
+ "pilot": {
+  "frozen_runs": 41,
+  "replayed": 41,
+  "not_replayed": [],
+  "nonempty_language": 41,
+  "prefixes": 92177,
+  "prefixes_nonempty": 92177,
+  "accepted_prefixes": 22662,
+  "stopnow_mismatch": 0,
+  "final_mismatch": 0,
+  "models_with_mismatch": [],
+  "length_mismatch": 0,
+  "bits_files_equal": true
+ },
+ "pm_i0.75__s0.8": {
+  "frozen_runs": 20,
+  "replayed": 20,
+  "not_replayed": [],
+  "nonempty_language": 20,
+  "prefixes": 55414,
+  "prefixes_nonempty": 55414,
+  "accepted_prefixes": 12524,
+  "stopnow_mismatch": 0,
+  "final_mismatch": 0,
+  "models_with_mismatch": [],
+  "length_mismatch": 0,
+  "bits_files_equal": true
+ },
+ "pm_i0.75__s0.8__G": {
+  "frozen_runs": 15,
+  "replayed": 15,
+  "not_replayed": [],
+  "nonempty_language": 2,
+  "prefixes": 31135,
+  "prefixes_nonempty": 668,
+  "accepted_prefixes": 263,
+  "stopnow_mismatch": 0,
+  "final_mismatch": 0,
+  "models_with_mismatch": [],
+  "length_mismatch": 0,
+  "bits_files_equal": true
+ },
+ "pm_i0.9__s0.8": {
+  "frozen_runs": 20,
+  "replayed": 20,
+  "not_replayed": [],
+  "nonempty_language": 20,
+  "prefixes": 55414,
+  "prefixes_nonempty": 55414,
+  "accepted_prefixes": 21921,
+  "stopnow_mismatch": 0,
+  "final_mismatch": 0,
+  "models_with_mismatch": [],
+  "length_mismatch": 0,
+  "bits_files_equal": true
+ }
+}

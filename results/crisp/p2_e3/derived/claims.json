@@ -1,0 +1,1044 @@
+{
+ "rootfix_superseded": [
+  {
+   "family": "resp",
+   "size": 12,
+   "rep": 0,
+   "status": "cap",
+   "reason": "memory cap: process tree RSS 2687815680 > 2684354560 B"
+  },
+  {
+   "family": "resp",
+   "size": 14,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 16,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 18,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 20,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 22,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 24,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 26,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 28,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 30,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 32,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  }
+ ],
+ "families": {
+  "delayG": {
+   "family": "G(a \u2192 X^k b)",
+   "spot_wall": {
+    "size": 22,
+    "reason": "Spot failed under the 2.5 GB address-space cap (rc=2): /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltlf2dfa: std::bad_alloc\nCommand exited with non-zero status 2\nTIME 2524068 21.93 2",
+    "maxrss_MiB": 2464.91015625,
+    "spot_s": 21.93
+   },
+   "last_size_spot_builds": 21,
+   "at_last_spot_size": {
+    "spot_states": 2097152.0,
+    "spot_s": 23.67,
+    "spot_maxrss_MiB": 1686.234375,
+    "dfa_states": 2097154,
+    "letters": 4,
+    "table_bytes": 39845926,
+    "table_rss_growth_MiB": 88.2421875,
+    "DFA_status": "ok",
+    "DFA_rss_growth_MiB": 570.18359375,
+    "DFA_C_s": 84.67905331299971,
+    "DFA_spot_only_s": 24.21603288999995,
+    "DFA_reason": ""
+   },
+   "largest_built": {
+    "DFA": 21,
+    "root": 24,
+    "B": 24,
+    "DeepDFA": 10,
+    "P": 11
+   },
+   "first_failure": {
+    "DFA": null,
+    "root": null,
+    "B": null,
+    "DeepDFA": 11,
+    "P": 12
+   },
+   "first_failure_reason": {
+    "DeepDFA": "memory cap: process tree RSS 2685763584 > 2684354560 B",
+    "P": "TimeoutError: construction exceeded 900 s"
+   },
+   "root_past_wall": [
+    {
+     "size": 22,
+     "roots": 25,
+     "storage_B": 28444.0,
+     "C_s": 0.03710362699985126,
+     "gate_ok": true,
+     "gate_prefixes": 42884
+    },
+    {
+     "size": 23,
+     "roots": 26,
+     "storage_B": 30612.0,
+     "C_s": 0.039514536999377015,
+     "gate_ok": true,
+     "gate_prefixes": 42884
+    },
+    {
+     "size": 24,
+     "roots": 27,
+     "storage_B": 32860.0,
+     "C_s": 0.04064817100061191,
+     "gate_ok": true,
+     "gate_prefixes": 42884
+    }
+   ],
+   "all_built_gates_ok": true,
+   "runner_capped_while_spot_ok": []
+  },
+  "resp": {
+   "family": "n disjoint responses",
+   "spot_wall": {
+    "size": 12,
+    "reason": "Spot failed under the 2.5 GB address-space cap (rc=0): BDD error: Out of memory\nCommand terminated by signal 6\nTIME 2495192 160.68 0",
+    "maxrss_MiB": 2436.7109375,
+    "spot_s": 160.68
+   },
+   "last_size_spot_builds": 10,
+   "at_last_spot_size": {
+    "spot_states": 1024.0,
+    "spot_s": 35.37,
+    "spot_maxrss_MiB": 971.0234375,
+    "dfa_states": 1025,
+    "letters": 21,
+    "table_bytes": 89175,
+    "table_rss_growth_MiB": 543.74609375,
+    "DFA_status": "ok",
+    "DFA_rss_growth_MiB": 543.0703125,
+    "DFA_C_s": 309.63633529899926,
+    "DFA_spot_only_s": 31.814159481999013,
+    "DFA_reason": ""
+   },
+   "largest_built": {
+    "DFA": 10,
+    "root": 32,
+    "B": null,
+    "DeepDFA": 10,
+    "P": 4
+   },
+   "first_failure": {
+    "DFA": null,
+    "root": null,
+    "B": null,
+    "DeepDFA": null,
+    "P": 6
+   },
+   "first_failure_reason": {
+    "P": "TimeoutError: construction exceeded 900 s"
+   },
+   "root_past_wall": [
+    {
+     "size": 12,
+     "roots": 24,
+     "storage_B": 88080.0,
+     "C_s": 0.20062278299883474,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 14,
+     "roots": 28,
+     "storage_B": 119784.0,
+     "C_s": 0.22235788899706677,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 16,
+     "roots": 32,
+     "storage_B": 156352.0,
+     "C_s": 0.24707864900119603,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 18,
+     "roots": 36,
+     "storage_B": 197784.0,
+     "C_s": 0.27205261600465747,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 20,
+     "roots": 40,
+     "storage_B": 244080.0,
+     "C_s": 0.30199133600399364,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 22,
+     "roots": 44,
+     "storage_B": 295240.0,
+     "C_s": 0.33485303899942664,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 24,
+     "roots": 48,
+     "storage_B": 351264.0,
+     "C_s": 0.3650617829989642,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 26,
+     "roots": 52,
+     "storage_B": 412152.0,
+     "C_s": 0.4319572230015183,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 28,
+     "roots": 56,
+     "storage_B": 477904.0,
+     "C_s": 0.48343401099555194,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 30,
+     "roots": 60,
+     "storage_B": 548520.0,
+     "C_s": 0.4906770800007507,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 32,
+     "roots": 64,
+     "storage_B": 624000.0,
+     "C_s": 0.5173532929984503,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    }
+   ],
+   "all_built_gates_ok": true,
+   "runner_capped_while_spot_ok": []
+  },
+  "delayF": {
+   "family": "F(a \u2227 X^k b)",
+   "spot_wall": {
+    "size": 22,
+    "reason": "Spot failed under the 2.5 GB address-space cap (rc=2): /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltlf2dfa: std::bad_alloc\nCommand exited with non-zero status 2\nTIME 2523744 19.54 2",
+    "maxrss_MiB": 2464.59375,
+    "spot_s": 19.54
+   },
+   "last_size_spot_builds": 21,
+   "at_last_spot_size": {
+    "spot_states": 2097153.0,
+    "spot_s": 25.76,
+    "spot_maxrss_MiB": 1734.25390625,
+    "dfa_states": 2097153,
+    "letters": 4,
+    "table_bytes": 39845907,
+    "table_rss_growth_MiB": 163.55078125,
+    "DFA_status": "ok",
+    "DFA_rss_growth_MiB": 604.0390625,
+    "DFA_C_s": 75.52084431999901,
+    "DFA_spot_only_s": 26.34384738600056,
+    "DFA_reason": ""
+   },
+   "largest_built": {
+    "DFA": 21,
+    "root": 11,
+    "B": 24,
+    "DeepDFA": 12,
+    "P": 13
+   },
+   "first_failure": {
+    "DFA": null,
+    "root": 12,
+    "B": null,
+    "DeepDFA": 13,
+    "P": 14
+   },
+   "first_failure_reason": {
+    "root": "timeout: 1800 s",
+    "DeepDFA": "TimeoutError: construction exceeded 900 s",
+    "P": "TimeoutError: construction exceeded 900 s"
+   },
+   "root_past_wall": [],
+   "all_built_gates_ok": true,
+   "runner_capped_while_spot_ok": []
+  }
+ },
+ "caps": "2.5 GB per worker (Spot: RLIMIT_AS 2.5 GB address space; Python workers: process-tree RSS watchdog 2.5 GB), 900 s per construction, 7.6 GB host; Winkler et al. used 32 GB",
+ "B_admission": [
+  {
+   "family": "delayG",
+   "size": 1,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.08257916499997009,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 2,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06230332899986024,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 3,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.07482987799994589,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 4,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.09820042999990619,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 5,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06250793399976828,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 6,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06574141500004771,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 7,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.05627372400022068,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 8,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06534776399985276,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 9,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06671051699959207,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 10,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.05878565900002286,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 11,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.0602885299999798,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 12,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.0625959359999797,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 13,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06304976799992801,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 14,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.059405308999885165,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 15,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06535196000004362,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 16,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.058720481999898766,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 17,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06230180099964855,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 18,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.05835997000031057,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 19,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.0640846840001359,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06032398000024841,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06074340600025607,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 22,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06280769300019529,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 23,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.060942259000057675,
+   "status": "ok"
+  },
+  {
+   "family": "delayG",
+   "size": 24,
+   "rep": 0,
+   "admitted": true,
+   "skeleton": "G (rr_bounded_event_0)",
+   "admission_s": 0.06348485099988466,
+   "status": "ok"
+  },
+  {
+   "family": "resp",
+   "size": 1,
+   "rep": 0,
+   "admitted": false,
+   "skeleton": "G ((a0 -> F (b0)))",
+   "admission_s": 0.11181953300001624,
+   "status": "ok"
+  },
+  {
+   "family": "resp",
+   "size": 2,
+   "rep": 0,
+   "admitted": false,
+   "skeleton": "(G ((a0 -> F (b0))) & G ((a1 -> F (b1))))",
+   "admission_s": 0.12628262699990955,
+   "status": "ok"
+  },
+  {
+   "family": "resp",
+   "size": 3,
+   "rep": 0,
+   "admitted": false,
+   "skeleton": "((G ((a0 -> F (b0))) & G ((a1 -> F (b1)))) & G ((a2 -> F (b2))))",
+   "admission_s": 0.5029362640002546,
+   "status": "ok"
+  }
+ ],
+ "combined_cheapest": [
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 1,
+   "K": 1,
+   "cheapest": "B",
+   "total_s": 0.06951740799922845,
+   "others": {
+    "DFA": 35.87099972999931,
+    "root": 0.0857796230011445
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 1,
+   "K": 10,
+   "cheapest": "B",
+   "total_s": 0.17467360000227927,
+   "others": {
+    "DFA": 35.351060064000194,
+    "root": 0.5557336489982845
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 1,
+   "K": 100,
+   "cheapest": "B",
+   "total_s": 1.1972709809997468,
+   "others": {
+    "DFA": 34.98911562399735,
+    "root": 5.087936408999667
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 1,
+   "K": 1000,
+   "cheapest": "B",
+   "total_s": 11.533518963999086,
+   "others": {
+    "DFA": 35.212972868997895,
+    "root": 52.474887330001366
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 128,
+   "K": 1,
+   "cheapest": "B",
+   "total_s": 0.06553011200230685,
+   "others": {
+    "DFA": 35.04081342400241,
+    "root": 0.08597582500078715
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 128,
+   "K": 10,
+   "cheapest": "B",
+   "total_s": 0.0704151380014082,
+   "others": {
+    "DFA": 34.842236745000264,
+    "root": 0.0874687969990191
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 128,
+   "K": 100,
+   "cheapest": "root",
+   "total_s": 0.09643501699974877,
+   "others": {
+    "B": 0.1170603509999637,
+    "DFA": 38.142652411999734
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 20,
+   "b": 128,
+   "K": 1000,
+   "cheapest": "root",
+   "total_s": 0.5422858019992418,
+   "others": {
+    "B": 0.6641770739988715,
+    "DFA": 36.74210520999986
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 1,
+   "K": 1,
+   "cheapest": "B",
+   "total_s": 0.06993157100077951,
+   "others": {
+    "DFA": 80.9395232349998,
+    "root": 0.08862974599833251
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 1,
+   "K": 10,
+   "cheapest": "B",
+   "total_s": 0.17837203399903956,
+   "others": {
+    "DFA": 81.71393252499911,
+    "root": 0.564391757001431
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 1,
+   "K": 100,
+   "cheapest": "B",
+   "total_s": 1.2894092770002317,
+   "others": {
+    "DFA": 82.06641177900019,
+    "root": 5.46378497400292
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 1,
+   "K": 1000,
+   "cheapest": "B",
+   "total_s": 12.065543560998776,
+   "others": {
+    "DFA": 83.74042195799848,
+    "root": 53.32657825299975
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 128,
+   "K": 1,
+   "cheapest": "B",
+   "total_s": 0.06891494600131409,
+   "others": {
+    "DFA": 83.15023537700108,
+    "root": 0.09042523800235358
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 128,
+   "K": 10,
+   "cheapest": "B",
+   "total_s": 0.0733851129989489,
+   "others": {
+    "DFA": 81.6554135869992,
+    "root": 0.09189334899929236
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 128,
+   "K": 100,
+   "cheapest": "root",
+   "total_s": 0.09863086599943927,
+   "others": {
+    "B": 0.12065365700254915,
+    "DFA": 82.22172218899868
+   }
+  },
+  {
+   "family": "delayG",
+   "size": 21,
+   "b": 128,
+   "K": 1000,
+   "cheapest": "root",
+   "total_s": 0.5639691509968543,
+   "others": {
+    "B": 0.7055866919981781,
+    "DFA": 81.77220747400133
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 1,
+   "K": 1,
+   "cheapest": "root",
+   "total_s": 0.17129786899749888,
+   "others": {
+    "DFA": 10.685206752998056,
+    "DeepDFA": 14.889858312002616
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 1,
+   "K": 10,
+   "cheapest": "root",
+   "total_s": 0.6627380819991231,
+   "others": {
+    "DFA": 10.715333563995955,
+    "DeepDFA": 15.314565269000013
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 1,
+   "K": 100,
+   "cheapest": "root",
+   "total_s": 5.487173769004585,
+   "others": {
+    "DFA": 10.75054075600201,
+    "DeepDFA": 19.38976750900474
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 1,
+   "K": 1000,
+   "cheapest": "DFA",
+   "total_s": 10.71280544399633,
+   "others": {
+    "DeepDFA": 59.11036461799813,
+    "root": 53.923403517001134
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 128,
+   "K": 1,
+   "cheapest": "root",
+   "total_s": 0.1699685519997729,
+   "others": {
+    "DFA": 10.658465384003648,
+    "DeepDFA": 15.091475927998545
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 128,
+   "K": 10,
+   "cheapest": "root",
+   "total_s": 0.1702686970020295,
+   "others": {
+    "DFA": 10.678212791004626,
+    "DeepDFA": 15.017759650007065
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 128,
+   "K": 100,
+   "cheapest": "root",
+   "total_s": 0.18670900199504104,
+   "others": {
+    "DFA": 10.724445015002857,
+    "DeepDFA": 15.08388857600221
+   }
+  },
+  {
+   "family": "resp",
+   "size": 8,
+   "b": 128,
+   "K": 1000,
+   "cheapest": "root",
+   "total_s": 0.696924037001736,
+   "others": {
+    "DFA": 10.73047518599924,
+    "DeepDFA": 17.074896368001646
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 1,
+   "K": 1,
+   "cheapest": "root",
+   "total_s": 0.26440269199520117,
+   "others": {
+    "DFA": 329.4045940399956,
+    "DeepDFA": 432.4111164789938
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 1,
+   "K": 10,
+   "cheapest": "root",
+   "total_s": 0.8879541839996818,
+   "others": {
+    "DFA": 329.97984622100194,
+    "DeepDFA": 444.1234810160022
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 1,
+   "K": 100,
+   "cheapest": "root",
+   "total_s": 7.077479126994149,
+   "others": {
+    "DFA": 354.7207180100013,
+    "DeepDFA": 571.4403151980005
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 1,
+   "K": 1000,
+   "cheapest": "root",
+   "total_s": 69.22533506000036,
+   "others": {
+    "DFA": 407.1568307109992
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 128,
+   "K": 1,
+   "cheapest": "root",
+   "total_s": 0.26405462399998214,
+   "others": {
+    "DFA": 389.9752650340015,
+    "DeepDFA": 427.0674502719994
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 128,
+   "K": 10,
+   "cheapest": "root",
+   "total_s": 0.25534390700340737,
+   "others": {
+    "DFA": 392.7194875560017,
+    "DeepDFA": 435.9153313079951
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 128,
+   "K": 100,
+   "cheapest": "root",
+   "total_s": 0.27844708900374826,
+   "others": {
+    "DFA": 348.0787311049935,
+    "DeepDFA": 417.95418026500556
+   }
+  },
+  {
+   "family": "resp",
+   "size": 10,
+   "b": 128,
+   "K": 1000,
+   "cheapest": "root",
+   "total_s": 0.9595553830004064,
+   "others": {
+    "DFA": 355.8012682129993,
+    "DeepDFA": 471.5562082119941
+   }
+  }
+ ],
+ "replay_two_step": [
+  {
+   "model_id": "m16_p0_n128",
+   "first_status": "cap",
+   "first_reason": "memory cap: process tree RSS 2693898240 > 2684354560 B",
+   "two_step_status": "ok",
+   "spot_alone_maxrss_MiB": 2111.78125
+  },
+  {
+   "model_id": "m16_p1_n64",
+   "first_status": "cap",
+   "first_reason": "memory cap: process tree RSS 2686140416 > 2684354560 B",
+   "two_step_status": "ok",
+   "spot_alone_maxrss_MiB": 2121.92578125
+  },
+  {
+   "model_id": "m16_p0_n372",
+   "first_status": "cap",
+   "first_reason": "memory cap: process tree RSS 2691022848 > 2684354560 B",
+   "two_step_status": "ok",
+   "spot_alone_maxrss_MiB": 2171.66796875
+  }
+ ],
+ "replay": {
+  "pilot": {
+   "frozen_runs": 41,
+   "replayed": 41,
+   "not_replayed": [],
+   "nonempty_language": 41,
+   "prefixes": 92177,
+   "prefixes_nonempty": 92177,
+   "accepted_prefixes": 22662,
+   "stopnow_mismatch": 0,
+   "final_mismatch": 0,
+   "models_with_mismatch": [],
+   "length_mismatch": 0,
+   "bits_files_equal": true
+  },
+  "pm_i0.75__s0.8": {
+   "frozen_runs": 20,
+   "replayed": 20,
+   "not_replayed": [],
+   "nonempty_language": 20,
+   "prefixes": 55414,
+   "prefixes_nonempty": 55414,
+   "accepted_prefixes": 12524,
+   "stopnow_mismatch": 0,
+   "final_mismatch": 0,
+   "models_with_mismatch": [],
+   "length_mismatch": 0,
+   "bits_files_equal": true
+  },
+  "pm_i0.75__s0.8__G": {
+   "frozen_runs": 15,
+   "replayed": 15,
+   "not_replayed": [],
+   "nonempty_language": 2,
+   "prefixes": 31135,
+   "prefixes_nonempty": 668,
+   "accepted_prefixes": 263,
+   "stopnow_mismatch": 0,
+   "final_mismatch": 0,
+   "models_with_mismatch": [],
+   "length_mismatch": 0,
+   "bits_files_equal": true
+  },
+  "pm_i0.9__s0.8": {
+   "frozen_runs": 20,
+   "replayed": 20,
+   "not_replayed": [],
+   "nonempty_language": 20,
+   "prefixes": 55414,
+   "prefixes_nonempty": 55414,
+   "accepted_prefixes": 21921,
+   "stopnow_mismatch": 0,
+   "final_mismatch": 0,
+   "models_with_mismatch": [],
+   "length_mismatch": 0,
+   "bits_files_equal": true
+  }
+ }
+}

@@ -14,7 +14,7 @@ time** (DFA builds, aggregate search, sweeps). Check this board before starting 
 |---|---|---|---|---|---|
 | dashboard | Claude Code | — | `docs/sessions/`; ROADMAP/EVIDENCE after approval | running | this file |
 | writer | ? | paper | `overleaf/` | running; **scope pending, see Q2** | — |
-| crisp | Claude Code | A | `experiments/crisp/`, `results/crisp/`, `docs/reports/WS-A-crisp.md` | phase 1 running (`chain2.sh`, real-log stage since 19:48 CET); synthetic, streaming, combined_syn, compact done, gates all pass; **dashboard audit 2026-11-23: headlines reproduce; 10 fixes requested (converter cost, storage definition, Pareto wording, spot RSS field, mislabelled admission rows, padding, estimate gap, P block, stale report, wording)** | [WS-A-crisp](../reports/WS-A-crisp.md) (plan) |
+| crisp | Claude Code | A | `experiments/crisp/`, `results/crisp/`, `docs/reports/WS-A-crisp.md` | Phase 1 done 2026-11-24, headlines verified by dashboard; Phase 2 (E3 families + replay) **running** since 2026-11-24 via `results/crisp/p2_e3/logs/chain_p2.sh`, ETA 03:00–05:00 on 2026-11-25. Host is busy: no other heavy job | [WS-A-crisp](../reports/WS-A-crisp.md) |
 
 Closed (reports delivered, nothing merged yet):
 
@@ -68,7 +68,7 @@ on 2026-11-23.
 | # | Task | Why | Decides | Owner |
 |---|---|---|---|---|
 | 1 | Merge the five reports into ROADMAP/EVIDENCE | Reports are verified; working tree already holds unapproved Codex edits | Baseline for writer and new sessions | dashboard, after approval |
-| 1b | Reproduce the crisp section's tables and figures under one protocol; released baselines only; build, monitoring and combined cost | Author request 2026-11-23; TODO in §5 "Setup" | What the crisp section can claim | crisp session |
+| 1b | Reproduce the crisp section's tables and figures under one protocol; released baselines only; build, monitoring and combined cost | Author request 2026-11-23; TODO in §5 "Setup" | What the crisp section can claim | crisp session — **done** (Phase 1) |
 | 2 | Independent DFA replay of root stop-now bits (chosen symbolic tool) on the 41 pilot models and the satisfiable PM subset; split build and monitor cost | Current reference shares code with the network (REVIEW E2); Codex's 20,285-bit replay has no frozen artifact | Whether "correct at real scale" can be claimed | crisp session, phase 2 |
 | 3 | E3: synthetic DFA-wall families as a script (one released symbolic tool; no in-house controls) | Only place C3 shows an advantage | C3 scope in paper | crisp session, phase 2 |
 | 4 | T3 full Bernoulli proof, checker fix and regression test, novelty check (read-once lineage, dissociation); T1/T2 wording; T5 note | T3 is the paper's newest claim | D3, C4 wording | theory session |

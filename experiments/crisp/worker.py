@@ -58,6 +58,10 @@ def traces_for(cfg, count):
     """-> (bits (count, L, n) bool, lengths (count,))."""
     src = cfg.get("source", "bernoulli")
     n = len(cfg["atoms"])
+    if src == "family":  # Phase 2 (E3)
+        import families
+
+        return families.timing_traces(cfg["family"], cfg["size"], cfg["atoms"], count, cfg["L"], cfg["seed"])
     if src in ("bernoulli", "all_true"):
         L = cfg["L"]
         rng = np.random.default_rng(cfg["seed"])
@@ -176,6 +180,29 @@ def reference(cfg, mon):
     return build("DFA", cfg["formula"], cfg["atoms"], cfg["alphabet"])
 
 
+def family_gate(cfg, mon, bits, lengths):
+    """Phase 2 (E3) gate. Reference: the direct evaluator of the family (no
+    shared code with Spot or any monitor), on the timed traces plus biased,
+    variable-length and directed gate traces. The DFA monitor is gated too, so
+    the Spot table itself is checked at every size it builds. If
+    cfg["spot_check"], non-DFA monitors are also compared with the Spot table."""
+    import families
+
+    claim = CLAIM[cfg["monitor"]]
+    claim = "equal" if claim is None or cfg["monitor"] == "DFA" else claim
+    ref = families.FamilyReference(cfg["family"], cfg["size"], cfg["atoms"])
+    g = gate(mon, ref, bits, lengths, claim)
+    extra = families.gate_traces(cfg["family"], cfg["size"], cfg["atoms"], cfg["L"], cfg["seed"])
+    g["gate_traces"] = gate(mon, ref, *extra, claim)
+    g["ok"] = g["ok"] and g["gate_traces"]["ok"]
+    g["reference"] = "family evaluator"
+    if cfg.get("spot_check") and cfg["monitor"] != "DFA":
+        spot = reference(cfg, mon)
+        g["vs_spot"] = gate(mon, spot, *extra, CLAIM[cfg["monitor"]])
+        g["ok"] = g["ok"] and g["vs_spot"]["ok"]
+    return g
+
+
 # -------------------------------------------------------------- tasks -------
 def task_timing(cfg):
     mon, info = build_timed(cfg)
@@ -192,13 +219,16 @@ def task_timing(cfg):
                 "failure_reason": "memory estimate exceeds cap at every batch size",
                 "step_bytes": {b: mon.step_bytes(b) for b in batches}}
     bits, lengths = traces_for(cfg, nmax)
-    ref = reference(cfg, mon)
     t = time.perf_counter()
-    g = gate(mon, ref, bits, lengths, CLAIM[cfg["monitor"]])
-    ctrl = control_traces(cfg)
-    if ctrl is not None:
-        g["controls"] = gate(mon, ref, *ctrl, CLAIM[cfg["monitor"]])
-        g["ok"] = g["ok"] and g["controls"]["ok"]
+    if cfg.get("source") == "family":
+        g = family_gate(cfg, mon, bits, lengths)
+    else:
+        ref = reference(cfg, mon)
+        g = gate(mon, ref, bits, lengths, CLAIM[cfg["monitor"]])
+        ctrl = control_traces(cfg)
+        if ctrl is not None:
+            g["controls"] = gate(mon, ref, *ctrl, CLAIM[cfg["monitor"]])
+            g["ok"] = g["ok"] and g["controls"]["ok"]
     info["gate"] = g
     info["gate_s"] = time.perf_counter() - t
     if not g["ok"]:
@@ -281,8 +311,14 @@ def task_combined(cfg):
            "peak_rss_self": peak_rss_self(), "peak_rss_children": peak_rss_children(),
            "import_s": IMPORT_S}
     out.pop("constraints", None)
-    # Gate after the timed region: final verdicts against the Spot table.
-    ref = reference(cfg, mon)
+    # Gate after the timed region: final verdicts against the Spot table
+    # (Phase 2 families: against the direct evaluator).
+    if cfg.get("source") == "family":
+        import families
+
+        ref = families.FamilyReference(cfg["family"], cfg["size"], cfg["atoms"])
+    else:
+        ref = reference(cfg, mon)
     exp, pmism, nprefix = [], 0, 0
     for j, (xb, lb) in enumerate(chunks):
         lab = ref.labels(xb, lb)
@@ -298,6 +334,95 @@ def task_combined(cfg):
         out["gate"].update(prefixes=nprefix, stopnow_mismatch=pmism)
     if not out["gate"]["ok"]:
         out["status"] = "gate_fail"
+    return out
+
+
+def task_table(cfg):
+    """Phase 2 (E3): Spot -> HOA parse -> split/minimise -> int32 table, without
+    building any runner, so the table size and our parser's footprint are
+    known even where the list-of-lists runner would exceed the RSS cap."""
+    from monitors import letters_of
+    from spot_dfa import build_table
+
+    base = current_rss()
+    t0 = time.perf_counter()
+    tab = build_table(cfg["formula"], letters_of(cfg["atoms"], cfg["alphabet"]))
+    dt = time.perf_counter() - t0
+    out = {**cfg, "status": "ok", "construction_s": dt, "stages": tab.stages,
+           "n_states": tab.n_states, "n_letters": tab.n_letters, "spot_states": tab.spot_states,
+           "table_bytes": tab.table_bytes(), "baseline_rss": base, "rss_after_table": current_rss(),
+           "peak_rss_self": peak_rss_self(), "import_s": IMPORT_S}
+    # Check the table against the family evaluator on the gate traces.
+    import families
+    from monitors import DFAMonitor
+
+    mon = DFAMonitor.__new__(DFAMonitor)
+    mon.table, mon.alphabet, mon.atoms = tab, cfg["alphabet"], tuple(cfg["atoms"])
+    ref = families.FamilyReference(cfg["family"], cfg["size"], cfg["atoms"])
+    out["gate"] = gate(mon, ref, *families.gate_traces(cfg["family"], cfg["size"], cfg["atoms"],
+                                                        cfg["L"], cfg["seed"]), "equal")
+    if not out["gate"]["ok"]:
+        out["status"] = "gate_fail"
+    return out
+
+
+def task_replay(cfg):
+    """Phase 2, queue item 2: replay frozen root-network stop-now bits against
+    the Spot table of the model formula (one-hot over the model's activity
+    names plus 'other'). Deterministic, no timing claim; no root network is
+    rebuilt. The bits are read from the frozen root.json of the pilot / PM run."""
+    from spot_dfa import build_table, onehot_alphabet
+
+    model = next(m for m in json.load(open(cfg["models"])) if m["id"] == cfg["model_id"])
+    frozen = json.load(open(cfg["root_json"]))
+    bits = frozen["bits"]
+    if isinstance(bits, str):
+        bits = json.loads(bits.replace("True", "true").replace("False", "false"))
+    tests, acts = model["tests"], list(model["activity_names"])
+    out = {**cfg, "tests": len(tests), "frozen_ok": str(frozen.get("ok")),
+           "frozen_ref_prefix_mismatches": frozen.get("ref_prefix_mismatches")}
+    alt = Path(cfg["root_json"].replace(".root.json", ".root.bits.json"))
+    if alt.exists():
+        out["bits_file_equal"] = json.load(open(alt)) == bits
+    if cfg.get("hoa_path"):
+        # Two-step replay: Spot already ran alone (own 2.5 GB address-space cap)
+        # and wrote its HOA; the worker only parses and minimises it.
+        import spot_dfa
+
+        hoa_text = Path(cfg["hoa_path"]).read_text()
+        spot_dfa.run_spot = lambda formula, *a, **k: hoa_text
+    t0 = time.perf_counter()
+    tab = build_table(model["formula"], onehot_alphabet(tuple(acts)))
+    out.update(spot_build_s=time.perf_counter() - t0, dfa_states=tab.n_states, letters=tab.n_letters,
+               spot_states=tab.spot_states, stages=tab.stages)
+    other = len(acts)
+    delta, acc = tab.delta, tab.accepting
+    out["language_empty"] = not bool(acc.any())  # no accepting state reachable
+    prefixes = mism = final_mism = traces_with_mism = 0
+    len_mism = accepted_prefixes = 0
+    first = None
+    for i, (tr, row) in enumerate(zip(tests, bits)):
+        if len(row) != len(tr):
+            len_mism += 1
+            continue
+        q = 0
+        bad = False
+        for t, ev in enumerate(tr):
+            q = int(delta[q, acts.index(ev) if ev in acts else other])
+            prefixes += 1
+            accepted_prefixes += int(acc[q])
+            if bool(acc[q]) != bool(row[t]):
+                mism += 1
+                bad = True
+                if first is None:
+                    first = {"test": i, "prefix_len": t + 1, "frozen": bool(row[t]), "spot": bool(acc[q]),
+                             "trace": tr[: t + 1][-12:]}
+        if tr:
+            final_mism += int(bool(acc[q]) != bool(row[-1]))
+        traces_with_mism += int(bad)
+    out.update(status="ok", prefixes=prefixes, stopnow_mismatch=mism, final_mismatch=final_mism,
+               traces_with_mismatch=traces_with_mism, length_mismatch=len_mism,
+               traces_in_frozen=len(bits), first_mismatch=first, accepted_prefixes=accepted_prefixes)
     return out
 
 
@@ -370,14 +495,31 @@ def main():
         model = next(m for m in json.load(open(path)) if m["id"] == mid)
         cfg["constraints"] = [c for _, c in model["constraints"]]
         cfg["formula"] = model["formula"]
+    if cfg.get("source") == "family":  # Phase 2 (E3): formula and root constraints
+        import families
+        import spot_dfa
+
+        f, atoms, alphabet, cons = families.spec(cfg["family"], cfg["size"])
+        assert f == cfg["formula"] and list(atoms) == cfg["atoms"] and alphabet == cfg["alphabet"]
+        cfg["constraints"] = cons
+    if "spot_timeout_s" in cfg:  # Phase 2: Spot may use the full 900 s build cap
+        import spot_dfa
+
+        spot_dfa.run_spot.__defaults__ = (cfg["spot_timeout_s"], spot_dfa.MEM_CAP)
     task = {"timing": task_timing, "streaming": task_streaming, "combined": task_combined,
-            "admission": task_admission}[cfg["task"]]
+            "admission": task_admission, "table": task_table, "replay": task_replay}[cfg["task"]]
     try:
         out = task(cfg)
     except Exception as exc:  # noqa: BLE001
         import traceback
 
-        status = "cap" if isinstance(exc, (TimeoutError, MemoryError)) else "error"
+        import subprocess
+
+        import spot_dfa
+
+        status = "cap" if isinstance(exc, (TimeoutError, MemoryError, subprocess.TimeoutExpired)) else "error"
+        if isinstance(exc, spot_dfa.SpotFailure) and cfg.get("source") == "family":
+            status = "cap"  # Spot itself failed (address-space cap or error); see failure_reason
         out = {**cfg, "status": status, "failure_reason": f"{type(exc).__name__}: {exc}"[:800],
                "traceback": traceback.format_exc()[-2000:]}
     out.pop("constraints", None)

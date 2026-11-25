@@ -1,0 +1,3 @@
+{"model_id": "m16_p0_n128", "rc": 0, "setting": "pilot", "spot_maxrss_bytes": 2214305792, "spot_states": 9258, "spot_wall_s": 4.04, "status": "ok", "stderr_tail": "TIME 2162408 4.04 0\n"}
+{"model_id": "m16_p1_n64", "rc": 0, "setting": "pilot", "spot_maxrss_bytes": 2225180672, "spot_states": 16361, "spot_wall_s": 2.13, "status": "ok", "stderr_tail": "TIME 2173028 2.13 0\n"}
+{"model_id": "m16_p0_n372", "rc": 0, "setting": "pilot", "spot_maxrss_bytes": 2277142528, "spot_states": 2185, "spot_wall_s": 5.43, "status": "ok", "stderr_tail": "TIME 2223772 5.43 0\n"}

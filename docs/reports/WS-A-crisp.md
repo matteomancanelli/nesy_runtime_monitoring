@@ -2,7 +2,9 @@
 
 Session report.
 
-**Status (2026-11-24, 03:00 CET): Phase 1 complete. Dashboard audit of
+**Status (2026-11-25, 02:45 CET): Phase 2 complete (E3 families and root-bit replay; see "Phase 2 results" for verdicts (a)–(c)). Nothing is running.**
+
+**Earlier status (2026-11-24, 03:00 CET): Phase 1 complete. Dashboard audit of
 2026-11-23 applied (items 1–11; item 12, the Phase 2 proposal, is at the end
 of the measured part and awaits approval). Nothing is running.** The chain
 was paused twice for host shutdowns (09:00–11:26 and 16:54–19:48 CET on
@@ -404,7 +406,7 @@ comes from ltlf2dfa/MONA, which does not finish in 25 min on the conjunction
 that Spot builds in 0.06 s. That is a limit of the reference tool inside the
 admission check (D-c), not evidence of non-admission.
 
-### Phase 2 proposal: queue item 3, E3 synthetic DFA-wall families (audit item 12; NOT run, awaiting approval)
+### Phase 2 proposal: queue item 3, E3 synthetic DFA-wall families (audit item 12; approved 2026-11-24 with amendments, results in the next section)
 
 **Goal.** Replace the inline pilots in EVIDENCE §C3 ("Synthetic families")
 with one script. It should state where the root-factored network keeps an
@@ -488,6 +490,191 @@ job: I would check the board first and suggest running it overnight.
 
 Queue item 2 (independent DFA replay of root stop-now bits on the 41 pilot
 models) is also listed for this session's Phase 2. It is not proposed here.
+
+### Phase 2 results: E3 DFA-wall families and the root-bit replay (approved 2026-11-24; final)
+
+The plan was approved on 2026-11-24 with these amendments:
+- step 0 first;
+- the wall is placed by Spot and by the table size, not by our runner;
+- 5 reps, or 3 where one worker exceeds 300 s;
+- B wherever it is admitted, and P up to its first cap;
+- the Phase 1 rows for `F(a ∧ X^k b)` are reused;
+- the replay is added.
+
+**Run log.** The chain `results/crisp/p2_e3/logs/chain_p2.sh` ran alone on the host from 2026-11-24 11:30 CET to 2026-11-25 02:11 CET. One correction run and one two-step replay followed, both described below.
+
+**Paths.**
+
+| Content | Path |
+|---|---|
+| Raw rows | `results/crisp/p2_e3/raw/{spot,table,admission,timing,combined,rootfix}.jsonl` |
+| Raw replay rows | `results/crisp/p2_replay/raw/{replay,spot_alone,replay_two_step}.jsonl` |
+| Derived | `results/crisp/p2_e3/derived/{wall.csv,combined.csv,claims.json,figures/e3_wall.pdf}` |
+| Derived replay | `results/crisp/p2_replay/derived/{replay.csv,summary.json}` |
+| Scripts | `experiments/crisp/{families,e3_families,replay_root_bits,replay_spot_alone,replay_two_step,derive_p2}.py` |
+
+**Caps.** Every wall statement below holds under this host's caps:
+
+| Cap | Value |
+|---|---|
+| Spot run alone | `ulimit -v`, 2.5 GB address space |
+| Python workers | 2.5 GB process-tree RSS watchdog |
+| Construction | 900 s |
+| Worker | 1,800 s |
+| Host | 7.6 GB (7 GB usable) |
+
+Winkler et al. used 32 GB. The minimal DFA sizes are intrinsic:
+
+| Family | Measured minimal-DFA states over the deployed alphabet |
+|---|---|
+| `G(a → X^k b)` | 2^k + 2 |
+| `F(a ∧ X^k b)` | 2^k + 1 |
+| n disjoint responses | 2ⁿ + 1 |
+
+So the wall moves with memory but does not disappear: each extra unit of k or n doubles the state count. CPU only, one thread. No GPU claim follows.
+
+**Step 0 passed.** `build_root_local` (Declare pilot) enumerates the valuations of each root's atoms, so it already supports Boolean alphabets. The only block was an `assert alphabet == "onehot"` in our own adapter (`experiments/crisp/monitors.py`), which I relaxed. No `src/` edit. On every size where Spot builds, the root network's stop-now and final bits equal the Spot table.
+
+**Gate reference past the wall.** `experiments/crisp/families.py` has one direct finite-trace evaluator per family. It shares no code with Spot, MONA, the progression engine or any monitor. Before any timing it matched the Spot table on every prefix:
+
+| Family | Sizes checked |
+|---|---|
+| `G(a → X^k b)` | k = 0…8 |
+| `F(a ∧ X^k b)` | k = 0…8 |
+| n disjoint responses | n = 1…6 |
+
+Every worker is gated on two trace sets: its 128 timed traces (L=32, 4,096 prefixes) and 260–264 biased or directed traces (about 4,500 prefixes). It also checks against the Spot table wherever `size ≤ 12` and Spot builds.
+
+What each gate checks:
+- **DFA and P:** final, stop-now and the three-valued label, all equal.
+- **Root network and DeepDFA:** final and stop-now.
+- **B:** final equal; permanent labels sound. No unsound label, and no late label, was found on any gate trace.
+
+**All 1,160 timing, 55 rootfix and 438 completed combined workers passed their gate.**
+
+#### Verdict (a): does the DFA wall survive with Spot as the single tool, and where?
+
+**Yes, on all three families, under the caps above.**
+
+Where Spot itself stops (rep 0; 5 reps where it builds, median with 95 % bootstrap CI):
+
+| Family | Last size Spot builds | Spot there | Spot fails at | How Spot fails |
+|---|---|---|---|---|
+| `G(a → X^k b)` | k=21: 2,097,152 states | 23.7 s [22.7, 26.6], 1,686 MiB | k=22 | `std::bad_alloc` under the 2.5 GB address-space cap, at 21.9 s |
+| n disjoint responses (n = 2, 4, …) | n=10: 1,024 states | 35.4 s [34.1, 35.9], 971 MiB | n=12 | `BDD error: Out of memory` under the cap, at 160.7 s |
+| `F(a ∧ X^k b)` | k=21: 2,097,153 states | 25.8 s [25.5, 26.5], 1,734 MiB | k=22 | `std::bad_alloc` under the cap, at 19.5 s |
+
+Notes on the wall:
+- **Resolution on responses.** The grid steps by 2, so the wall there lies at n=11 or n=12; n=11 was not run. One extra Spot point would place it exactly (about 5 min), but it is outside the approved grid.
+- **Earlier DFA sizes.** For `F(a ∧ X^k b)` at k ≤ 20, the Spot, DFA, B, P and DeepDFA rows are the Phase 1 rows, reused and not rerun. Spot has 3 reps there (`results/crisp/p1/checks/spot_memory.jsonl`).
+
+**The table and our runner did not cap first.** At the last size where Spot builds:
+
+| Family | Minimised states × letters | int32 table | Table RSS growth (table-only worker) | Runner RSS growth (timing worker) | Full DFA construction | of which Spot |
+|---|---|---|---|---|---|---|
+| `G(a → X^k b)`, k=21 | 2,097,154 × 4 | 38.0 MiB | 88 MiB | 570 MiB | 84.7 s [83.5, 86.0] | 24.2 s |
+| n disjoint responses, n=10 | 1,025 × 21 | 0.09 MiB | 544 MiB | 543 MiB | 309.6 s [308.7, 309.8], 3 reps | 31.8 s |
+| `F(a ∧ X^k b)`, k=21 | 2,097,153 × 4 | 38.0 MiB | 164 MiB | 604 MiB | 75.5 s [74.4, 80.5] | 26.3 s |
+
+The runner's RSS is a separate column, as instructed. At no size did the runner cap while Spot built (`runner_capped_while_spot_ok` is empty for all three families). Each wall above is Spot's own failure, not our list-of-lists runner's.
+
+Construction beyond Spot is our implementation, not the paradigm:
+- On n disjoint responses at n=10, 301 s of the 310 s is our pure-Python HOA parser (`spot_dfa.parse_hoa`). It evaluates Spot's edge labels over 20 atoms for each of the 21 letters.
+- On the delay families, the extra time over Spot is the parser plus the Moore minimiser.
+
+Once built, the DFA is the fastest monitor per trace: 0.003 ms/trace at b=1 on every family.
+
+Other monitors on the same families. Each monitor's series stops at its first cap.
+
+| Family | DeepDFA (`initFromDfa`) | P |
+|---|---|---|
+| `G(a → X^k b)` | to k=10 (16.7 s); k=11 hit the 2.5 GB cap | to k=11 (545 s, 3 reps); k=12 exceeded 900 s |
+| n disjoint responses | to n=10 (394 s, 3 reps) | to n=4; n=6 exceeded 900 s |
+| `F(a ∧ X^k b)` (Phase 1 rows) | to k=12; k=13 exceeded 900 s | to k=13 |
+
+#### Verdict (b): is the root network exact and buildable past the wall?
+
+**Yes on the two families with polynomially many roots. No on `F(a ∧ X^k b)`, which is the expected negative case.**
+
+- **`G(a → X^k b)`, k = 22…24 (past Spot's wall):**
+  - Built in every rep (5/5), with k+3 = 25–27 roots.
+  - Construction 0.04 s [0.037, 0.042] at k=24, storage 32 KB.
+  - Exact on every gated prefix: 0 stop-now and 0 final mismatches against the evaluator.
+  - B is admitted at every k = 1…24. The skeleton is `G (rr_bounded_event_0)`, MONA certificate D-c, at most 0.1 s per check. B also builds past the wall (0.06 s) with sound permanent labels.
+- **n disjoint responses, n = 12…32 (past Spot's wall):**
+  - Built in every rep, with 2n = 24–64 roots.
+  - Construction 0.52 s [0.50, 0.57] at n=32, storage 0.6 MB, RSS growth 8 MiB.
+  - Exact on every gated prefix.
+  - B is **not admitted** on this family (checked at n = 1, 2, 3), so B has no rows here.
+- **`F(a ∧ X^k b)`:**
+  - The root network needs 2^k roots and built only up to k=11: 2,048 roots, construction 210 s, storage 222 MB, 9.8 s/trace at b=1.
+  - At k=12 the worker exceeded its 1,800 s cap.
+  - So the root network stops 10 sizes before Spot does. This is the C3 negative case, as expected.
+  - B is admitted, as in Phase 1, and builds past the wall (k = 22–24) with sound permanent labels.
+
+**Correction (my harness, not the root network).** The first timing run of the root network on n disjoint responses at n=12 was killed by the 2.5 GB watchdog. Its last stage marker was `[stage] spot` at 0.5 GB: the kill was during the worker's optional Spot cross-check, which ran for `size ≤ 12`, and Spot itself fails at n=12. The stop rule then marked n ≥ 14 as not run.
+- I reran the root network at n = 12…32 without the Spot cross-check. It is gated against the direct evaluator only, writes to `raw/rootfix.jsonl` (grid `rootfix` in `e3_families.py`), and runs 5 reps.
+- The superseded rows stay in `raw/timing.jsonl` and are listed in `claims.json["rootfix_superseded"]`.
+- The same cross-check pushed the n=10 root worker over 300 s, so that point has 3 reps under the 3-rep rule, although the root network itself built in 0.18 s.
+
+**Per-trace cost is H10, not decided here.** The root network's Python adapter takes about 60 ms/trace at b=1 on `G(a → X^k b)` and 64–210 ms on n disjoint responses (n = 10…32), against 0.003 ms for the DFA table walk. At b=128 that falls to 0.6–3.6 ms/trace. These are CPU numbers for one implementation. They are not a throughput claim, and H10 was not started.
+
+**End to end at the two sizes just below the wall** (`derived/combined.csv`; total = construction + monitoring of K traces):
+
+| Size | b | K | DFA | Root network | B | DeepDFA |
+|---|---|---|---|---|---|---|
+| `G(a → X^k b)`, k=21 | 1 | 1 | 80.9 s | 0.09 s | 0.07 s | — |
+| `G(a → X^k b)`, k=21 | 1 | 1000 | 83.7 s | 53.3 s | 12.1 s | — |
+| `G(a → X^k b)`, k=21 | 128 | 1000 | 81.8 s | 0.56 s | 0.71 s | — |
+| n disjoint responses, n=10 (DFA and DeepDFA 3 reps) | 1 | 1 | 329 s | 0.26 s | — | 432 s |
+| n disjoint responses, n=10 (DFA and DeepDFA 3 reps) | 1 | 1000 | 407 s | 69.2 s | — | not run (estimate over 80 % of the 1,800 s cap) |
+| n disjoint responses, n=10 (DFA and DeepDFA 3 reps) | 128 | 1000 | 356 s | 0.96 s | — | 472 s |
+
+How to read these rows:
+- Near the wall the DFA's cost is almost all construction, and most of that is our HOA parser (see (a)).
+- The root network wins end to end at every K up to 1,000 at these two sizes.
+- With a faster DFA builder, the crossover would move in the DFA's favour. The gap is attributed to the implementations.
+- P and DeepDFA did not build at k=20–21. P and B have no rows on n disjoint responses at n=8–10: P did not build and B is not admitted.
+- The k=20 and n=8 rows are in the CSV.
+
+#### Verdict (c): replay mismatches
+
+**0 mismatches on all 96 frozen root runs.**
+- The frozen bits come from each run's `root.json` and are identical to `.root.bits.json` in every run.
+- Each run is replayed against a Spot table built over the model's activity names plus "other".
+- Deterministic, no timing. No root network was rebuilt.
+
+| Setting | Frozen runs | Replayed | Non-empty language | Prefixes | Accepted prefixes | Stop-now mismatches | Final mismatches | Length mismatches |
+|---|---|---|---|---|---|---|---|---|
+| Declare pilot (`run1` + `run1_big`) | 41 | 41 | 41 | 92,177 | 22,662 | 0 | 0 | 0 |
+| PM `i0.75__s0.8` | 20 | 20 | 20 | 55,414 | 12,524 | 0 | 0 | 0 |
+| PM `i0.9__s0.8` | 20 | 20 | 20 | 55,414 | 21,921 | 0 | 0 | 0 |
+| PM `i0.75__s0.8__G` | 15 | 15 | **2** | 31,135 (668 on the 2 non-empty) | 263 | 0 | 0 | 0 |
+
+The per-model prefixes and mismatches are in `results/crisp/p2_replay/derived/replay.csv`.
+
+**Caveat: G-wrapped models.** 13 of the 15 G-wrapped PM models have an **empty language** over one-hot events: Spot's table has no accepting state, mostly a single state. Their replay only confirms that the frozen bits are all false. Only 2 models (668 prefixes) test non-trivial bits in that setting.
+
+**Caveat: three pilot models.** The replay workers for `m16_p0_n128`, `m16_p1_n64` and `m16_p0_n372` were killed by the 2.5 GB process-tree watchdog. The worker's Python baseline (0.46 GB) and its Spot child were counted together.
+- Run alone, Spot builds all three under its own 2.5 GB address-space cap, at 2,112–2,172 MiB (`raw/spot_alone.jsonl`).
+- I replayed them in two steps (`replay_two_step.py`, `raw/replay_two_step.jsonl`): Spot alone writes the HOA, then the replay worker parses it under the usual watchdog.
+- 0 mismatches on 2,813, 3,226 and 2,813 prefixes. The capped rows are kept in `raw/replay.jsonl`.
+
+**Not done, pending author decisions.**
+- H10 not started; admission reference tool unchanged.
+- Nothing committed.
+- Optional: one Spot point at n=11 for n disjoint responses, to place that wall exactly.
+
+**Code changes this phase** (all in `experiments/crisp/`):
+
+| File | Change |
+|---|---|
+| `monitors.py` | Assert relaxed to allow Boolean alphabets; stage marker added |
+| `spot_dfa.py` | Stage markers on stderr |
+| `worker.py` | Tasks: family gate, `table`, `replay`, two-step HOA input. Config: `spot_timeout_s` override |
+| `families.py`, `e3_families.py`, `replay_root_bits.py`, `replay_spot_alone.py`, `replay_two_step.py`, `derive_p2.py` | New |
+
+The Phase 1 regression tests passed after these edits.
 
 ### Real-log level-1 smoke result (4 constraints; superseded by the full study above)
 

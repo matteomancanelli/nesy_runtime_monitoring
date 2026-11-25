@@ -69,6 +69,7 @@ class DFAMonitor:
         self.stages = {}
         self.table = build_table(formula, letters_of(atoms, alphabet))
         self.stages.update(self.table.stages)
+        print(f"[stage] runner_init states={self.table.n_states}", file=sys.stderr, flush=True)
         t = time.perf_counter()
         self._delta = self.table.delta.tolist()
         self._acc = self.table.accepting.tolist()
@@ -352,7 +353,9 @@ class RootMonitor:
         from experiments.declare_pilot.measure import build_root_local
         from src.monitors.progression.structured import _StructuredNet
 
-        assert alphabet == "onehot"
+        # Phase 2 (E3): build_root_local enumerates every valuation of each
+        # root's atoms, so Boolean-alphabet formulas are supported as well.
+        assert alphabet in ("onehot", "boolean")
         self.atoms = tuple(atoms)
         self.stages = {}
         t = time.perf_counter()

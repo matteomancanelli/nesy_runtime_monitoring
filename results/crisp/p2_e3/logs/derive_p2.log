@@ -1,0 +1,279 @@
+{
+ "rootfix_superseded": [
+  {
+   "family": "resp",
+   "size": 12,
+   "rep": 0,
+   "status": "cap",
+   "reason": "memory cap: process tree RSS 2687815680 > 2684354560 B"
+  },
+  {
+   "family": "resp",
+   "size": 14,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 16,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 18,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 20,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 22,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 24,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 26,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 28,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 30,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  },
+  {
+   "family": "resp",
+   "size": 32,
+   "rep": 0,
+   "status": "not_run",
+   "reason": "stopped: failed at size 12 (rep 0)"
+  }
+ ],
+ "families": {
+  "delayG": {
+   "family": "G(a \u2192 X^k b)",
+   "spot_wall": {
+    "size": 22,
+    "reason": "Spot failed under the 2.5 GB address-space cap (rc=2): /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltlf2dfa: std::bad_alloc\nCommand exited with non-zero status 2\nTIME 2524068 21.93 2",
+    "maxrss_MiB": 2464.91015625,
+    "spot_s": 21.93
+   },
+   "last_size_spot_builds": 21,
+   "at_last_spot_size": {
+    "spot_states": 2097152.0,
+    "spot_s": 23.67,
+    "spot_maxrss_MiB": 1686.234375,
+    "dfa_states": 2097154,
+    "letters": 4,
+    "table_bytes": 39845926,
+    "table_rss_growth_MiB": 88.2421875,
+    "DFA_status": "ok",
+    "DFA_rss_growth_MiB": 570.18359375,
+    "DFA_C_s": 84.67905331299971,
+    "DFA_spot_only_s": 24.21603288999995,
+    "DFA_reason": ""
+   },
+   "largest_built": {
+    "DFA": 21,
+    "root": 24,
+    "B": 24,
+    "DeepDFA": 10,
+    "P": 11
+   },
+   "first_failure": {
+    "DFA": null,
+    "root": null,
+    "B": null,
+    "DeepDFA": 11,
+    "P": 12
+   },
+   "first_failure_reason": {
+    "DeepDFA": "memory cap: process tree RSS 2685763584 > 2684354560 B",
+    "P": "TimeoutError: construction exceeded 900 s"
+   },
+   "root_past_wall": [
+    {
+     "size": 22,
+     "roots": 25,
+     "storage_B": 28444.0,
+     "C_s": 0.03710362699985126,
+     "gate_ok": true,
+     "gate_prefixes": 42884
+    },
+    {
+     "size": 23,
+     "roots": 26,
+     "storage_B": 30612.0,
+     "C_s": 0.039514536999377015,
+     "gate_ok": true,
+     "gate_prefixes": 42884
+    },
+    {
+     "size": 24,
+     "roots": 27,
+     "storage_B": 32860.0,
+     "C_s": 0.04064817100061191,
+     "gate_ok": true,
+     "gate_prefixes": 42884
+    }
+   ],
+   "all_built_gates_ok": true,
+   "runner_capped_while_spot_ok": []
+  },
+  "resp": {
+   "family": "n disjoint responses",
+   "spot_wall": {
+    "size": 12,
+    "reason": "Spot failed under the 2.5 GB address-space cap (rc=0): BDD error: Out of memory\nCommand terminated by signal 6\nTIME 2495192 160.68 0",
+    "maxrss_MiB": 2436.7109375,
+    "spot_s": 160.68
+   },
+   "last_size_spot_builds": 10,
+   "at_last_spot_size": {
+    "spot_states": 1024.0,
+    "spot_s": 35.37,
+    "spot_maxrss_MiB": 971.0234375,
+    "dfa_states": 1025,
+    "letters": 21,
+    "table_bytes": 89175,
+    "table_rss_growth_MiB": 543.74609375,
+    "DFA_status": "ok",
+    "DFA_rss_growth_MiB": 543.0703125,
+    "DFA_C_s": 309.63633529899926,
+    "DFA_spot_only_s": 31.814159481999013,
+    "DFA_reason": ""
+   },
+   "largest_built": {
+    "DFA": 10,
+    "root": 32,
+    "B": null,
+    "DeepDFA": 10,
+    "P": 4
+   },
+   "first_failure": {
+    "DFA": null,
+    "root": null,
+    "B": null,
+    "DeepDFA": null,
+    "P": 6
+   },
+   "first_failure_reason": {
+    "P": "TimeoutError: construction exceeded 900 s"
+   },
+   "root_past_wall": [
+    {
+     "size": 12,
+     "roots": 24,
+     "storage_B": 88080.0,
+     "C_s": 0.20062278299883474,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 14,
+     "roots": 28,
+     "storage_B": 119784.0,
+     "C_s": 0.22235788899706677,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 16,
+     "roots": 32,
+     "storage_B": 156352.0,
+     "C_s": 0.24707864900119603,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 18,
+     "roots": 36,
+     "storage_B": 197784.0,
+     "C_s": 0.27205261600465747,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 20,
+     "roots": 40,
+     "storage_B": 244080.0,
+     "C_s": 0.30199133600399364,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 22,
+     "roots": 44,
+     "storage_B": 295240.0,
+     "C_s": 0.33485303899942664,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 24,
+     "roots": 48,
+     "storage_B": 351264.0,
+     "C_s": 0.3650617829989642,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 26,
+     "roots": 52,
+     "storage_B": 412152.0,
+     "C_s": 0.4319572230015183,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 28,
+     "roots": 56,
+     "storage_B": 477904.0,
+     "C_s": 0.48343401099555194,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 30,
+     "roots": 60,
+     "storage_B": 548520.0,
+     "C_s": 0.4906770800007507,
+     "gate_ok": true,
+     "gate_prefixes": 42244
+    },
+    {
+     "size": 32,
+     "roots": 64,
+     "storage_B": 624000.0,
+     "C_s": 0.5173532929984503,
+     "gate_ok": true,
+     "

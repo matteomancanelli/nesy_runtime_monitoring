@@ -237,20 +237,34 @@ def flags(delta: np.ndarray, accepting: np.ndarray):
     return ~can_accept, ~can_reject
 
 
+def _stage(name: str) -> None:
+    """Stage marker on stderr (kept by the driver if the watchdog kills the
+    worker, so a memory-cap kill can be attributed to a stage)."""
+    import sys
+
+    from common import current_rss
+
+    print(f"[stage] {name} rss={current_rss()}", file=sys.stderr, flush=True)
+
+
 def build_table(formula: str, letters: list[dict[str, bool]]) -> DFATable:
     stages = {}
+    _stage("spot")
     t = time.perf_counter()
     hoa = run_spot(formula)
     stages["spot"] = time.perf_counter() - t
     import resource as _r
     spot_peak = _r.getrusage(_r.RUSAGE_CHILDREN).ru_maxrss * 1024
+    _stage(f"hoa_parse ({len(hoa)} bytes of HOA)")
     t = time.perf_counter()
     n, start, delta, acc = parse_hoa(hoa, letters)
     del hoa
     stages["hoa_parse"] = time.perf_counter() - t
+    _stage("split_minimize")
     t = time.perf_counter()
     qdelta, qacc = split_minimize(n, start, delta, acc)
     stages["split_minimize"] = time.perf_counter() - t
+    _stage("flags")
     t = time.perf_counter()
     trap, sink = flags(qdelta, qacc)
     stages["flags"] = time.perf_counter() - t
