@@ -1,0 +1,50 @@
+{
+ "log": "data/winkler_pm/slim/bpic2018_cap.xes.gz",
+ "log_sha256": "a2367514e93c68ba14b19ce4e0feadd455aefe268b89f95ea00fc2ce5e0de726",
+ "model": "bpic2018_cap__i0.75__s0.8",
+ "constraints": 625,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8",
+  "a9",
+  "a10"
+ ],
+ "activity_map": {
+  "begin editing": "a0",
+  "begin payment": "a1",
+  "calculate": "a2",
+  "decide": "a3",
+  "finish editing": "a4",
+  "finish payment": "a5",
+  "initialize": "a6",
+  "insert document": "a7",
+  "mail income": "a8",
+  "mail valid": "a9",
+  "performed": "a10"
+ },
+ "cases": 43809,
+ "events": 2514266,
+ "length": {
+  "min": 24,
+  "p10": 41,
+  "p25": 44,
+  "median": 49,
+  "p75": 59,
+  "p90": 79,
+  "p99": 170,
+  "max": 2973,
+  "mean": 57.39154055102833
+ },
+ "events_on_model_activities": 2016297,
+ "fraction_on_model": 0.8019425947771636,
+ "unique_projected_cases": 28180,
+ "projection": "one-hot over the 11 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2018_cap_codes.npz"
+}

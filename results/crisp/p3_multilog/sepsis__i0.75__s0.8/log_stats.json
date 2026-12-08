@@ -1,0 +1,44 @@
+{
+ "log": "data/winkler_pm/slim/sepsis.xes.gz",
+ "log_sha256": "4e48d744ed3429f61852fe396bd5c42dfea02900cb63ea31407b1f7b34f6e7e0",
+ "model": "sepsis__i0.75__s0.8",
+ "constraints": 219,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7"
+ ],
+ "activity_map": {
+  "Admission NC": "a0",
+  "CRP": "a1",
+  "ER Registration": "a2",
+  "ER Sepsis Triage": "a3",
+  "ER Triage": "a4",
+  "IV Antibiotics": "a5",
+  "LacticAcid": "a6",
+  "Leucocytes": "a7"
+ },
+ "cases": 1050,
+ "events": 15214,
+ "length": {
+  "min": 3,
+  "p10": 6,
+  "p25": 9,
+  "median": 13,
+  "p75": 16,
+  "p90": 23,
+  "p99": 51,
+  "max": 185,
+  "mean": 14.48952380952381
+ },
+ "events_on_model_activities": 13268,
+ "fraction_on_model": 0.8720914946759564,
+ "unique_projected_cases": 842,
+ "projection": "one-hot over the 8 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/sepsis_codes.npz"
+}

@@ -1,0 +1,2 @@
+2026-12-05 08:59:21 estimate {"smoke_units": 120, "equiv_checks": 70, "equiv_unknown": 0, "cpu_s_per_task_all_families": 14.142750061894148, "equiv_s_per_task_measured": 0.38076034849436835, "projected_cpu_hours_at_300": 1.2102925341990431, "n_tasks_per_family": 300, "shrunk": false, "projected_cpu_hours_at_n": 1.2102925341990431, "exceeds_12h_even_at_min": false, "written": "2026-12-05 08:59:21"}
+300

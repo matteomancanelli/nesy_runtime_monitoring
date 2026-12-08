@@ -1,0 +1,30 @@
+{
+ "log": "data/winkler_pm/slim/road_traffic_fines.xes.gz",
+ "log_sha256": "26e770447f80a9b86781c7e2732ae6fdd4ec96ac0d65db58a8eb79c396478236",
+ "model": "road_traffic_fines__i0.75__s0.8",
+ "constraints": 5,
+ "propositions": [
+  "a0"
+ ],
+ "activity_map": {
+  "Create Fine": "a0"
+ },
+ "cases": 150370,
+ "events": 561470,
+ "length": {
+  "min": 2,
+  "p10": 2,
+  "p25": 2,
+  "median": 5,
+  "p75": 5,
+  "p90": 5,
+  "p99": 6,
+  "max": 20,
+  "mean": 3.7339229899581032
+ },
+ "events_on_model_activities": 150370,
+ "fraction_on_model": 0.26781484317951093,
+ "unique_projected_cases": 16,
+ "projection": "one-hot over the 1 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/road_traffic_fines_codes.npz"
+}

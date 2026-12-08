@@ -1,0 +1,54 @@
+{
+ "family": "BPIC",
+ "t": 6,
+ "seed": 3,
+ "size": 8,
+ "formula": "((((!(a1) U a0) | G(!(a1))) & G(a1 -> !(X(!(((!(a1) U a0) | G(!(a1))))))))) & ((G((a2) -> X((!(a2)U( a0)))))) & ((G((a3) -> X((!(a3)U( a6)))))) & ((G( X(a1) -> !(a0)))) & ((G( X(a7) -> !(a3)))) & ((F(a5) -> F(a2))) & ((G((a0) -> F(a4)))) & ((G((a4) -> F(a6))))",
+ "activities": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8",
+  "o"
+ ],
+ "atom_code": {
+  "a0": 0,
+  "a1": 1,
+  "a2": 2,
+  "a3": 3,
+  "a4": 4,
+  "a5": 5,
+  "a6": 6,
+  "a7": 7,
+  "a8": 8
+ },
+ "constraints": [
+  "Alternate Precedence[A_Accepted, A_Complete]",
+  "Alternate Response[A_Concept, A_Accepted]",
+  "Alternate Response[A_Create Application, O_Sent (mail and online)]",
+  "Not Chain Precedence[A_Accepted, A_Complete]",
+  "Not Chain Precedence[A_Create Application, W_Call after offers]",
+  "Responded Existence[O_Created, A_Concept]",
+  "Response[A_Accepted, O_Create Offer]",
+  "Response[O_Create Offer, O_Sent (mail and online)]"
+ ],
+ "screening": {
+  "positive_fraction": 0.28875,
+  "single_violation_counts": [
+   523,
+   420,
+   8,
+   287,
+   402,
+   507,
+   26,
+   132
+  ],
+  "n_screening_traces": 8000
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "log": "data/winkler_pm/slim/bpic2013_incidents.xes.gz",
+ "log_sha256": "ede95149cc9b75574ce89500827c60e56f9031e923c1942025ee246f40d79c4c",
+ "model": "bpic2013_incidents__i0.75__s0.8",
+ "constraints": 16,
+ "propositions": [
+  "a0",
+  "a1"
+ ],
+ "activity_map": {
+  "Accepted": "a0",
+  "Completed": "a1"
+ },
+ "cases": 7554,
+ "events": 65533,
+ "length": {
+  "min": 1,
+  "p10": 3,
+  "p25": 4,
+  "median": 6,
+  "p75": 11,
+  "p90": 17,
+  "p99": 38,
+  "max": 123,
+  "mean": 8.675271379401641
+ },
+ "events_on_model_activities": 53984,
+ "fraction_on_model": 0.8237681778645873,
+ "unique_projected_cases": 1511,
+ "projection": "one-hot over the 2 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2013_incidents_codes.npz"
+}

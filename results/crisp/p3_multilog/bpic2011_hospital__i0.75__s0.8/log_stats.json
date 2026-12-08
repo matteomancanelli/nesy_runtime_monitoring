@@ -1,0 +1,32 @@
+{
+ "log": "data/winkler_pm/slim/bpic2011_hospital.xes.gz",
+ "log_sha256": "9fbc1f95f73e92c158e34cda73a14a7926e13e6aaf98666091d9bae3071f0f13",
+ "model": "bpic2011_hospital__i0.75__s0.8",
+ "constraints": 6,
+ "propositions": [
+  "a0",
+  "a1"
+ ],
+ "activity_map": {
+  "administratief tarief       - eerste pol": "a0",
+  "vervolgconsult poliklinisch": "a1"
+ },
+ "cases": 1143,
+ "events": 150291,
+ "length": {
+  "min": 1,
+  "p10": 4,
+  "p25": 8,
+  "median": 55,
+  "p75": 169,
+  "p90": 334,
+  "p99": 964,
+  "max": 1814,
+  "mean": 131.48818897637796
+ },
+ "events_on_model_activities": 7410,
+ "fraction_on_model": 0.04930434956185001,
+ "unique_projected_cases": 943,
+ "projection": "one-hot over the 2 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2011_hospital_codes.npz"
+}

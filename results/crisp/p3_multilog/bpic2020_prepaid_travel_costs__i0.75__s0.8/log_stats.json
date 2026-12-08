@@ -1,0 +1,40 @@
+{
+ "log": "data/winkler_pm/slim/bpic2020_prepaid_travel_costs.xes.gz",
+ "log_sha256": "618d3843ad5f9eba9b73d2af3ef80240db5c6273201ebdef385efd4c749624ed",
+ "model": "bpic2020_prepaid_travel_costs__i0.75__s0.8",
+ "constraints": 210,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5"
+ ],
+ "activity_map": {
+  "Payment Handled": "a0",
+  "Permit SUBMITTED by EMPLOYEE": "a1",
+  "Request For Payment APPROVED by ADMINISTRATION": "a2",
+  "Request For Payment FINAL_APPROVED by SUPERVISOR": "a3",
+  "Request For Payment SUBMITTED by EMPLOYEE": "a4",
+  "Request Payment": "a5"
+ },
+ "cases": 2099,
+ "events": 18246,
+ "length": {
+  "min": 1,
+  "p10": 6,
+  "p25": 8,
+  "median": 8,
+  "p75": 10,
+  "p90": 11,
+  "p99": 15,
+  "max": 21,
+  "mean": 8.692710814673655
+ },
+ "events_on_model_activities": 11895,
+ "fraction_on_model": 0.6519237093061493,
+ "unique_projected_cases": 165,
+ "projection": "one-hot over the 6 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2020_prepaid_travel_costs_codes.npz"
+}

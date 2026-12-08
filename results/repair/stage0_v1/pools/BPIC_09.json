@@ -1,0 +1,70 @@
+{
+ "family": "BPIC",
+ "t": 9,
+ "seed": 4,
+ "size": 16,
+ "formula": "(!(F(a1 & X(F(a1 & X(F(a1))))))) & (!(F(a6 & X(F(a6 & X(F(a6))))))) & ((G((a4) -> X((!(a4)U( a7)))))) & ((F(a0) | F(a4))) & ((F(a3) | F(a1))) & ((F(a7) | F(a5))) & ((G( X(a1) -> !(a2)))) & ((G( X(a5) -> !(a3)))) & ((G( X(a2) -> !(a5)))) & ((G( X(a7) -> !(a5)))) & (G(a7 -> !(X(a6)))) & ((G(F(a4) ->!(a7)))) & ((G((a0) -> !(F(a2))))) & ((((!(a6))U(a4)) | G(!(a6)))) & ((F(a2) -> F(a4))) & ((F(a5) -> F(a7)))",
+ "activities": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8",
+  "o"
+ ],
+ "atom_code": {
+  "a0": 0,
+  "a1": 1,
+  "a2": 2,
+  "a3": 3,
+  "a4": 4,
+  "a5": 5,
+  "a6": 6,
+  "a7": 7,
+  "a8": 8
+ },
+ "constraints": [
+  "Absence3[A_Complete]",
+  "Absence3[O_Sent (mail and online)]",
+  "Alternate Response[O_Create Offer, W_Call after offers]",
+  "Choice[A_Accepted, O_Create Offer]",
+  "Choice[A_Create Application, A_Complete]",
+  "Choice[W_Call after offers, O_Created]",
+  "Not Chain Precedence[A_Concept, A_Complete]",
+  "Not Chain Precedence[A_Create Application, O_Created]",
+  "Not Chain Precedence[O_Created, A_Concept]",
+  "Not Chain Precedence[O_Created, W_Call after offers]",
+  "Not Chain Response[W_Call after offers, O_Sent (mail and online)]",
+  "Not Precedence[W_Call after offers, O_Create Offer]",
+  "Not Response[A_Accepted, A_Concept]",
+  "Precedence[O_Create Offer, O_Sent (mail and online)]",
+  "Responded Existence[A_Concept, O_Create Offer]",
+  "Responded Existence[O_Created, W_Call after offers]"
+ ],
+ "screening": {
+  "positive_fraction": 0.294125,
+  "single_violation_counts": [
+   572,
+   15,
+   9,
+   120,
+   457,
+   10,
+   84,
+   10,
+   75,
+   9,
+   354,
+   29,
+   27,
+   19,
+   14,
+   16
+  ],
+  "n_screening_traces": 8000
+ }
+}

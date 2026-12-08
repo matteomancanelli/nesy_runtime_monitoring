@@ -1,0 +1,50 @@
+{
+ "log": "data/winkler_pm/slim/bpic2015_m1.xes.gz",
+ "log_sha256": "f23796d35b22939e108ba0f3b38623fd00862b09a7780a52a9e991e72a334dea",
+ "model": "bpic2015_m1__i0.75__s0.8",
+ "constraints": 292,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8",
+  "a9",
+  "a10"
+ ],
+ "activity_map": {
+  "01_HOOFD_010": "a0",
+  "01_HOOFD_015": "a1",
+  "01_HOOFD_020": "a2",
+  "01_HOOFD_030_1": "a3",
+  "01_HOOFD_030_2": "a4",
+  "01_HOOFD_180": "a5",
+  "01_HOOFD_200": "a6",
+  "01_HOOFD_375": "a7",
+  "01_HOOFD_380": "a8",
+  "01_HOOFD_490_1": "a9",
+  "09_AH_I_010": "a10"
+ },
+ "cases": 1199,
+ "events": 52217,
+ "length": {
+  "min": 2,
+  "p10": 17,
+  "p25": 37,
+  "median": 44,
+  "p75": 53,
+  "p90": 63,
+  "p99": 87,
+  "max": 101,
+  "mean": 43.55045871559633
+ },
+ "events_on_model_activities": 11566,
+ "fraction_on_model": 0.22149874561924277,
+ "unique_projected_cases": 1091,
+ "projection": "one-hot over the 11 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2015_m1_codes.npz"
+}

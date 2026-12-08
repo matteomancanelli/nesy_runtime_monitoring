@@ -1,0 +1,57 @@
+{
+ "smoke_units": 120,
+ "families": {
+  "D": {
+   "tasks": 10,
+   "units": 40,
+   "cpu_s": 35.611290069972256,
+   "cpu_s_per_task": 3.5611290069972257,
+   "evals": 1268138,
+   "ms_per_eval": 0.02707830227938072,
+   "report_estimate_ms_per_eval": [
+    0.1,
+    0.5
+   ],
+   "success_rate": 0.725,
+   "maxrss_mb": 142.2265625
+  },
+  "P": {
+   "tasks": 10,
+   "units": 40,
+   "cpu_s": 58.8923842659868,
+   "cpu_s_per_task": 5.88923842659868,
+   "evals": 1425102,
+   "ms_per_eval": 0.039076925946358684,
+   "report_estimate_ms_per_eval": [
+    0.1,
+    0.5
+   ],
+   "success_rate": 0.675,
+   "maxrss_mb": 142.2265625
+  },
+  "BPIC": {
+   "tasks": 10,
+   "units": 40,
+   "cpu_s": 46.92382628298243,
+   "cpu_s_per_task": 4.692382628298243,
+   "evals": 1240604,
+   "ms_per_eval": 0.03608207292413294,
+   "report_estimate_ms_per_eval": [
+    0.1,
+    0.5
+   ],
+   "success_rate": 0.75,
+   "maxrss_mb": 142.2265625
+  }
+ },
+ "equiv_checks": 70,
+ "equiv_unknown": 0,
+ "cpu_s_per_task_all_families": 14.142750061894148,
+ "equiv_s_per_task_measured": 0.38076034849436835,
+ "projected_cpu_hours_at_300": 1.2102925341990431,
+ "n_tasks_per_family": 300,
+ "shrunk": false,
+ "projected_cpu_hours_at_n": 1.2102925341990431,
+ "exceeds_12h_even_at_min": false,
+ "written": "2026-12-05 08:59:21"
+}

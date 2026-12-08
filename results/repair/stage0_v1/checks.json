@@ -1,0 +1,1057 @@
+{
+ "started": "2026-12-05 08:58:00",
+ "families": {
+  "D": {
+   "rows": [
+    {
+     "task": 0,
+     "kind": "single",
+     "size": 54,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 1,
+     "kind": "double",
+     "size": 107,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 2,
+     "kind": "double",
+     "size": 57,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 3,
+     "kind": "single",
+     "size": 111,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 4,
+     "kind": "double",
+     "size": 51,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 5,
+     "kind": "double",
+     "size": 107,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 6,
+     "kind": "single",
+     "size": 56,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 7,
+     "kind": "double",
+     "size": 110,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 8,
+     "kind": "double",
+     "size": 56,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 9,
+     "kind": "single",
+     "size": 111,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 10,
+     "kind": "double",
+     "size": 56,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 11,
+     "kind": "double",
+     "size": 114,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 12,
+     "kind": "single",
+     "size": 52,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 13,
+     "kind": "double",
+     "size": 109,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 14,
+     "kind": "double",
+     "size": 50,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 15,
+     "kind": "single",
+     "size": 102,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 16,
+     "kind": "double",
+     "size": 51,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 17,
+     "kind": "double",
+     "size": 103,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 18,
+     "kind": "single",
+     "size": 53,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 19,
+     "kind": "double",
+     "size": 107,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    }
+   ],
+   "all_planted_50_of_50_clean": true,
+   "all_planted_45_of_50_noisy": true,
+   "all_planted_test_1.0": true,
+   "all_planted_success_both": true,
+   "no_corrupted_success": true,
+   "failed_generation": 0
+  },
+  "P": {
+   "rows": [
+    {
+     "task": 0,
+     "kind": "single",
+     "size": 156,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 1,
+     "kind": "double",
+     "size": 281,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 2,
+     "kind": "double",
+     "size": 125,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 3,
+     "kind": "single",
+     "size": 255,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 4,
+     "kind": "double",
+     "size": 139,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 5,
+     "kind": "double",
+     "size": 310,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 6,
+     "kind": "single",
+     "size": 137,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 7,
+     "kind": "double",
+     "size": 259,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 8,
+     "kind": "double",
+     "size": 118,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 9,
+     "kind": "single",
+     "size": 246,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 10,
+     "kind": "double",
+     "size": 135,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 11,
+     "kind": "double",
+     "size": 262,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 12,
+     "kind": "single",
+     "size": 138,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 13,
+     "kind": "double",
+     "size": 245,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 14,
+     "kind": "double",
+     "size": 162,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 15,
+     "kind": "single",
+     "size": 322,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 16,
+     "kind": "double",
+     "size": 122,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 17,
+     "kind": "double",
+     "size": 253,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 18,
+     "kind": "single",
+     "size": 136,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 19,
+     "kind": "double",
+     "size": 290,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    }
+   ],
+   "all_planted_50_of_50_clean": true,
+   "all_planted_45_of_50_noisy": true,
+   "all_planted_test_1.0": true,
+   "all_planted_success_both": true,
+   "no_corrupted_success": true,
+   "failed_generation": 0
+  },
+  "BPIC": {
+   "rows": [
+    {
+     "task": 0,
+     "kind": "single",
+     "size": 52,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 1,
+     "kind": "double",
+     "size": 110,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 2,
+     "kind": "double",
+     "size": 52,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 3,
+     "kind": "single",
+     "size": 110,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 4,
+     "kind": "double",
+     "size": 53,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 5,
+     "kind": "double",
+     "size": 124,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 6,
+     "kind": "single",
+     "size": 73,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 7,
+     "kind": "double",
+     "size": 127,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 8,
+     "kind": "double",
+     "size": 56,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 9,
+     "kind": "single",
+     "size": 120,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 10,
+     "kind": "double",
+     "size": 47,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 11,
+     "kind": "double",
+     "size": 120,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 12,
+     "kind": "single",
+     "size": 49,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 13,
+     "kind": "double",
+     "size": 119,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 14,
+     "kind": "double",
+     "size": 55,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 15,
+     "kind": "single",
+     "size": 113,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 16,
+     "kind": "double",
+     "size": 60,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 17,
+     "kind": "double",
+     "size": 114,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 18,
+     "kind": "single",
+     "size": 52,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    },
+    {
+     "task": 19,
+     "kind": "double",
+     "size": 107,
+     "planted_clean_correct": 50,
+     "planted_noisy_correct": 45,
+     "planted_test_agreement_with_labels": 1.0,
+     "planted_is_success": [
+      true,
+      true
+     ],
+     "corrupted_is_success": [
+      false,
+      false
+     ],
+     "reparse_identical": true
+    }
+   ],
+   "all_planted_50_of_50_clean": true,
+   "all_planted_45_of_50_noisy": true,
+   "all_planted_test_1.0": true,
+   "all_planted_success_both": true,
+   "no_corrupted_success": true,
+   "failed_generation": 0
+  }
+ },
+ "S0_S1_success_definition": "both methods call stage0_search.is_success with the same (labels, need); test_stage0.py::test_methods_agree_on_success re-verifies found candidates with a fresh evaluator",
+ "passed": true
+}

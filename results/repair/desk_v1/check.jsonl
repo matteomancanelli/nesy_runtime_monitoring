@@ -1,0 +1,7 @@
+{"unit": "check:response", "formula": "G((a -> F(b)))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:chain_response", "formula": "G((a -> X(b)))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:delayed", "formula": "F((a & X(X(b))))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:precedence", "formula": "((!(b) U a) | G(!(b)))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:nested", "formula": "G(((a & X(b)) -> F((c U d))))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:conj3", "formula": "((G((a -> F(b))) & G((c -> X(d)))) & F(e))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:conj6", "formula": "(((G((a -> F(b))) & G((c -> X(d)))) & (((!(f) U e) | G(!(f))) & F(a))) & (G(!((b & X(F(b))))) & G((d -> F(e)))))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}

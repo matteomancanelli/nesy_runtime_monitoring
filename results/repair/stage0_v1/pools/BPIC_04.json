@@ -1,0 +1,54 @@
+{
+ "family": "BPIC",
+ "t": 4,
+ "seed": 2,
+ "size": 8,
+ "formula": "((G( X(a7) -> !(a4)))) & ((G( X(a1) -> !(a6)))) & (G(a3 -> !(X(a0)))) & (G(a3 -> !(X(a2)))) & (G(a4 -> !(X(a6)))) & (G(a7 -> !(X(a6)))) & ((F(a7) -> F(a8))) & ((G((a3) -> F(a8))))",
+ "activities": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8",
+  "o"
+ ],
+ "atom_code": {
+  "a0": 0,
+  "a1": 1,
+  "a2": 2,
+  "a3": 3,
+  "a4": 4,
+  "a5": 5,
+  "a6": 6,
+  "a7": 7,
+  "a8": 8
+ },
+ "constraints": [
+  "Not Chain Precedence[O_Create Offer, W_Call after offers]",
+  "Not Chain Precedence[O_Sent (mail and online), A_Complete]",
+  "Not Chain Response[A_Create Application, A_Accepted]",
+  "Not Chain Response[A_Create Application, A_Concept]",
+  "Not Chain Response[O_Create Offer, O_Sent (mail and online)]",
+  "Not Chain Response[W_Call after offers, O_Sent (mail and online)]",
+  "Responded Existence[W_Call after offers, W_Complete application]",
+  "Response[A_Create Application, W_Complete application]"
+ ],
+ "screening": {
+  "positive_fraction": 0.5575,
+  "single_violation_counts": [
+   717,
+   86,
+   377,
+   102,
+   187,
+   93,
+   208,
+   552
+  ],
+  "n_screening_traces": 8000
+ }
+}

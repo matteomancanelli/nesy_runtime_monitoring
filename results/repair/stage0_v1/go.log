@@ -1,0 +1,41 @@
+2026-12-05 08:57:57 go: start pid 200901
+config.json unchanged
+2026-12-05 08:57:57 go: STATUS building pools
+2026-12-05 08:58:00 pools D done in 3s
+2026-12-05 08:58:00 pools P done in 0s
+2026-12-05 08:58:00 pools BPIC done in 0s
+2026-12-05 08:58:00 go: STATUS correctness checks
+2026-12-05 08:58:01 check D: {"all_planted_50_of_50_clean": true, "all_planted_45_of_50_noisy": true, "all_planted_test_1.0": true, "all_planted_success_both": true, "no_corrupted_success": true, "failed_generation": 0}
+2026-12-05 08:58:03 check P: {"all_planted_50_of_50_clean": true, "all_planted_45_of_50_noisy": true, "all_planted_test_1.0": true, "all_planted_success_both": true, "no_corrupted_success": true, "failed_generation": 0}
+2026-12-05 08:58:04 check BPIC: {"all_planted_50_of_50_clean": true, "all_planted_45_of_50_noisy": true, "all_planted_test_1.0": true, "all_planted_success_both": true, "no_corrupted_success": true, "failed_generation": 0}
+2026-12-05 08:58:05 spotcheck 1: brute=equal spot=equal 0.01s
+2026-12-05 08:58:05 spotcheck 2: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 3: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 4: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 5: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 6: brute=equal spot=equal 0.01s
+2026-12-05 08:58:05 spotcheck 7: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 8: brute=equal spot=equal 0.01s
+2026-12-05 08:58:05 spotcheck 9: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 10: brute=equal spot=equal 0.01s
+2026-12-05 08:58:05 spotcheck 11: brute=equal spot=equal 0.01s
+2026-12-05 08:58:05 spotcheck 12: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 13: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 14: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 15: brute=different spot=different 0.01s
+2026-12-05 08:58:05 spotcheck 16: brute=equal spot=equal 0.01s
+2026-12-05 08:58:05 spotcheck 17: brute=equal spot=equal 0.01s
+2026-12-05 08:58:06 spotcheck 18: brute=equal spot=equal 0.01s
+2026-12-05 08:58:06 spotcheck 19: brute=equal spot=equal 0.01s
+2026-12-05 08:58:06 spotcheck 20: brute=equal spot=equal 0.01s
+2026-12-05 08:58:06 spotcheck agree 20/20
+2026-12-05 08:58:06 go: STATUS smoke run (10 tasks per family) started
+2026-12-05 08:59:17 equiv start: 86 successful units, 0 checks done
+2026-12-05 08:59:21 equiv finished
+2026-12-05 08:59:21 go: STATUS full run started, 300 tasks per family
+2026-12-05 09:57:31 go: STATUS equivalence pass
+2026-12-05 09:57:31 equiv start: 2485 successful units, 70 checks done
+2026-12-05 10:00:11 equiv finished
+/home/matteo/miniconda3/envs/nesy-monitoring/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+2026-12-05 10:00:11 go: STATUS DONE, 300 tasks per family; verdict HEADROOM (Stage 1 candidate, needs approval) (summary.txt)

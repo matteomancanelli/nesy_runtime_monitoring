@@ -1,0 +1,15 @@
+{
+ "seed": 20261125,
+ "targets": {
+  "response": "G((a -> F(b)))",
+  "chain_response": "G((a -> X(b)))",
+  "delayed": "F((a & X(X(b))))",
+  "precedence": "((!(b) U a) | G(!(b)))",
+  "nested": "G(((a & X(b)) -> F((c U d))))",
+  "conj3": "((G((a -> F(b))) & G((c -> X(d)))) & F(e))",
+  "conj6": "(((G((a -> F(b))) & G((c -> X(d)))) & (((!(f) U e) | G(!(f))) & F(a))) & (G(!((b & X(F(b))))) & G((d -> F(e)))))"
+ },
+ "extra_atom": "z",
+ "timeout_s": 60,
+ "double_budget": 200000
+}

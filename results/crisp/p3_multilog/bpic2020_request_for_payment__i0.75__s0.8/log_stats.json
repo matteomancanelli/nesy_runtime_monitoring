@@ -1,0 +1,38 @@
+{
+ "log": "data/winkler_pm/slim/bpic2020_request_for_payment.xes.gz",
+ "log_sha256": "0b5c662edd7a6aae11384c4aa3f4d30d05743bd334c9058fbf81ac64f849a405",
+ "model": "bpic2020_request_for_payment__i0.75__s0.8",
+ "constraints": 122,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "activity_map": {
+  "Payment Handled": "a0",
+  "Request For Payment APPROVED by ADMINISTRATION": "a1",
+  "Request For Payment FINAL_APPROVED by SUPERVISOR": "a2",
+  "Request For Payment SUBMITTED by EMPLOYEE": "a3",
+  "Request Payment": "a4"
+ },
+ "cases": 6886,
+ "events": 36796,
+ "length": {
+  "min": 1,
+  "p10": 4,
+  "p25": 5,
+  "median": 5,
+  "p75": 6,
+  "p90": 6,
+  "p99": 11,
+  "max": 20,
+  "mean": 5.343595701423178
+ },
+ "events_on_model_activities": 31946,
+ "fraction_on_model": 0.8681921948037831,
+ "unique_projected_cases": 73,
+ "projection": "one-hot over the 5 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2020_request_for_payment_codes.npz"
+}

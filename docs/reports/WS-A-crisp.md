@@ -2,6 +2,23 @@
 
 Session report.
 
+**Status (2026-12-05, 05:35 CET): Phase 3 and Phase 4 complete. Nothing is running.** Results are in "Phase 3 results", "Decision 2.1" and "Phase 4 results" below.
+- **Phase 3.** C1 on real data replicates.
+  - Across 19 added logs and 6,387 constraints, every admitted construction agrees with Spot: 0 disagreements.
+  - Non-admitted O is wrong on the log for 2,778 of 2,992 constraints.
+  - 14 constraints were capped at 1.2 GB; none is counted as "not admitted".
+- **Phase 4.**
+  - The root network is exact on `G(a → X^k b)` for k = 25…32: 5/5 reps at every k, about 0.04 s to build, 35–54 KB.
+  - Spot fails at n=11 disjoint responses (`std::bad_alloc`, 67 s, 1,929 MiB peak), so the responses wall is at n=11.
+- **Commits.** Nothing is committed.
+
+Both runs skip recorded units, so their resume commands are no-ops now. Run them from the repo root, Phase 3 first:
+
+```bash
+setsid nohup data/venv-deepdfa/bin/python experiments/crisp/p3_multilog.py >> results/crisp/p3_multilog/driver.log 2>&1 < /dev/null &
+setsid nohup data/venv-deepdfa/bin/python experiments/crisp/p4_wall.py --wait >> results/crisp/p4_wall/p4.log 2>&1 < /dev/null &
+```
+
 **Status (2026-11-25, 02:45 CET): Phase 2 complete (E3 families and root-bit replay; see "Phase 2 results" for verdicts (a)–(c)). Nothing is running.**
 
 **Earlier status (2026-11-24, 03:00 CET): Phase 1 complete. Dashboard audit of
@@ -675,6 +692,236 @@ The per-model prefixes and mismatches are in `results/crisp/p2_replay/derived/re
 | `families.py`, `e3_families.py`, `replay_root_bits.py`, `replay_spot_alone.py`, `replay_two_step.py`, `derive_p2.py` | New |
 
 The Phase 1 regression tests passed after these edits.
+
+### Phase 3 results: the C1 per-constraint study on every real log (dispatched 2026-11-30; final)
+
+**Verdict: C1 on real data replicates.**
+- **Admitted constructions agree with Spot everywhere.** Across the 19 logs added to BPIC 2017, every admitted construction agrees with the Spot table on every completed constraint, with no exception:
+
+  | Construction | Admitted constraints | Disagreements |
+  |---|---|---|
+  | O | 3,381 | 0 |
+  | B | 5,297 | 0 |
+  | B+ | 5,297 | 0 |
+  | P | 6,373 | 0 |
+
+  No log produced a `BUG.json` and none failed.
+- **Non-admitted O is wrong on real cases.** O is not admitted on 2,992 constraints, and it is wrong on the log for **2,778 of them (92.8%)**:
+  - 2,754 give a wrong final verdict on at least one case;
+  - 24 are wrong only on stop-now bits.
+
+  That share is higher than on BPIC 2017 (184 of 230, 80%).
+- **Which logs test the claim.** Non-admitted O is wrong on at least one constraint in 16 of the 17 logs where O is not admitted on some constraint.
+  - road_traffic_fines is the exception: 3 constraints are not admitted, and O is right on every case and every sampled prefix for all three.
+  - 2 logs test nothing here, because O is admitted on all their constraints: bpic2013_open_problems (2 constraints) and bpic2011_hospital (6).
+
+**Where the rows are.**
+- Per-constraint rows: `results/crisp/p3_multilog/<model_id>/constraints.jsonl`, one record per constraint.
+- Derived tables: `results/crisp/p3_multilog/derived/{per_log.csv, per_template.csv, summary.json}`, from `experiments/crisp/derive_p3.py`.
+- Driver log: `results/crisp/p3_multilog/driver.log`.
+
+**Protocol (as Phase 1, level 1).** Each constraint of the mined model (`results/winkler_pm/models_i0.75__s0.8.json`) is compared with its own Spot table:
+- **Final verdicts:** on every distinct projected case, weighted by case count.
+- **Prefix labels:** stop-now bits and three-valued labels on every prefix of 200 seeded distinct cases.
+- **Admission:** the MONA-based certificate (D-c).
+- **Wording:** a check that MONA did not finish is "not certified", never "not admitted".
+
+Script `experiments/crisp/reallog_multi.py`, driver `experiments/crisp/p3_multilog.py`:
+- at most 4 workers, 1 thread each;
+- 1.2 GB process-tree RSS per worker and 5 GB in total;
+- 600 s per constraint;
+- a killed constraint is recorded as `cap` or `timeout` together with the stage it reached.
+
+Wall time was about 9 h 50 min, in two parts:
+- 2026-11-30 23:55 to about 07:32 on 2026-12-01, when the host went down;
+- resumed 2026-12-05 03:16, ended 05:27 (`ALL_DONE`).
+
+Nothing was lost or rerun. This was not a timing run.
+
+**Per log** (`derived/per_log.csv`):
+- *Admitted disagreeing with Spot* sums O, B, B+ and P.
+- *O wrong on the log* counts the constraints where O is not admitted, split into a wrong final verdict on at least one case and a wrong stop-now bit only.
+- The last column is the median, over the constraints with a wrong final verdict, of the number of cases that get the wrong verdict.
+- The BPIC 2017 row is the frozen Phase 1 study, read and not rerun; `derive_p3.py` reproduces its Phase 1 numbers exactly.
+- bpic2012_loan is the Phase 3 smoke test from the plan: the same script, all 23 constraints, run just before the queue.
+
+| Log | Source | Cases | Constraints | ok / cap | O / B / B+ / P admitted | Admitted disagreeing with Spot | O not admitted | O wrong on the log (final; stop-now only) | Median cases with wrong final verdict (share of log) |
+|---|---|---|---|---|---|---|---|---|---|
+| bpic2017_loan | Phase 1 (frozen) | 31,509 | 478 | 478 / 0 | 248 / 376 / 376 / 478 | 0 | 230 | 184 (163; 21) | 31,050 (99%) |
+| bpic2012_loan | Phase 3 smoke | 13,087 | 23 | 23 / 0 | 10 / 14 / 14 / 23 | 0 | 13 | 5 (5; 0) | 13,087 (100%) |
+| sepsis | Phase 3 | 1,050 | 219 | 219 / 0 | 123 / 182 / 182 / 219 | 0 | 96 | 92 (92; 0) | 594 (57%) |
+| bpic2020_international_declarations | Phase 3 | 6,449 | 407 | 407 / 0 | 207 / 322 / 322 / 407 | 0 | 200 | 172 (170; 2) | 5,286 (82%) |
+| bpic2019_purchase | Phase 3 | 251,734 | 74 | 72 / 2 | 39 / 50 / 50 / 72 | 0 | 33 | 29 (29; 0) | 69,797 (28%) |
+| bpic2018_cap | Phase 3 | 43,809 | 625 | 613 / 12 | 351 / 526 / 526 / 613 | 0 | 262 | 249 (235; 14) | 15,185 (35%) |
+| bpic2015_m1 | Phase 3 | 1,199 | 292 | 292 / 0 | 155 / 243 / 243 / 292 | 0 | 137 | 131 (131; 0) | 871 (73%) |
+| bpic2020_domestic_declarations | Phase 3 | 10,500 | 122 | 122 / 0 | 59 / 90 / 90 / 122 | 0 | 63 | 49 (49; 0) | 10,012 (95%) |
+| bpic2020_prepaid_travel_costs | Phase 3 | 2,099 | 210 | 210 / 0 | 102 / 156 / 156 / 210 | 0 | 108 | 88 (88; 0) | 1,705 (81%) |
+| bpic2020_travel_permit_data | Phase 3 | 7,065 | 222 | 222 / 0 | 119 / 186 / 186 / 222 | 0 | 103 | 100 (97; 3) | 5,106 (72%) |
+| bpic2020_request_for_payment | Phase 3 | 6,886 | 122 | 122 / 0 | 59 / 90 / 90 / 122 | 0 | 63 | 48 (48; 0) | 6,260 (91%) |
+| bpic2013_closed_problems | Phase 3 | 1,487 | 19 | 19 / 0 | 10 / 14 / 14 / 19 | 0 | 9 | 7 (6; 1) | 1,453 (98%) |
+| bpic2013_incidents | Phase 3 | 7,554 | 16 | 16 / 0 | 10 / 13 / 13 / 16 | 0 | 6 | 6 (5; 1) | 356 (5%) |
+| bpic2013_open_problems | Phase 3 | 819 | 2 | 2 / 0 | 2 / 2 / 2 / 2 | 0 | 0 | — | — |
+| bpic2011_hospital | Phase 3 | 1,143 | 6 | 6 / 0 | 6 / 6 / 6 / 6 | 0 | 0 | — | — |
+| road_traffic_fines | Phase 3 | 150,370 | 5 | 5 / 0 | 2 / 2 / 2 / 5 | 0 | 3 | 0 (0; 0) | — |
+| bpic2015_m2 | Phase 3 | 832 | 927 | 927 / 0 | 497 / 797 / 797 / 927 | 0 | 430 | 410 (409; 1) | 612 (74%) |
+| bpic2015_m3 | Phase 3 | 1,409 | 807 | 807 / 0 | 427 / 674 / 674 / 807 | 0 | 380 | 346 (346; 0) | 1,057 (75%) |
+| bpic2015_m4 | Phase 3 | 1,053 | 1,040 | 1,040 / 0 | 544 / 879 / 879 / 1,040 | 0 | 496 | 478 (478; 0) | 788 (75%) |
+| bpic2015_m5 | Phase 3 | 1,156 | 1,249 | 1,249 / 0 | 659 / 1,051 / 1,051 / 1,249 | 0 | 590 | 568 (566; 2) | 875 (76%) |
+
+**Pooled over the 20 logs by Declare template** (`derived/per_template.csv`; BPIC 2017 included; 6,865 constraints, 6,851 completed):
+
+| Template | Logs | n | ok / cap | O / B / B+ / P admitted | O not admitted | O wrong on its log (final; stop-now only) | O right on its log |
+|---|---|---|---|---|---|---|---|
+| Choice | 18 | 1,332 | 1,331 / 1 | 1,331 / 1,331 / 1,331 / 1,331 | 0 | — | — |
+| Not Chain Response | 17 | 1,012 | 1,009 / 3 | 0 / 1,009 / 1,009 / 1,009 | 1,009 | 893 (893; 0) | 116 |
+| Not Chain Precedence | 17 | 996 | 992 / 4 | 0 / 992 / 992 / 992 | 992 | 867 (867; 0) | 125 |
+| Responded Existence | 18 | 904 | 902 / 2 | 902 / 902 / 902 / 902 | 0 | — | — |
+| Not Precedence | 17 | 525 | 523 / 2 | 523 / 523 / 523 / 523 | 0 | — | — |
+| Not Response | 17 | 391 | 390 / 1 | 390 / 390 / 390 / 390 | 0 | — | — |
+| Precedence | 17 | 341 | 341 / 0 | 341 / 341 / 341 / 341 | 0 | — | — |
+| Response | 17 | 338 | 338 / 0 | 0 / 0 / 0 / 338 | 338 | 336 (306; 30) | 2 |
+| Alternate Response | 15 | 244 | 244 / 0 | 0 / 0 / 0 / 244 | 244 | 243 (237; 6) | 1 |
+| Alternate Precedence | 16 | 227 | 227 / 0 | 0 / 0 / 0 / 227 | 227 | 227 (227; 0) | 0 |
+| Absence3 | 18 | 137 | 137 / 0 | 0 / 0 / 0 / 137 | 137 | 133 (133; 0) | 4 |
+| Absence2 | 17 | 126 | 126 / 0 | 0 / 0 / 0 / 126 | 126 | 120 (120; 0) | 6 |
+| Existence1 | 20 | 124 | 124 / 0 | 124 / 124 / 124 / 124 | 0 | — | — |
+| Exactly1 | 17 | 93 | 93 / 0 | 0 / 0 / 0 / 93 | 93 | 87 (87; 0) | 6 |
+| Chain Precedence | 10 | 20 | 20 / 0 | 0 / 20 / 20 / 20 | 20 | 20 (20; 0) | 0 |
+| Chain Response | 9 | 18 | 17 / 1 | 0 / 17 / 17 / 17 | 17 | 17 (17; 0) | 0 |
+| Init | 18 | 18 | 18 / 0 | 18 / 18 / 18 / 18 | 0 | — | — |
+| Existence2 | 3 | 7 | 7 / 0 | 0 / 0 / 0 / 7 | 7 | 7 (2; 5) | 0 |
+| Existence3 | 2 | 6 | 6 / 0 | 0 / 0 / 0 / 6 | 6 | 6 (2; 4) | 0 |
+| End | 6 | 6 | 6 / 0 | 0 / 6 / 6 / 6 | 6 | 6 (6; 0) | 0 |
+
+Pooled over all 20 logs:
+- admitted O / B / B+ / P: 3,629 / 5,673 / 5,673 / 6,851, with 0 disagreements;
+- O not admitted on 3,222 constraints and wrong on 2,962 of them (91.9%): 2,917 on final verdicts, 45 on stop-now bits only;
+- 14,741,771 (constraint, case) pairs with a wrong final verdict;
+- 1 O and 2 B not certified on admission.
+
+`summary.json` has the pooled totals with and without BPIC 2017.
+
+**Admission depends only on the template.** Every template is admitted on every log or on none, as expected: admission is a property of the formula's shape, not of the data. So the new logs contribute two things:
+- they test agreement of the admitted constructions on new cases;
+- they show how often non-admission turns into wrong verdicts on real cases.
+
+They do not add new admission patterns.
+
+**Templates where O is not admitted.**
+- B rescues Not Chain Response, Not Chain Precedence, Chain Response, Chain Precedence and End.
+- Only P covers Response, Alternate Response/Precedence, Absence2/3, Exactly1 and Existence2/3.
+- Response under O behaves as in Phase 1, on all 302 completed Response constraints in Phase 3:
+  - its three-valued step labels match the table (0 three-valued mismatches);
+  - its end-of-trace verdict is wrong on 284 of them;
+  - its stop-now bits are wrong on 301 of them.
+
+  Online-equivalent step labels do not imply correct final verdicts.
+
+**Caps (14 of 6,387 Phase 3 constraints, 0.2%; 0 timeouts, 0 errors).** All 14 were killed at the 1.2 GB per-worker cap. None is counted as "not admitted", and the 1,331 Choice constraints admitted for O, B and P exclude the capped one.
+
+| Log | Index | Constraint | Stage reached | Peak tree RSS | Admission wording |
+|---|---|---|---|---|---|
+| bpic2018_cap | 93 | Choice[initialize, begin payment] | admission_O | 1,570 MiB | O not certified |
+| bpic2018_cap | 370 | Not Precedence[finish payment, mail income] | admission_B | 1,380 MiB | B not certified |
+| bpic2018_cap | 521 | Responded Existence[finish payment, decide] | admission_B | 1,439 MiB | B not certified |
+| bpic2018_cap | 31, 167, 177, 221, 232, 268, 283, 332, 365 | 3 Not Chain Response, 4 Not Chain Precedence, 1 Not Precedence, 1 Chain Response | run_B | 1,231–1,323 MiB | — |
+| bpic2019_purchase | 53, 59 | Not Response[Vendor creates invoice, Create Purchase Order Item], Responded Existence[Create Purchase Order Item, Record Invoice Receipt] | spot (reference table) | 1,543–1,567 MiB | — |
+
+The worker's own baseline on these two logs is already large: the stage markers show 0.58–1.10 GB on bpic2018_cap (43,809 cases) and 0.69–0.95 GB on bpic2019_purchase (251,734 cases). These are the log's projected case arrays held in the worker. The caps therefore reflect the 1.2 GB envelope plus the size of the log, not the cost of the construction alone. They were not rerun.
+
+**Caveats.**
+- **Models.** Each model was mined from its own log (Declare4Py, support 0.8), so no log is held out.
+- **Scope of the prefix check.** Stop-now and three-valued labels are checked on a 200-case seeded sample; final verdicts on every distinct projected case.
+- **Activity indices.** The frozen Phase 1 script matched atoms with the regex `\ba\d\b` and used a fixed-size lookup table. bpic2015 models reach a17, so the new script uses `\ba\d+\b` and a table sized to the model. Regression check: on the first 10 BPIC 2017 constraints, all 170 non-timing fields equal the frozen rows, and the regenerated `bpic2017_loan_codes.npz` equals the frozen `bpic2017_codes.npz`.
+- **Non-admission.** Non-admission is a statement over all words. 214 non-admitted constraints (260 with BPIC 2017) show no disagreement on their log. Most of them are Not Chain Response and Not Chain Precedence.
+
+### Decision 2.1: Phase 2 combined cost under both DFA construction definitions (derived from existing rows; no rerun)
+
+`experiments/crisp/derive_p2_construction.py` → `results/crisp/p2_e3/derived/combined_two_constructions.{csv,json}`. The two definitions:
+
+- **Full:** the DFA total as measured end to end. This is Spot plus our pure-Python HOA parser, the Moore minimiser and table-runner initialisation, plus monitoring of K traces.
+- **Spot alone:** Spot's own construction time, run alone (`raw/spot.jsonl`, median of 5 reps, `/usr/bin/time` wall), plus the same measured monitoring time.
+
+Spot's stage inside the timing workers is a cross-check. It roughly matches Spot alone:
+
+| Case | Spot alone | Inside the workers |
+|---|---|---|
+| delayG k=20 | 10.2 s | 10.8 s |
+| delayG k=21 | 23.7 s | 24.2 s |
+| resp n=8 | 0.88 s | 0.84 s |
+| resp n=10 | 35.4 s | 31.8 s |
+
+So the gap between the two definitions is our parser and minimiser, which is an implementation cost, not one of the paradigm.
+
+Totals at K=1000 traces, in seconds, are medians of the measured combined runs. Break-even K is computed as `K* = (C_DFA − C_other) / (T_other − T_DFA)` from the timing grid's medians. A K* above 1,000 is an extrapolation from C + K·T, not a measured point.
+
+| Case | b | DFA construction: full / Spot alone | DFA total, K=1000: full / Spot alone | Root total | B total | Cheaper vs root at K=1000 (full; Spot alone) | Break-even K vs root (full; Spot alone) | Break-even K vs B (full; Spot alone) |
+|---|---|---|---|---|---|---|---|---|
+| delayG k=20 | 1 | 35.2 / 10.2 | 35.2 / 10.2 | 52.5 | 11.5 | DFA; DFA | 680; 178 | 3,129; 817 |
+| delayG k=20 | 128 | 36.7 / 10.2 | 36.7 / 10.2 | 0.54 | 0.66 | root; root | 67,682; 17,709 | 58,627; 15,312 |
+| delayG k=21 | 1 | 83.7 / 23.7 | 83.7 / 23.7 | 53.3 | 12.1 | root; DFA | 1,457; 407 | 6,597; 1,841 |
+| delayG k=21 | 128 | 81.8 / 23.7 | 81.8 / 23.7 | 0.56 | 0.71 | root; root | 149,441; 41,725 | 130,347; 36,371 |
+| resp n=8 | 1 | 10.7 / 0.88 | 10.7 / 0.89 | 53.9 | — | DFA; DFA | 193; 15 | — |
+| resp n=8 | 128 | 10.7 / 0.88 | 10.7 / 0.88 | 0.70 | — | root; root | 18,442; 1,433 | — |
+| resp n=10 | 1 | 407 / 35.4 | 407 / 35.4 | 69.2 | — | root; DFA | 4,804; 546 | — |
+| resp n=10 | 128 | 356 / 35.4 | 356 / 35.4 | 0.96 | — | root; root | 431,574; 49,083 | — |
+
+- **Effect of the definition.** Switching from full to Spot alone moves the break-even K 3.6–13× lower. It flips the K=1000 ranking against the root network in two cases, both at b=1: delayG k=21 and resp n=10. It also flips the ranking against B in one case: delayG k=20, b=1.
+- **Batching.** At b=128 the root network stays cheaper up to K=1000 under both definitions.
+- **DeepDFA.** It is initialised from the DFA, so its total includes the DFA's full construction. It is never cheaper than the DFA at any measured K (resp only; `DeepDFA_total_s` in the CSV).
+
+### Phase 4 results: the wall points extended (author decision 2.2, confirmed 2026-12-05; final)
+
+**Verdict.**
+- **(a) Root network.** It stays exact and cheap past Spot's wall up to k=32 on `G(a → X^k b)`, 10 sizes beyond the last size Spot builds (k=21).
+- **(b) Spot on disjoint responses.** Under the Phase 2 cap, Spot fails at n=11 (`std::bad_alloc`). The responses wall therefore lies exactly between n=10 (builds) and n=11 (fails).
+
+Script `experiments/crisp/p4_wall.py`, rows in `results/crisp/p4_wall/raw/{root,spot}.jsonl`, log in `results/crisp/p4_wall/p4.log`.
+- It started after Phase 3's `ALL_DONE` and did not overlap it: (a) ran 05:27–05:30 and (b) 05:30–05:31 on 2026-12-05, then `P4_DONE`.
+- Load average was 0.74–1.00 at the start of each worker, so the measurement worker ran alone.
+- The k=25 test run during Phase 3 went to a scratch folder and is not in these rows.
+
+**(a) Root network on `G(a → X^k b)`, k = 25…32.**
+
+Protocol: the Phase 2 E3 timing task, unchanged.
+- Fresh worker, 1 thread, 2.5 GB process-tree RSS watchdog.
+- Capacity mode, L=32, b ∈ {1, 128}, 5 reps with the Phase 2 seeds.
+- Gate against the direct family evaluator on 128 timed traces plus 264 gate traces.
+- Spot cross-check off.
+
+All 40 workers returned `ok`. Per k: medians over 5 reps; *Exact* is the gate over all 5 reps, with 0 stop-now and 0 final mismatches on every prefix checked.
+
+| k | Roots | Construction | Storage | T at b=1 (ms/trace) | T at b=128 (ms/trace) | Exact on all gated prefixes | Peak worker tree RSS |
+|---|---|---|---|---|---|---|---|
+| 25 | 28 | 0.039 s | 35,188 B | 66.0 | 0.64 | yes (42,884) | 487 MiB |
+| 26 | 29 | 0.040 s | 37,596 B | 65.9 | 0.67 | yes (42,884) | 487 MiB |
+| 27 | 30 | 0.042 s | 40,084 B | 71.3 | 0.70 | yes (42,884) | 502 MiB |
+| 28 | 31 | 0.041 s | 42,652 B | 74.3 | 0.75 | yes (42,884) | 502 MiB |
+| 29 | 32 | 0.043 s | 45,300 B | 76.4 | 0.74 | yes (42,884) | 479 MiB |
+| 30 | 33 | 0.044 s | 48,028 B | 78.1 | 0.79 | yes (42,884) | 479 MiB |
+| 31 | 34 | 0.044 s | 50,836 B | 81.2 | 0.81 | yes (42,884) | 479 MiB |
+| 32 | 35 | 0.045 s | 53,724 B | 86.4 | 0.85 | yes (42,884) | 479 MiB |
+
+- **Growth.** Roots stay k+3, construction stays at about 0.04 s, and storage grows by 2.4–2.9 KB per step of k.
+- **Memory.** The worker's Python and torch baseline is 453–454 MiB; building the network adds at most 3.6 MiB of RSS. The peak tree RSS above also includes the gate and timing runs.
+- **The DFA side.** The minimal DFA of this family has 2^k + 2 states (Phase 2 table: 2,097,154 at k=21), so at k=32 it has about 4.3 × 10^9 states. That size is intrinsic to the language, not an artefact of Spot.
+- **What this does not show.** It shows nothing about GPU behaviour. Bounded forward state does not bound full-trace autograd storage.
+
+**(b) Spot on n=11 disjoint responses.** One build, rep 0, of Spot 2.16.3 `ltlf2dfa -H` (default MTDFA pipeline). It ran under the Phase 2 caps (`ulimit -v` 2.5 GB, 900 s), alone.
+
+| n | Status | How it failed | Wall | Peak RSS (`/usr/bin/time`) |
+|---|---|---|---|---|
+| 10 (Phase 2) | ok, 1,024 states | — | 35.4 s [34.1, 35.9] | 971 MiB |
+| **11 (Phase 4)** | **cap** | `std::bad_alloc` under the 2.5 GB address-space cap (rc=2) | 67.4 s | 1,929 MiB |
+| 12 (Phase 2) | cap | `BDD error: Out of memory` | 160.7 s | — |
+
+The Phase 2 note "the wall there lies at n=11 or n=12" now resolves to n=11.
+
+**Caps statement.** Both walls are walls of Spot under this envelope:
+- **Envelope:** 2.5 GB per worker, on a host with 7 GB visible to the VM.
+- **Comparison:** Winkler et al. used 32 GB, so on their host Spot would reach larger sizes. We did not test 32 GB.
+- **What survives any memory budget:** the minimal DFA of `G(a → X^k b)` has exponentially many states, while the root network grows linearly (k+3 roots).
+- **Root network:** it never approached its cap here.
 
 ### Real-log level-1 smoke result (4 constraints; superseded by the full study above)
 

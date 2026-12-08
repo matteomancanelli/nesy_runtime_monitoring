@@ -1,0 +1,13 @@
+{"min": 1, "p10": 1, "p25": 2, "median": 2, "p75": 3, "p90": 5, "p99": 9, "max": 22, "mean": 2.8705738705738706} 819 90
+[stage] spot rss=468115456
+[stage] hoa_parse (235 bytes of HOA) rss=468754432
+[stage] split_minimize rss=468758528
+[stage] flags rss=469975040
+[stage] runner_init states=2
+0 Existence1[Accepted] distinct=90 O:A0 B:A0 B+:A0 P:A0 (0.5s)
+[stage] spot rss=486178816
+[stage] hoa_parse (226 bytes of HOA) rss=486178816
+[stage] split_minimize rss=486178816
+[stage] flags rss=486178816
+[stage] runner_init states=3
+1 Init[Accepted] distinct=90 O:A0 B:A0 B+:A0 P:A0 (0.4s)

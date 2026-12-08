@@ -1,0 +1,185 @@
+{
+ "updated": "2026-12-05 05:27:00",
+ "logs": {
+  "sepsis__i0.75__s0.8": {
+   "constraints": 219,
+   "recorded": 219,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2020_international_declarations__i0.75__s0.8": {
+   "constraints": 407,
+   "recorded": 407,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2019_purchase__i0.75__s0.8": {
+   "constraints": 74,
+   "recorded": 74,
+   "not_ok": 2,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2018_cap__i0.75__s0.8": {
+   "constraints": 625,
+   "recorded": 625,
+   "not_ok": 12,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2015_m1__i0.75__s0.8": {
+   "constraints": 292,
+   "recorded": 292,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2020_domestic_declarations__i0.75__s0.8": {
+   "constraints": 122,
+   "recorded": 122,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2020_prepaid_travel_costs__i0.75__s0.8": {
+   "constraints": 210,
+   "recorded": 210,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2020_travel_permit_data__i0.75__s0.8": {
+   "constraints": 222,
+   "recorded": 222,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2020_request_for_payment__i0.75__s0.8": {
+   "constraints": 122,
+   "recorded": 122,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2013_closed_problems__i0.75__s0.8": {
+   "constraints": 19,
+   "recorded": 19,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2013_incidents__i0.75__s0.8": {
+   "constraints": 16,
+   "recorded": 16,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2013_open_problems__i0.75__s0.8": {
+   "constraints": 2,
+   "recorded": 2,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2011_hospital__i0.75__s0.8": {
+   "constraints": 6,
+   "recorded": 6,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "road_traffic_fines__i0.75__s0.8": {
+   "constraints": 5,
+   "recorded": 5,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2015_m2__i0.75__s0.8": {
+   "constraints": 927,
+   "recorded": 927,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2015_m3__i0.75__s0.8": {
+   "constraints": 807,
+   "recorded": 807,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2015_m4__i0.75__s0.8": {
+   "constraints": 1040,
+   "recorded": 1040,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  },
+  "bpic2015_m5__i0.75__s0.8": {
+   "constraints": 1249,
+   "recorded": 1249,
+   "not_ok": 0,
+   "bug": false,
+   "failed": false,
+   "running": false,
+   "tree_rss_MiB": null,
+   "peak_tree_rss_MiB": null
+  }
+ }
+}

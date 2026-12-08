@@ -1,0 +1,59 @@
+{"unit": "check:response", "formula": "G((a -> F(b)))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:chain_response", "formula": "G((a -> X(b)))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:delayed", "formula": "F((a & X(X(b))))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:precedence", "formula": "((!(b) U a) | G(!(b)))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:nested", "formula": "G(((a & X(b)) -> F((c U d))))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:conj3", "formula": "((G((a -> F(b))) & G((c -> X(d)))) & F(e))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "check:conj6", "formula": "(((G((a -> F(b))) & G((c -> X(d)))) & (((!(f) U e) | G(!(f))) & F(a))) & (G(!((b & X(F(b))))) & G((d -> F(e)))))", "n_formulas": 21, "n_trace_evals": 2100, "mismatches": 0}
+{"unit": "base:response", "formula": "G((a -> F(b)))", "size": 5, "n_roots": 2, "t_roots_s": 0.012349754004389979, "n_states": 2, "t_states_s": 0.013237274994025938, "n_traces": 200, "mean_len": 11.825}
+reuse response done
+{"unit": "base:chain_response", "formula": "G((a -> X(b)))", "size": 5, "n_roots": 4, "t_roots_s": 0.012734461997752078, "n_states": 3, "t_states_s": 1.3738987036049366e-05, "n_traces": 200, "mean_len": 11.71}
+reuse chain_response done
+{"unit": "base:delayed", "formula": "F((a & X(X(b))))", "size": 6, "n_roots": 4, "t_roots_s": 0.016861713011167012, "n_states": 5, "t_states_s": 0.017065959007595666, "n_traces": 200, "mean_len": 11.115}
+reuse delayed done
+{"unit": "base:precedence", "formula": "((!(b) U a) | G(!(b)))", "size": 8, "n_roots": 2, "t_roots_s": 0.014280381001299247, "n_states": 3, "t_states_s": 0.014560188996256329, "n_traces": 200, "mean_len": 11.585}
+reuse precedence done
+{"unit": "base:nested", "formula": "G(((a & X(b)) -> F((c U d))))", "size": 10, "n_roots": 5, "t_roots_s": 0.016926067997701466, "n_states": 5, "t_states_s": 0.03196017500886228, "n_traces": 200, "mean_len": 11.215}
+reuse nested done
+{"unit": "base:conj3", "formula": "((G((a -> F(b))) & G((c -> X(d)))) & F(e))", "size": 14, "n_roots": 7, "t_roots_s": 0.014662404006230645, "n_states": 9, "t_states_s": 0.18399021100776736, "n_traces": 200, "mean_len": 11.385}
+reuse conj3 done
+{"unit": "base:conj6", "formula": "(((G((a -> F(b))) & G((c -> X(d)))) & (((!(f) U e) | G(!(f))) & F(a))) & (G(!((b & X(F(b))))) & G((d -> F(e)))))", "size": 37, "n_roots": 13, "t_roots_s": 0.05639356300525833, "n_states": null, "t_states_s": null, "n_traces": 200, "mean_len": 11.305}
+reuse conj6 done
+timing response done
+timing chain_response done
+timing delayed done
+timing precedence done
+timing nested done
+timing conj3 done
+timing conj6 done
+{"unit": "double:response:26:1", "n_eval": 11083, "n_consistent": 2, "first_consistent": 7361, "t_search_s": 0.17681866300699767}
+{"unit": "double:response:48:9", "n_eval": 15557, "n_consistent": 27, "first_consistent": 122, "t_search_s": 0.28665339401050005}
+{"unit": "double:response:30:50", "n_eval": 19267, "n_consistent": 1070, "first_consistent": 12, "t_search_s": 0.382889836007962}
+{"unit": "double:response:0:54", "n_eval": 16624, "n_consistent": 35, "first_consistent": 371, "t_search_s": 0.8834220840071794}
+search response done
+{"unit": "double:chain_response:49:2", "n_eval": 19249, "n_consistent": 35, "first_consistent": 362, "t_search_s": 0.29639992499141954}
+{"unit": "double:chain_response:49:2", "n_eval": 19249, "n_consistent": 35, "first_consistent": 362, "t_search_s": 0.14302611800667364}
+{"unit": "double:chain_response:64:52", "n_eval": 10395, "n_consistent": 91, "first_consistent": 65, "t_search_s": 0.15571911200822797}
+{"unit": "double:chain_response:20:13", "n_eval": 13377, "n_consistent": 109, "first_consistent": 80, "t_search_s": 0.11220568600401748}
+search chain_response done
+{"unit": "double:delayed:4:70", "n_eval": 27729, "n_consistent": 10, "first_consistent": 494, "t_search_s": 0.4291144129965687}
+{"unit": "double:delayed:14:27", "n_eval": 20263, "n_consistent": 18, "first_consistent": 913, "t_search_s": 0.31259849699563347}
+{"unit": "double:delayed:40:66", "n_eval": 16638, "n_consistent": 0, "first_consistent": null, "t_search_s": 0.3341415489994688}
+{"unit": "double:delayed:53:48", "n_eval": 23182, "n_consistent": 16, "first_consistent": 1717, "t_search_s": 3.1451497099915287}
+search delayed done
+{"unit": "double:precedence:14:89", "n_eval": 33686, "n_consistent": 280, "first_consistent": 151, "t_search_s": 0.48875928499910515}
+{"unit": "double:precedence:33:3", "n_eval": 33612, "n_consistent": 47, "first_consistent": 530, "t_search_s": 0.45362765798927285}
+{"unit": "double:precedence:16:12", "n_eval": 6275, "n_consistent": 14, "first_consistent": 291, "t_search_s": 0.05536094399576541}
+{"unit": "double:precedence:10:49", "n_eval": 28587, "n_consistent": 105, "first_consistent": 2, "t_search_s": 0.322100118995877}
+search precedence done
+{"unit": "double:nested:133:59", "n_eval": 96153, "n_consistent": 4, "first_consistent": 3709, "t_search_s": 3.106291507006972}
+{"unit": "double:nested:185:75", "n_eval": 136930, "n_consistent": 60, "first_consistent": 5198, "t_search_s": 11.131299658009084}
+{"unit": "double:nested:65:154", "n_eval": 110296, "n_consistent": 32, "first_consistent": 4599, "t_search_s": 8.696279734998825}
+{"unit": "double:nested:195:133", "n_eval": 132170, "n_consistent": 506, "first_consistent": 29, "t_search_s": 10.313836404995527}
+search nested done
+{"unit": "double:conj3:127:342", "n_eval": 200000, "n_consistent": 250, "first_consistent": 80, "t_search_s": 3.2014605609874707}
+{"unit": "double:conj3:151:27", "n_eval": 200000, "n_consistent": 45, "first_consistent": 3365, "t_search_s": 5.848932357010199}
+{"unit": "double:conj3:34:48", "n_eval": 200000, "n_consistent": 8, "first_consistent": 3231, "t_search_s": 16.902190620006877}
+{"unit": "double:conj3:121:230", "n_eval": 200000, "n_consistent": 503, "first_consistent": 52, "t_search_s": 11.516021736999392}
+search conj3 done
+

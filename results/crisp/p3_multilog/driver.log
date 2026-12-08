@@ -1,0 +1,69 @@
+2026-11-30 23:55:38 driver start: 18 logs, 4 workers, RSS cap 1288490188 B, constraint cap 600 s
+2026-11-30 23:55:38 start sepsis__i0.75__s0.8 pid 253523
+2026-11-30 23:55:38 start bpic2020_international_declarations__i0.75__s0.8 pid 253524
+2026-11-30 23:55:38 start bpic2019_purchase__i0.75__s0.8 pid 253525
+2026-11-30 23:55:38 start bpic2018_cap__i0.75__s0.8 pid 253526
+2026-12-01 00:11:05 bpic2019_purchase__i0.75__s0.8 constraint 59 Responded Existence[Create Purchase Order Item, Record Invoice Receipt]: cap at stage spot (memory cap: process tree RSS 1643401216 > 1288490188 B)
+2026-12-01 00:11:05 start bpic2019_purchase__i0.75__s0.8 pid 261575
+2026-12-01 00:12:16 sepsis__i0.75__s0.8: done
+2026-12-01 00:12:16 start bpic2015_m1__i0.75__s0.8 pid 262167
+2026-12-01 00:14:30 bpic2020_international_declarations__i0.75__s0.8: done
+2026-12-01 00:14:30 start bpic2020_domestic_declarations__i0.75__s0.8 pid 263325
+2026-12-01 00:15:32 bpic2019_purchase__i0.75__s0.8 constraint 53 Not Response[Vendor creates invoice, Create Purchase Order Item]: cap at stage spot (memory cap: process tree RSS 1617506304 > 1288490188 B)
+2026-12-01 00:15:32 start bpic2019_purchase__i0.75__s0.8 pid 263989
+2026-12-01 00:15:59 bpic2020_domestic_declarations__i0.75__s0.8: done
+2026-12-01 00:15:59 start bpic2020_prepaid_travel_costs__i0.75__s0.8 pid 264289
+2026-12-01 00:19:52 bpic2020_prepaid_travel_costs__i0.75__s0.8: done
+2026-12-01 00:19:52 start bpic2020_travel_permit_data__i0.75__s0.8 pid 266364
+2026-12-01 00:28:34 bpic2019_purchase__i0.75__s0.8: done
+2026-12-01 00:28:34 start bpic2020_request_for_payment__i0.75__s0.8 pid 270502
+2026-12-01 00:29:52 bpic2020_request_for_payment__i0.75__s0.8: done
+2026-12-01 00:29:52 start bpic2013_closed_problems__i0.75__s0.8 pid 271463
+2026-12-01 00:30:21 bpic2013_closed_problems__i0.75__s0.8: done
+2026-12-01 00:30:21 start bpic2013_incidents__i0.75__s0.8 pid 271727
+2026-12-01 00:31:34 bpic2013_incidents__i0.75__s0.8: done
+2026-12-01 00:31:34 start bpic2013_open_problems__i0.75__s0.8 pid 272302
+2026-12-01 00:31:37 bpic2013_open_problems__i0.75__s0.8: done
+2026-12-01 00:31:37 start bpic2011_hospital__i0.75__s0.8 pid 272338
+2026-12-01 00:37:46 bpic2020_travel_permit_data__i0.75__s0.8: done
+2026-12-01 00:37:46 start road_traffic_fines__i0.75__s0.8 pid 275234
+2026-12-01 00:37:52 road_traffic_fines__i0.75__s0.8: done
+2026-12-01 00:37:52 start bpic2015_m2__i0.75__s0.8 pid 275300
+2026-12-01 00:41:20 bpic2011_hospital__i0.75__s0.8: done
+2026-12-01 00:41:20 start bpic2015_m3__i0.75__s0.8 pid 276800
+2026-12-01 00:49:04 bpic2018_cap__i0.75__s0.8 constraint 167 Not Chain Precedence[begin editing, initialize]: cap at stage run_B (memory cap: process tree RSS 1301385216 > 1288490188 B)
+2026-12-01 00:49:04 start bpic2018_cap__i0.75__s0.8 pid 280308
+2026-12-01 01:12:29 bpic2015_m1__i0.75__s0.8: done
+2026-12-01 01:12:29 start bpic2015_m4__i0.75__s0.8 pid 290723
+2026-12-01 02:24:24 bpic2018_cap__i0.75__s0.8 constraint 365 Not Precedence[finish payment, begin payment]: cap at stage run_B (memory cap: process tree RSS 1360068608 > 1288490188 B)
+2026-12-01 02:24:24 start bpic2018_cap__i0.75__s0.8 pid 322820
+2026-12-01 02:29:33 bpic2018_cap__i0.75__s0.8 constraint 93 Choice[initialize, begin payment]: cap at stage admission_O (memory cap: process tree RSS 1646686208 > 1288490188 B)
+2026-12-01 02:29:33 start bpic2018_cap__i0.75__s0.8 pid 325120
+2026-12-01 03:01:01 bpic2018_cap__i0.75__s0.8 constraint 177 Not Chain Precedence[begin payment, mail valid]: cap at stage run_B (memory cap: process tree RSS 1292939264 > 1288490188 B)
+2026-12-01 03:01:01 start bpic2018_cap__i0.75__s0.8 pid 338913
+2026-12-01 03:03:53 bpic2018_cap__i0.75__s0.8 constraint 268 Not Chain Response[begin payment, mail valid]: cap at stage run_B (memory cap: process tree RSS 1290469376 > 1288490188 B)
+2026-12-01 03:03:53 start bpic2018_cap__i0.75__s0.8 pid 340182
+2026-12-01 03:40:57 bpic2015_m3__i0.75__s0.8: done
+2026-12-01 03:40:57 start bpic2015_m5__i0.75__s0.8 pid 356410
+2026-12-01 05:05:02 bpic2015_m2__i0.75__s0.8: done
+2026-12-01 05:08:54 bpic2015_m4__i0.75__s0.8: done
+2026-12-01 05:10:56 bpic2018_cap__i0.75__s0.8 constraint 521 Responded Existence[finish payment, decide]: cap at stage admission_B (memory cap: process tree RSS 1509048320 > 1288490188 B)
+2026-12-01 05:10:56 start bpic2018_cap__i0.75__s0.8 pid 395682
+2026-12-01 05:25:41 bpic2018_cap__i0.75__s0.8 constraint 221 Not Chain Precedence[insert document, decide]: cap at stage run_B (memory cap: process tree RSS 1306357760 > 1288490188 B)
+2026-12-01 05:25:41 start bpic2018_cap__i0.75__s0.8 pid 401611
+2026-12-01 05:34:34 bpic2018_cap__i0.75__s0.8 constraint 283 Not Chain Response[decide, mail income]: cap at stage run_B (memory cap: process tree RSS 1387098112 > 1288490188 B)
+2026-12-01 05:34:34 start bpic2018_cap__i0.75__s0.8 pid 405157
+2026-12-01 07:28:51 bpic2018_cap__i0.75__s0.8 constraint 232 Not Chain Precedence[mail income, finish payment]: cap at stage run_B (memory cap: process tree RSS 1329369088 > 1288490188 B)
+2026-12-01 07:28:51 start bpic2018_cap__i0.75__s0.8 pid 449907
+2026-12-01 07:31:42 bpic2018_cap__i0.75__s0.8 constraint 370 Not Precedence[finish payment, mail income]: cap at stage admission_B (memory cap: process tree RSS 1446932480 > 1288490188 B)
+2026-12-01 07:31:42 start bpic2018_cap__i0.75__s0.8 pid 450645
+2026-12-05 03:16:50 driver start: 18 logs, 4 workers, RSS cap 1288490188 B, constraint cap 600 s
+2026-12-05 03:16:50 start bpic2018_cap__i0.75__s0.8 pid 85264
+2026-12-05 03:16:50 start bpic2015_m5__i0.75__s0.8 pid 85265
+2026-12-05 03:22:57 bpic2018_cap__i0.75__s0.8 constraint 332 Not Chain Response[mail valid, finish payment]: cap at stage run_B (memory cap: process tree RSS 1291341824 > 1288490188 B)
+2026-12-05 03:22:57 start bpic2018_cap__i0.75__s0.8 pid 88266
+2026-12-05 04:44:19 bpic2015_m5__i0.75__s0.8: done
+2026-12-05 04:53:24 bpic2018_cap__i0.75__s0.8 constraint 31 Chain Response[mail income, mail valid]: cap at stage run_B (memory cap: process tree RSS 1316311040 > 1288490188 B)
+2026-12-05 04:53:24 start bpic2018_cap__i0.75__s0.8 pid 130351
+2026-12-05 05:27:00 bpic2018_cap__i0.75__s0.8: done
+2026-12-05 05:27:00 ALL_DONE

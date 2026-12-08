@@ -1,0 +1,11 @@
+2026-12-05 08:53:39 waiter: start pid 199516
+2026-12-05 08:53:39 waiter: ALL_DONE found in results/crisp/p3_multilog/driver.log
+2026-12-05 08:53:39 waiter: quiet poll 1/11
+2026-12-05 08:54:37 waiter: quiet poll 2/11
+2026-12-05 08:55:32 waiter: quiet poll 3/11
+2026-12-05 08:56:25 waiter: start pid 200397
+2026-12-05 08:56:25 waiter: ALL_DONE found in results/crisp/p3_multilog/driver.log
+2026-12-05 08:56:25 waiter: quiet poll, 0 s since the first quiet poll
+2026-12-05 08:57:21 waiter: quiet poll, 56 s since the first quiet poll
+2026-12-05 08:57:57 waiter: stopped by the author's go-ahead; starting stage0_go.sh directly
+2026-12-05 08:58:17 waiter: quiet poll, 112 s since the first quiet poll

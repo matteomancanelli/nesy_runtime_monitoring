@@ -1,0 +1,32 @@
+{
+ "log": "data/winkler_pm/slim/bpic2012_loan.xes.gz",
+ "log_sha256": "07923bb3e06381c6d11e054e94ca77919d0d14bf46ed8b08a8e3d2b578145e47",
+ "model": "bpic2012_loan__i0.75__s0.8",
+ "constraints": 23,
+ "propositions": [
+  "a0",
+  "a1"
+ ],
+ "activity_map": {
+  "A_PARTLYSUBMITTED": "a0",
+  "A_SUBMITTED": "a1"
+ },
+ "cases": 13087,
+ "events": 262200,
+ "length": {
+  "min": 3,
+  "p10": 3,
+  "p25": 3,
+  "median": 11,
+  "p75": 31,
+  "p90": 47,
+  "p99": 85,
+  "max": 175,
+  "mean": 20.035149384885763
+ },
+ "events_on_model_activities": 26174,
+ "fraction_on_model": 0.09982456140350877,
+ "unique_projected_cases": 131,
+ "projection": "one-hot over the 2 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2012_loan_codes.npz"
+}

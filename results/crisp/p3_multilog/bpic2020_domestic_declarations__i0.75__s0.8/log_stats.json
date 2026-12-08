@@ -1,0 +1,38 @@
+{
+ "log": "data/winkler_pm/slim/bpic2020_domestic_declarations.xes.gz",
+ "log_sha256": "afd8f904e2826400b4a92b2c6674d4d8636a1a04718d6f69ca007b08afe23865",
+ "model": "bpic2020_domestic_declarations__i0.75__s0.8",
+ "constraints": 122,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4"
+ ],
+ "activity_map": {
+  "Declaration APPROVED by ADMINISTRATION": "a0",
+  "Declaration FINAL_APPROVED by SUPERVISOR": "a1",
+  "Declaration SUBMITTED by EMPLOYEE": "a2",
+  "Payment Handled": "a3",
+  "Request Payment": "a4"
+ },
+ "cases": 10500,
+ "events": 56437,
+ "length": {
+  "min": 1,
+  "p10": 4,
+  "p25": 5,
+  "median": 5,
+  "p75": 6,
+  "p90": 6,
+  "p99": 11,
+  "max": 24,
+  "mean": 5.374952380952381
+ },
+ "events_on_model_activities": 49948,
+ "fraction_on_model": 0.8850222371848255,
+ "unique_projected_cases": 82,
+ "projection": "one-hot over the 5 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2020_domestic_declarations_codes.npz"
+}

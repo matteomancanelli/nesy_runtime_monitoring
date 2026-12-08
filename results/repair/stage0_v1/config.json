@@ -1,0 +1,98 @@
+{
+ "name": "stage0_v1",
+ "frozen": "2026-12-05, before the first timed task",
+ "question": "Does matched symbolic search leave headroom for a learned ranker on hard repair tasks?",
+ "families": {
+  "D": "H7 plants (results/learn_spec_b/h7b_v1/plants.jsonl), seeds 0-9, sizes 8 and 16; train(800)/test(1000) splits replayed with H7 code, sha256 checked",
+  "P": "Dwyer patterns x scopes (absence, existence, universality, precedence, response x global, before, after, between, after_until; 2898 instances over 6 activities); log from H7's workflow simulator (6 activities, 1100 traces); mined at 100% support on log[:300]; planted with H7 plant_constraints/Proposals/sample_split on log[300:]",
+  "BPIC": "results/winkler_pm/models_i0.9__s0.8.json model bpic2017_loan__i0.9__s0.8 (478 constraints, 9 activities + 'o' for others); 1100 real traces sampled from data/crisp/bpic2017_codes.npz; planted as P"
+ },
+ "targets_per_family": 20,
+ "target_index": "t = 0..19: seed = t // 2, size = 8 if t even else 16 (8 is the prefix of the 16 plant)",
+ "tasks_per_family": {
+  "planned": 300,
+  "min_after_shrink": 100,
+  "shrink_rule": "if the smoke estimate exceeds 12 CPU-hours for all families, keep the prefix i < n with the largest n in [100, 300] that fits; never below 100"
+ },
+ "task_definition": {
+  "index": "i = 0..n-1; target t = i % 20; kind = single if i % 3 == 0 else double; rng = random.Random(f'stage0-{family}-{i}')",
+  "training_sample": "25 positive + 25 negative traces drawn from the target's train pool (clean labels = target verdicts), shuffled",
+  "noise": "10%: labels of 5 of the 50 traces flipped (rng.sample); 0%: clean labels",
+  "edit_atoms": "atoms of the target + the first family activity (in atom_code order) not used by the target",
+  "corruption": "single: one uniform edit of the target; double: e1 uniform, e2 uniform among edits of e1(target) at a path disjoint from e1's path",
+  "rejections": "identity; invisible (corrupted formula already a success under the clean or the noisy labels); for doubles, not interacting = some single edit of the corrupted formula is a success under the clean labels",
+  "max_attempts": 400,
+  "failed_generation": "task excluded from all denominators and reported per family",
+  "held_out": "all Stage 0 tasks are held out: nothing is trained in Stage 0"
+ },
+ "grammar": {
+  "closed_under_inverses": true,
+  "edits_cost1": [
+   "atom_sub p->q (q in edit atoms)",
+   "negate u->!u",
+   "unnegate !x->x",
+   "unary_swap within {X, WX, F, G}",
+   "binary_swap all ordered pairs within {&, |, ->}, U<->R",
+   "insert_unary u->O(u), O in {X, WX, F, G}",
+   "delete_unary O(x)->x"
+  ],
+  "edits_cost2": [
+   "insert_literal u->(u op l), op in {&, |}, l in {p, !p}",
+   "delete_literal (x op l)->x, l a literal"
+  ],
+  "no_conjunct_level_edits": "dropped: not closable under inverses across libraries",
+  "generator_order": "occurrences in pre-order; at each occurrence edit types in the listed order, arguments in sorted order"
+ },
+ "verifier": "Stage 0 numpy table (experiments/repair/stage0_core.py), LTLf finite-trace semantics, incremental ancestor-only check; identical object for S0 and S1",
+ "evaluation": "verdicts of one new candidate on the 50 training traces; candidates identified by structural hash; a candidate already evaluated in the unit is skipped and not counted",
+ "budget_evaluations": 100000,
+ "max_edit_depth": 2,
+ "success": "#training traces where candidate verdict == the unit's labels >= the same count for the planted formula under those labels (clean: 50/50; noisy: the planted formula's agreement with the noisy labels, 45/50)",
+ "methods": {
+  "S0": "cost-ordered BFS: all single edits of psi0 in (cost, generator order); then for each level-1 candidate in that order, its single edits in (cost, generator order)",
+  "S1": "sensitivity localiser, best-first: frontier key (training errors, depth, creation order); children of B = sites ordered by (-fix, -depth, pre-order), edits within a site in (cost, generator order); fix(u) = misclassified traces corrected by replacing u with true or false; sensitivity checks timed but not counted as evaluations; no learned or fitted prior",
+  "same_information": "both receive the corrupted formula, the edit atoms, the 50 training traces and the unit's labels, nothing else"
+ },
+ "unit": "(family, task, method, noise); one JSONL record each",
+ "metrics": {
+  "success_at_k": [
+   10,
+   100,
+   1000,
+   10000,
+   100000
+  ],
+  "evaluations_to_success": "evals counter at the first success",
+  "time_to_success": "wall seconds from method start to first success, including S1 sensitivity checks; failures = +inf",
+  "exact_recovery": "found candidate structurally identical to the planted formula (same parse tree)",
+  "language_equivalence": "Spot 2.16.3 ltlf2dfa on !((target) <-> (candidate)) over the family's one-hot letters (+ all-false letter for BPIC 'o'); 600 MB address-space cap, 60 s per check; failures reported as unknown; checked for every successful unit (deduplicated by candidate)",
+  "test_agreement": "fraction of the 1000 test traces (clean labels) on which the found candidate agrees with the planted formula"
+ },
+ "decision": {
+  "h": "per family f: h_f = 1 - success@100(S1) over double units of f, pooled over noise 0 and 10 (also reported per noise level)",
+  "no_go_1": "h_f < 0.20 in every family",
+  "no_go_2": "median over all double units (all families, both noise levels) of S0 time to success < 1 s (failures +inf); also reported per family",
+  "otherwise": "headroom exists; Stage 1 becomes a candidate and needs separate approval",
+  "confidence": "Wilson 95% interval for each h_f; bootstrap 95% interval (2000 resamples, seed 0) for the median S0 time",
+  "reading": "result reported as headroom (or not) for a ranker, not as evidence that learning works; no headroom closes the route"
+ },
+ "smoke": "tasks i < 10 per family, identical definitions; its units are the first units of the full run and are not recomputed",
+ "order": "units processed task by task: i ascending, families interleaved (D, P, BPIC), then S0 then S1, noise 0 then 10",
+ "resources": {
+  "processes": 2,
+  "threads_per_process": 1,
+  "address_space_cap_bytes": 1073741824,
+  "pause_if_MemAvailable_below_MB": 1536,
+  "equivalence_pass": "1 python process + 1 Spot child (cap 600 MB)"
+ },
+ "code": [
+  "experiments/repair/stage0_core.py",
+  "stage0_grammar.py",
+  "stage0_data.py",
+  "stage0_search.py",
+  "stage0_equiv.py",
+  "stage0_run.py",
+  "stage0_go.sh",
+  "stage0_waiter.sh"
+ ]
+}

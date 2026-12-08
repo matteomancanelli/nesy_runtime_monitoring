@@ -1,0 +1,167 @@
+{
+ "pairs": 20,
+ "agree": 20,
+ "rows": [
+  {
+   "a": "F(F(F(t1)))",
+   "b": "F(F(F(F(t1))))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.014897410001140088,
+   "agree": true
+  },
+  {
+   "a": "t0",
+   "b": "(t0 | !(t0))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.010975081000651699,
+   "agree": true
+  },
+  {
+   "a": "X(WX((t3 R t0)))",
+   "b": "(X(WX((t3 R t0))) & t2)",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.008728927001357079,
+   "agree": true
+  },
+  {
+   "a": "((t0 U WX(t2)) -> X(t4))",
+   "b": "((t0 U X(WX(t2))) -> X(t4))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.009978064001188613,
+   "agree": true
+  },
+  {
+   "a": "t2",
+   "b": "t1",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.008638981998956297,
+   "agree": true
+  },
+  {
+   "a": "X((t4 -> (t5 U t2)))",
+   "b": "X((t4 -> ((t5 | t2) U t2)))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.00792482200631639,
+   "agree": true
+  },
+  {
+   "a": "X((t3 R WX(t0)))",
+   "b": "X(((t3 R WX(t0)) & t2))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.009530401999654714,
+   "agree": true
+  },
+  {
+   "a": "((F(t4) -> (t4 U t5)) R F(X(t4)))",
+   "b": "(((F(t4) | t1) -> (t4 U t5)) R F(X(t4)))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.009167795004032087,
+   "agree": true
+  },
+  {
+   "a": "t3",
+   "b": "(t3 | !(t2))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.008792266999080312,
+   "agree": true
+  },
+  {
+   "a": "(G(t2) R X(G(t3)))",
+   "b": "(G(t2) R (X(G(t3)) & t2))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.008834072999889031,
+   "agree": true
+  },
+  {
+   "a": "(((t1 -> t4) R (t3 & t4)) R G(G(t1)))",
+   "b": "((((t1 -> t4) R (t3 & t4)) R G(G(t1))) & !(t2))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.008213645000068936,
+   "agree": true
+  },
+  {
+   "a": "t0",
+   "b": "(t0 | t2)",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.009443164999538567,
+   "agree": true
+  },
+  {
+   "a": "(t3 R (X(t0) U X(t2)))",
+   "b": "(t3 R (t0 U X(t2)))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.00983437000104459,
+   "agree": true
+  },
+  {
+   "a": "(t3 | X(X(t1)))",
+   "b": "(t3 | X(X((t1 | t2))))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.008854674000758678,
+   "agree": true
+  },
+  {
+   "a": "!(t0)",
+   "b": "(!(t0) | !(t2))",
+   "brute_le6": "different",
+   "spot": "different",
+   "seconds": 0.007944042001327034,
+   "agree": true
+  },
+  {
+   "a": "X(F((t0 & t2)))",
+   "b": "X((F((t0 & t2)) & !(t1)))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.00977380300173536,
+   "agree": true
+  },
+  {
+   "a": "t4",
+   "b": "(t4 & !(t2))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.008381430998269934,
+   "agree": true
+  },
+  {
+   "a": "G((t1 & (t3 -> t0)))",
+   "b": "G((t1 & ((t3 -> t0) | !(t2))))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.008775950002018362,
+   "agree": true
+  },
+  {
+   "a": "!((G(t5) -> (t0 & t5)))",
+   "b": "!((G(t5) -> (t0 & (t5 | t0))))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.00841827299882425,
+   "agree": true
+  },
+  {
+   "a": "((WX(t5) U F(t2)) R G((t1 | t1)))",
+   "b": "((WX(t5) U (F(t2) | !(t2))) R G((t1 | t1)))",
+   "brute_le6": "equal",
+   "spot": "equal",
+   "seconds": 0.010784045996842906,
+   "agree": true
+  }
+ ],
+ "note": "brute force covers all 55,986 traces of length 1-6; 'different' by brute force is definitive, 'equal' is up to length 6"
+}

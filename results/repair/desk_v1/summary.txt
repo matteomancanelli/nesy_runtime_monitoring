@@ -1,0 +1,66 @@
+== check: table evaluator vs lazy progression oracle
+units 7  trace verdicts 14700  mismatches 0
+
+== reuse after one edit (all single edits of each target)
+target | size | edits | table cols inc/full (median) | table t inc/full ms (median) | roots orig | roots shared frac (mean) | edits sharing no root | states orig | states shared frac (mean) | root build ms (median) | eager build ms (median)
+response | 5 | 89 | 3/7 | 0.06/0.07 | 2 | 0.361 | 27/88 | 2 | 0.163 | 13.2 | 14.1
+chain_response | 5 | 89 | 3/7 | 0.06/0.06 | 4 | 0.669 | 5/88 | 3 | 0.416 | 13.7 | 14.2
+delayed | 6 | 103 | 4/8 | 0.05/0.05 | 4 | 0.250 | 66/103 | 5 | 0.289 | 17.1 | 18.1
+precedence | 8 | 120 | 3/8 | 0.06/0.08 | 2 | 0.475 | 8/118 | 3 | 0.577 | 13.8 | 14.1
+nested | 10 | 267 | 4/12 | 0.08/0.13 | 5 | 0.486 | 79/265 | 5 | 0.128 | 17.6 | 36.7
+conj3 | 14 | 425 | 4/15 | 0.07/0.16 | 7 | 0.834 | 1/425 | 9 | 0.373 | 15.2 | 200.0
+conj6 | 37 | 1103 | 5/30 | 0.08/0.39 | 13 | 0.897 | 0/1102 | None | nan | 67.4 | nan
+
+== conjunctions: root sharing split by where the edit lands
+conj3 edit inside a conjunct: n=301 shared frac mean 0.834  new roots median 1
+conj3 add_conj: n=102 shared frac mean 0.837  new roots median 1
+conj6 edit inside a conjunct: n=938 shared frac mean 0.899  new roots median 1
+conj6 add_conj: n=140 shared frac mean 0.906  new roots median 1
+
+== per-candidate wall time on 200 traces (ms, median over sampled edits)
+target | n | table_inc | lazy_progression | eager_build | eager_run | spot_build
+response | 8 | 0.09 | 138.42 | 14.89 | 0.67 | 10.73
+chain_response | 8 | 0.08 | 120.82 | 16.70 | 0.50 | 10.87
+delayed | 8 | 0.09 | 324.73 | 21.98 | 0.67 | 11.92
+precedence | 8 | 0.08 | 104.79 | 17.05 | 0.38 | 12.54
+nested | 8 | 0.12 | 305.50 | 41.74 | 1.04 | 11.07
+conj3 | 8 | 0.08 | 714.09 | 186.30 | 0.73 | 13.04
+conj6 | 8 | 0.11 | 65483.00 | nan | nan | 17.77
+
+== exhaustive single-edit search, planted single corruptions (200 train traces, 1000 test traces)
+target | tasks | neighbourhood (median) | evals to first consistent (median, max) | consistent (median) | >1 consistent | exact in consistent | first consistent test-perfect | search ms (median)
+response | 25 | 114 | 10, 20 | 5 | 22 | 23 | 23 | 2.8
+chain_response | 25 | 114 | 9, 20 | 2 | 16 | 22 | 22 | 2.2
+delayed | 25 | 128 | 14, 29 | 4 | 15 | 23 | 24 | 2.7
+precedence | 25 | 130 | 13, 87 | 2 | 16 | 24 | 25 | 1.2
+nested | 25 | 306 | 22, 70 | 6 | 18 | 23 | 24 | 10.1
+conj3 | 25 | 471 | 30, 303 | 2 | 16 | 22 | 23 | 6.3
+ALL | 150 | 128 | 14, 303 | 3 | 103 | 137 | 141 | 3.0
+
+== two-edit search (level 1 then level 2, cost order), planted double corruptions
+unit | corruption | level1 | evals | first consistent | consistent | exact | first test-perfect | s
+double:response:26:1 | delete -> keep1 ; and_atom a | 89 | 11083 | 7361 | 2 | True | True | 0.2
+double:response:48:9 | negate ; negate | 109 | 15557 | 122 | 27 | True | True | 0.3
+double:response:30:50 | and_atom a ; negate | 124 | 19267 | 12 | 1070 | True | True | 0.4
+double:response:0:54 | or_atom a ; atom_sub b->z | 114 | 16624 | 371 | 35 | True | True | 0.9
+double:chain_response:49:2 | unary_swap X->WX ; and_notatom a | 124 | 19249 | 362 | 35 | True | True | 0.3
+double:chain_response:64:52 | negate ; delete X | 85 | 10395 | 65 | 91 | True | True | 0.2
+double:chain_response:20:13 | or_atom z ; delete G | 100 | 13377 | 80 | 109 | True | True | 0.1
+double:delayed:4:70 | and_atom b ; and_atom a | 153 | 27729 | 494 | 10 | True | True | 0.4
+double:delayed:14:27 | or_atom a ; atom_sub a->b | 128 | 20263 | 913 | 18 | True | True | 0.3
+double:delayed:40:66 | and_atom a ; delete X | 114 | 16638 | None | 0 | False | None | 0.3
+double:delayed:53:48 | or_atom a ; negate | 138 | 23182 | 1717 | 16 | True | True | 3.1
+double:precedence:14:89 | and_atom a ; or_atom b | 170 | 33686 | 151 | 280 | True | True | 0.5
+double:precedence:33:3 | and_atom z ; or_atom b | 170 | 33612 | 530 | 47 | True | True | 0.5
+double:precedence:16:12 | or_atom b ; delete or keep1 | 60 | 6275 | 291 | 14 | True | True | 0.1
+double:precedence:10:49 | binary_swap or->and ; and_notatom a | 155 | 28587 | 2 | 105 | True | True | 0.3
+double:nested:133:59 | negate ; atom_sub a->c | 283 | 96153 | 3709 | 4 | True | True | 3.1
+double:nested:185:75 | and_atom b ; and_atom z | 345 | 136930 | 5198 | 60 | True | True | 11.1
+double:nested:65:154 | or_atom b ; unary_swap F->X | 306 | 110296 | 4599 | 32 | True | True | 8.7
+double:nested:195:133 | and_notatom z ; negate | 338 | 132170 | 29 | 506 | True | True | 10.3
+double:conj3:127:342 | and_notatom e ; atom_sub e->a | 490 | 200000 | 80 | 250 | True | True | 3.2
+double:conj3:151:27 | and_atom d ; and_notatom b | 536 | 200000 | 3365 | 45 | True | True | 5.8
+double:conj3:34:48 | or_atom e ; and_atom b | 517 | 200000 | 3231 | 8 | True | True | 16.9
+double:conj3:121:230 | and_notatom c ; and_atom b | 536 | 200000 | 52 | 503 | True | True | 11.5
+double tasks 23; solved within budget 22; solved at level 1 (a single edit suffices on train) 8; median evals to first 366; exact 22; first consistent test-perfect 22; median time 0.5 s
+

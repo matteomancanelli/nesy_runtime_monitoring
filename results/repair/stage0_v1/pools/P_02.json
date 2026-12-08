@@ -1,0 +1,47 @@
+{
+ "family": "P",
+ "t": 2,
+ "seed": 1,
+ "size": 8,
+ "formula": "(G((t3 & !t2 & F(t2)) -> (!t0 U t2))) & (G((t5 & !t0 & F(t0)) -> (t2 U t0))) & ((G(!t2) | F(t2 & ((!t1 U t0) | G(!t1))))) & (G((t0 & !t1 & F(t1)) -> (!t4 U (t2 | t1)))) & ((G(!t1) | F(t1 & ((!t5 U t0) | G(!t5))))) & (G((t2 & !t3 & F(t3)) -> ((t1 -> (!t3 U (t0 & !t3))) U t3))) & (G(t1 -> G(t2 -> F(t3)))) & (G((t1 & !t3 & F(t3)) -> ((t4 -> (!t3 U (t2 & !t3))) U t3)))",
+ "activities": [
+  "t0",
+  "t1",
+  "t2",
+  "t3",
+  "t4",
+  "t5"
+ ],
+ "atom_code": {
+  "t0": 0,
+  "t1": 1,
+  "t2": 2,
+  "t3": 3,
+  "t4": 4,
+  "t5": 5
+ },
+ "constraints": [
+  "absence_between[t0,t3,t2]",
+  "universality_between[t2,t5,t0]",
+  "precedence_after[t1,t0,t2,None]",
+  "precedence_between[t4,t2,t0,t1]",
+  "precedence_after[t5,t0,t1,None]",
+  "response_between[t1,t0,t2,t3]",
+  "response_after[t2,t3,t1,None]",
+  "response_between[t4,t2,t1,t3]"
+ ],
+ "screening": {
+  "positive_fraction": 0.280875,
+  "single_violation_counts": [
+   824,
+   31,
+   115,
+   52,
+   242,
+   191,
+   238,
+   117
+  ],
+  "n_screening_traces": 8000
+ }
+}

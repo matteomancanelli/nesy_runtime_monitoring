@@ -1,0 +1,46 @@
+{
+ "log": "data/winkler_pm/slim/bpic2020_international_declarations.xes.gz",
+ "log_sha256": "a65e9160f706a59b0103d253945d649cc7e9137f66b8aae89c58693dc9795ba3",
+ "model": "bpic2020_international_declarations__i0.75__s0.8",
+ "constraints": 407,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8"
+ ],
+ "activity_map": {
+  "Declaration APPROVED by ADMINISTRATION": "a0",
+  "Declaration FINAL_APPROVED by SUPERVISOR": "a1",
+  "Declaration SUBMITTED by EMPLOYEE": "a2",
+  "End trip": "a3",
+  "Payment Handled": "a4",
+  "Permit FINAL_APPROVED by SUPERVISOR": "a5",
+  "Permit SUBMITTED by EMPLOYEE": "a6",
+  "Request Payment": "a7",
+  "Start trip": "a8"
+ },
+ "cases": 6449,
+ "events": 72151,
+ "length": {
+  "min": 3,
+  "p10": 8,
+  "p25": 10,
+  "median": 10,
+  "p75": 13,
+  "p90": 15,
+  "p99": 20,
+  "max": 27,
+  "mean": 11.187936114126222
+ },
+ "events_on_model_activities": 56079,
+ "fraction_on_model": 0.777244944630012,
+ "unique_projected_cases": 723,
+ "projection": "one-hot over the 9 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2020_international_declarations_codes.npz"
+}

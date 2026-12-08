@@ -1,0 +1,36 @@
+{
+ "log": "data/winkler_pm/slim/bpic2019_purchase.xes.gz",
+ "log_sha256": "453a64ee829d2d077361ada6275e7dfc50b5c577e602791fbba5b8ea0ceb675b",
+ "model": "bpic2019_purchase__i0.75__s0.8",
+ "constraints": 74,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3"
+ ],
+ "activity_map": {
+  "Create Purchase Order Item": "a0",
+  "Record Goods Receipt": "a1",
+  "Record Invoice Receipt": "a2",
+  "Vendor creates invoice": "a3"
+ },
+ "cases": 251734,
+ "events": 1595923,
+ "length": {
+  "min": 1,
+  "p10": 3,
+  "p25": 5,
+  "median": 5,
+  "p75": 6,
+  "p90": 7,
+  "p99": 24,
+  "max": 990,
+  "mean": 6.33971970413214
+ },
+ "events_on_model_activities": 1014510,
+ "fraction_on_model": 0.6356885639219436,
+ "unique_projected_cases": 8662,
+ "projection": "one-hot over the 4 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2019_purchase_codes.npz"
+}

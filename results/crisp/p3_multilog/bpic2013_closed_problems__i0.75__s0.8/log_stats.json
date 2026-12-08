@@ -1,0 +1,32 @@
+{
+ "log": "data/winkler_pm/slim/bpic2013_closed_problems.xes.gz",
+ "log_sha256": "47bbc196442e0cae3a2b950735de2ff34ea68d16857b00ba3e8d5bd3fc16d83c",
+ "model": "bpic2013_closed_problems__i0.75__s0.8",
+ "constraints": 19,
+ "propositions": [
+  "a0",
+  "a1"
+ ],
+ "activity_map": {
+  "Accepted": "a0",
+  "Completed": "a1"
+ },
+ "cases": 1487,
+ "events": 6660,
+ "length": {
+  "min": 1,
+  "p10": 2,
+  "p25": 2,
+  "median": 3,
+  "p75": 6,
+  "p90": 8,
+  "p99": 16,
+  "max": 35,
+  "mean": 4.478816408876933
+ },
+ "events_on_model_activities": 5775,
+ "fraction_on_model": 0.8671171171171171,
+ "unique_projected_cases": 179,
+ "projection": "one-hot over the 2 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2013_closed_problems_codes.npz"
+}

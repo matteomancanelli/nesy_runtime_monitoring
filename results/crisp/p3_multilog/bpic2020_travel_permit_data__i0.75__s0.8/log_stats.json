@@ -1,0 +1,46 @@
+{
+ "log": "data/winkler_pm/slim/bpic2020_travel_permit_data.xes.gz",
+ "log_sha256": "fc198cd119101abac261c10db483612d711196c7fa557579125b3e1691235324",
+ "model": "bpic2020_travel_permit_data__i0.75__s0.8",
+ "constraints": 222,
+ "propositions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "a4",
+  "a5",
+  "a6",
+  "a7",
+  "a8"
+ ],
+ "activity_map": {
+  "Declaration FINAL_APPROVED by SUPERVISOR": "a0",
+  "Declaration SUBMITTED by EMPLOYEE": "a1",
+  "End trip": "a2",
+  "Payment Handled": "a3",
+  "Permit APPROVED by ADMINISTRATION": "a4",
+  "Permit FINAL_APPROVED by SUPERVISOR": "a5",
+  "Permit SUBMITTED by EMPLOYEE": "a6",
+  "Request Payment": "a7",
+  "Start trip": "a8"
+ },
+ "cases": 7065,
+ "events": 86581,
+ "length": {
+  "min": 3,
+  "p10": 7,
+  "p25": 9,
+  "median": 11,
+  "p75": 15,
+  "p90": 18,
+  "p99": 32,
+  "max": 90,
+  "mean": 12.254918612880397
+ },
+ "events_on_model_activities": 61776,
+ "fraction_on_model": 0.7135052725193749,
+ "unique_projected_cases": 1397,
+ "projection": "one-hot over the 9 model propositions; every other activity -> 'other' (all false)",
+ "codes": "data/crisp/bpic2020_travel_permit_data_codes.npz"
+}
