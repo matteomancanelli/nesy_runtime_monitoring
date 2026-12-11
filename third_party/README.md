@@ -97,3 +97,13 @@ git submodule update --init third_party/LTLZinc third_party/DeepDFA
 ```
 
 Audit: [WS-E report](../docs/reports/WS-E-benchmarks.md).
+
+# ATLAS and LTL-Sketcher — RP1 repair baselines
+
+| Path | Upstream | Commit | License | Role |
+|---|---|---|---|---|
+| `third_party/ATLAS` | [cmu-soda/ATLAS](https://github.com/cmu-soda/ATLAS) | `e0cd7f88b309126421103d858617a0042138e39c` | MIT | Constrained LTL learning and repair (ICSE 2025; AlloyMax + Open-WBO). Built from source with `mvn -q -DskipTests package` (Java 17); the classpath is written to `target/classpath.txt` by `experiments/rp1_repair/tools.py`. Its bundled `lib/open-wbo` (Open-WBO 2.1, static binary) is also the solver of the RP1 direct MaxSAT encoding. |
+| `third_party/LTLSketcher` | [rajarshi008/LTLSketcher](https://github.com/rajarshi008/LTLSketcher) | `17723afb1ae4d32c98a43376187e83350411fbbb` | MIT | LTL sketching (z3). Run in `data/venv-rp1` (z3-solver 4.13.4.0, lark, pytictoc, graphviz, hiredis). Atoms must be single lower-case letters; the alphabet line of a `.trace` file must not end with a newline. |
+
+Both tools work on lasso (infinite) traces; RP1 encodes a finite trace w as
+w.{end}^omega (see `experiments/rp1_repair/core.py`).

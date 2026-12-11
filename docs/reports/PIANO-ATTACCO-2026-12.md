@@ -337,9 +337,9 @@ Pezzi e destinazioni possibili, da confermare con i risultati:
 Sostituire `<ID>` con il codice del workstream (CR1, CR2, CR3, CR4, PR1, PR2, RP1, RP2).
 
 ```text
-Lavori sul progetto RuleRunner (repo nesy_slim, clone git con submodule).
+Lavori sul progetto RuleRunner (repo nesy_runtime_monitoring, clone git con submodule in third_party/).
 Leggi nell'ordine:
-1. docs/reports/PIANO-ATTACCO-2026-12.md, sezioni 0, 1 e il workstream <ID>;
+1. docs/reports/PIANO-ATTACCO-2026-12.md, sezione 1 e il workstream <ID>;
 2. docs/reports/RESEARCH-DIRECTIONS-Claude.md;
 3. CLAUDE.md, solo per ambiente e disciplina dei claim.
 Per istruzione dell'autore, questo piano prevale su ROADMAP.md e sui verdetti dei report precedenti.
@@ -353,4 +353,26 @@ Stesso input, output e operazioni cronometrate per tutti i metodi. Nessuna ottim
 Chiudi con docs/reports/<ID>-<topic>.md: verdetto per ipotesi, mappa dei regimi in cui la rete vince,
 perde o pareggia, numeri, percorsi dei risultati, attribuzione dei gap, caveat.
 Non modificare ROADMAP.md né docs/EVIDENCE.md e non sovrascrivere risultati congelati.
+
+Esecuzione lunga e ripresa (requisito vincolante):
+- I run girano di notte senza supervisione e possono interrompersi (crash, sospensione di Windows/WSL).
+  Ogni run deve poter ripartire dall'ultimo checkpoint senza rifare il lavoro completato.
+- Unità di lavoro piccole: una cella della griglia (metodo × configurazione × ripetizione), oppure un
+  blocco di tracce o di task per le celle che durano ore. Si perde al massimo un'unità.
+- Ogni unità completata scrive un record in un JSONL append-only (flush + fsync) con id dell'unità, hash
+  della configurazione, git SHA, versioni e timestamp. Al riavvio le unità registrate si saltano.
+  Riusa lo schema di experiments/crisp/p4_wall.py.
+- I file derivati si scrivono in modo atomico (file temporaneo + rename). Gli output di riferimento
+  costosi si salvano su disco una volta e si riusano.
+- Un comando --status stampa unità fatte/totali e il tempo stimato rimanente. Un log con heartbeat
+  periodico in results/<id>_<nome>/.
+- Per le celle di tempo, alla ripresa si verifica che codice e ambiente siano invariati (SHA, thread,
+  dispositivo); se cambiano, la cella si rifà e la discrepanza si registra.
+- Il lancio avviene con uno script (es. experiments/<id>_<nome>/run_overnight.sh) dentro tmux o con
+  setsid nohup, staccato dalla sessione Claude, così il run sopravvive alla chiusura dell'editor.
+- Tempi solo a macchina altrimenti ferma: thread fissati (torch.set_num_threads, taskset), dichiarati
+  nel protocollo; nessun test o sviluppo in parallelo durante le misure.
+- Macchina: 20 core, 7 GiB di RAM, WSL2, RTX 3050 4 GiB. Dichiara i limiti.
+Prima di ogni lancio lungo mostrami il protocollo, il comando di lancio, la stima della durata e come si
+riprende, e aspetta il mio ok.
 ```

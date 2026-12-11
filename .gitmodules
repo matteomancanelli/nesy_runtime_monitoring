@@ -10,3 +10,9 @@
 [submodule "third_party/DeepDFA"]
 	path = third_party/DeepDFA
 	url = https://github.com/whitemech/DeepDFA.git
+[submodule "third_party/ATLAS"]
+	path = third_party/ATLAS
+	url = https://github.com/cmu-soda/ATLAS.git
+[submodule "third_party/LTLSketcher"]
+	path = third_party/LTLSketcher
+	url = https://github.com/rajarshi008/LTLSketcher.git
