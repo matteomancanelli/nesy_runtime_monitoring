@@ -1,0 +1,981 @@
+{
+ "delayG": {
+  "sizes": {
+   "1": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "4": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "8": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "12": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "16": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "18": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "20": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "21": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "22": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "24": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "28": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "32": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "40": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "48": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "64": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   }
+  },
+  "satisfied_at": [
+   [
+    20,
+    128
+   ],
+   [
+    21,
+    16
+   ],
+   [
+    21,
+    128
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    22,
+    16
+   ],
+   [
+    22,
+    128
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    24,
+    128
+   ],
+   [
+    28,
+    1
+   ],
+   [
+    28,
+    16
+   ],
+   [
+    28,
+    128
+   ],
+   [
+    32,
+    1
+   ],
+   [
+    32,
+    16
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    40,
+    1
+   ],
+   [
+    40,
+    16
+   ],
+   [
+    40,
+    128
+   ],
+   [
+    48,
+    1
+   ],
+   [
+    48,
+    16
+   ],
+   [
+    48,
+    128
+   ],
+   [
+    64,
+    1
+   ],
+   [
+    64,
+    16
+   ],
+   [
+    64,
+    128
+   ]
+  ]
+ },
+ "nestedG": {
+  "sizes": {
+   "1": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "2": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "4": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "DeepDFA",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "8": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "12": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "14": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    }
+   },
+   "16": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "17": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch",
+      "lydia"
+     ]
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "18": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": false,
+     "undetermined": [],
+     "losing_to": [
+      "DFA",
+      "DFA_batch",
+      "local",
+      "local_batch"
+     ]
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "19": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "20": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "24": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "32": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "48": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   },
+   "64": {
+    "1": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "16": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    },
+    "128": {
+     "net_wins_all_baselines_on_[1e2,1e5]": true,
+     "undetermined": [],
+     "losing_to": []
+    }
+   }
+  },
+  "satisfied_at": [
+   [
+    16,
+    128
+   ],
+   [
+    17,
+    128
+   ],
+   [
+    18,
+    16
+   ],
+   [
+    18,
+    128
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    19,
+    16
+   ],
+   [
+    19,
+    128
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    20,
+    16
+   ],
+   [
+    20,
+    128
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    24,
+    128
+   ],
+   [
+    32,
+    1
+   ],
+   [
+    32,
+    16
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    48,
+    1
+   ],
+   [
+    48,
+    16
+   ],
+   [
+    48,
+    128
+   ],
+   [
+    64,
+    1
+   ],
+   [
+    64,
+    16
+   ],
+   [
+    64,
+    128
+   ]
+  ]
+ },
+ "criterion_met": true
+}

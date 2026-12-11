@@ -1,0 +1,509 @@
+{
+ "units": 71,
+ "by_status": {
+  "ok": 71
+ },
+ "lockstep_cells": 1086336,
+ "lockstep_mismatch_cells": 0,
+ "ref_mismatch": 0,
+ "prefixes_vs_reference": 3043868,
+ "units_detail": [
+  {
+   "unit_id": "gate_tests",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": "187 passed in 17.55s"
+  },
+  {
+   "unit_id": "spot_ref",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|nested_next_control",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|ijcnn_balanced_n4",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|eventual_next_alias",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|next_offset_alias",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|globally_next_alias",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|until_next_alias",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_formula|response",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|2",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|4",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|6",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|8",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|10",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|12",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|14",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|16",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|18",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|20",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|22",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|24",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|26",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|28",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|30",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|resp|32",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|1",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|2",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|3",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|4",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|5",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|6",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|7",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|8",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|9",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|10",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|11",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|12",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|13",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|14",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|15",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|16",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|17",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|18",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|19",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|20",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|21",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|22",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|23",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|24",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|25",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|26",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|27",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|28",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|29",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|30",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|31",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayG|32",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|1",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|2",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|3",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|4",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|5",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|6",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|7",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|8",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|9",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|10",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_syn|delayF|11",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_bpic_lockstep|0",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_bpic_lockstep|1024",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  },
+  {
+   "unit_id": "gate_bpic_full",
+   "status": "ok",
+   "lockstep_mismatch": 0,
+   "reference_mismatch": 0,
+   "pytest": null
+  }
+ ]
+}

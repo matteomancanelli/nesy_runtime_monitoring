@@ -1,0 +1,19 @@
+{
+ "code_hash": "02f3ef4459467c69",
+ "units": 3570,
+ "status": {
+  "budget": 863,
+  "cap": 178,
+  "control": 1020,
+  "exhausted": 640,
+  "found": 609,
+  "optimal": 260
+ },
+ "regime_counts": {
+  "no_feasible": 16,
+  "explodes": 29,
+  "control": 102,
+  "loses_quality": 202,
+  "ok": 8
+ }
+}

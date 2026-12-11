@@ -1,0 +1,111 @@
+{
+ "units": 17,
+ "by_status": {
+  "ok": 17
+ },
+ "mismatch_total": 0,
+ "prefixes": 81815,
+ "pytest": [
+  "121 passed in 10.63s"
+ ],
+ "grid_output_mismatch": 0,
+ "grid_prefixes_checked": 13491539,
+ "grid_status": {
+  "not_run": 249,
+  "ok": 801,
+  "cap": 15
+ },
+ "clock_drift_reruns": 31,
+ "sens": [
+  {
+   "unit_id": "sens|resp|11|spot",
+   "status": "error",
+   "failure_reason": "rc=-9: ",
+   "spot_wall_s": 296.34588700899985,
+   "spot_states": null,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 5209903104
+  },
+  {
+   "unit_id": "sens|resp|11|spot",
+   "status": "cap",
+   "failure_reason": "memory cap: process tree RSS 4297109504 > 4294967296 B",
+   "spot_wall_s": null,
+   "spot_states": null,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 4297109504
+  },
+  {
+   "unit_id": "sens|resp|24|lydia",
+   "status": "cap",
+   "failure_reason": "lydia rc=255: 8))) & (G(a19 -> F(b19))) & (G(a20 -> F(b20))) & (G(a21 -> F(b21))) & (G(a22 -> F(b22))) & (G(a23 -> F(b23)))\n[2026-12-10 04:06:42.059] [lydia] [info] [main] Transforming LTLf to LDLf...\n[2026-12-10 04:06:42.070] [lydia] [info] [main] Transforming to DFA...\n\n*** out of memory, execution aborted ***\n",
+   "spot_wall_s": null,
+   "spot_states": null,
+   "lydia_wall_s": 11.041010389999428,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 3526606848
+  },
+  {
+   "unit_id": "sens|delayG|22|spot",
+   "status": "ok",
+   "failure_reason": null,
+   "spot_wall_s": 50.030369882999366,
+   "spot_states": 4194304,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 4030631936
+  },
+  {
+   "unit_id": "sens|delayG|21|lydia",
+   "status": "cap",
+   "failure_reason": "memory cap: process tree RSS 4345110528 > 4294967296 B",
+   "spot_wall_s": null,
+   "spot_states": null,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 4345110528
+  },
+  {
+   "unit_id": "sens|nestedG|19|spot",
+   "status": "ok",
+   "failure_reason": null,
+   "spot_wall_s": 76.81308074199842,
+   "spot_states": 4194304,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 4247744512
+  },
+  {
+   "unit_id": "sens|nestedG|18|lydia",
+   "status": "cap",
+   "failure_reason": "memory cap: process tree RSS 4415922176 > 4294967296 B",
+   "spot_wall_s": null,
+   "spot_states": null,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 4415922176
+  },
+  {
+   "unit_id": "sens|declare_mix|64|spot",
+   "status": "cap",
+   "failure_reason": "memory cap: process tree RSS 4597923840 > 4294967296 B",
+   "spot_wall_s": null,
+   "spot_states": null,
+   "lydia_wall_s": null,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 4597923840
+  },
+  {
+   "unit_id": "sens|declare_mix|64|lydia",
+   "status": "cap",
+   "failure_reason": "lydia rc=255: ((a12) -> X[!](a0))) & (G((a22) -> X[!]((!(a22)U( a8))))) & (((!(a12))U(a31)) | G(!(a12))) & (F(a2) -> F(a7))\n[2026-12-10 04:11:00.409] [lydia] [info] [main] Transforming LTLf to LDLf...\n[2026-12-10 04:11:00.450] [lydia] [info] [main] Transforming to DFA...\n\n*** out of memory, execution aborted ***\n",
+   "spot_wall_s": null,
+   "spot_states": null,
+   "lydia_wall_s": 19.662032342999737,
+   "lydia_states": null,
+   "watchdog_peak_tree_rss": 3617513472
+  }
+ ]
+}

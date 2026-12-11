@@ -1,0 +1,649 @@
+grid,regime,family,size,b,mode,comparator,steady_ratio,steady_label,construction_ratio,construction_label
+syn,delayF size=1 b=1,delayF,1,1,final,root_old,1.6415602069780402,win,1.0094853725151554,tie
+syn,delayF size=1 b=1,delayF,1,1,final,DeepDFA,0.17874440611364226,lose,0.9216306526349801,tie
+syn,delayF size=1 b=1,delayF,1,1,final,DFA,0.0004450147065233127,lose,0.8892754312375464,lose
+syn,delayF size=1 b=1,delayF,1,1,final,DFA_batch,0.06950411490247345,lose,0.8749174908280497,tie
+syn,delayF size=1 b=1,delayF,1,1,prefix,root_old,1.6106773777941212,win,1.0094853725151554,tie
+syn,delayF size=1 b=1,delayF,1,1,prefix,DeepDFA,0.17715390247675522,lose,0.9216306526349801,tie
+syn,delayF size=1 b=1,delayF,1,1,prefix,DFA,0.0007726389388742772,lose,0.8892754312375464,lose
+syn,delayF size=1 b=1,delayF,1,1,prefix,DFA_batch,0.06490999422071966,lose,0.8749174908280497,tie
+syn,delayF size=1 b=128,delayF,1,128,final,root_old,1.7365524915880715,win,1.0094853725151554,tie
+syn,delayF size=1 b=128,delayF,1,128,final,DeepDFA,0.18309288178469169,lose,0.9216306526349801,tie
+syn,delayF size=1 b=128,delayF,1,128,final,DFA,0.012536944646217789,lose,0.8892754312375464,lose
+syn,delayF size=1 b=128,delayF,1,128,final,DFA_batch,0.06894124657566258,lose,0.8749174908280497,tie
+syn,delayF size=1 b=128,delayF,1,128,prefix,root_old,1.7110070561187591,win,1.0094853725151554,tie
+syn,delayF size=1 b=128,delayF,1,128,prefix,DeepDFA,0.1798662741335743,lose,0.9216306526349801,tie
+syn,delayF size=1 b=128,delayF,1,128,prefix,DFA,0.0326764079437359,lose,0.8892754312375464,lose
+syn,delayF size=1 b=128,delayF,1,128,prefix,DFA_batch,0.06551627486500469,lose,0.8749174908280497,tie
+syn,delayF size=1 b=16,delayF,1,16,final,root_old,1.621475900290328,win,1.0094853725151554,tie
+syn,delayF size=1 b=16,delayF,1,16,final,DeepDFA,0.17839205559616422,lose,0.9216306526349801,tie
+syn,delayF size=1 b=16,delayF,1,16,final,DFA,0.0020567626224658,lose,0.8892754312375464,lose
+syn,delayF size=1 b=16,delayF,1,16,final,DFA_batch,0.06551887723264455,lose,0.8749174908280497,tie
+syn,delayF size=1 b=16,delayF,1,16,prefix,root_old,1.6324198581172809,win,1.0094853725151554,tie
+syn,delayF size=1 b=16,delayF,1,16,prefix,DeepDFA,0.18583405387620275,lose,0.9216306526349801,tie
+syn,delayF size=1 b=16,delayF,1,16,prefix,DFA,0.004885140926565183,lose,0.8892754312375464,lose
+syn,delayF size=1 b=16,delayF,1,16,prefix,DFA_batch,0.06306296988662871,lose,0.8749174908280497,tie
+syn,delayF size=10 b=1,delayF,10,1,final,root_old,156.38057204708008,win,1.000404309664512,tie
+syn,delayF size=10 b=1,delayF,10,1,final,DeepDFA,8.47418728786358,win,0.15877205391583588,lose
+syn,delayF size=10 b=1,delayF,10,1,final,DFA,0.00012386146904116426,lose,0.0003243588730084952,lose
+syn,delayF size=10 b=1,delayF,10,1,final,DFA_batch,0.018240049801536443,lose,0.0003212752702414014,lose
+syn,delayF size=10 b=1,delayF,10,1,prefix,root_old,159.8559494608311,win,1.000404309664512,tie
+syn,delayF size=10 b=1,delayF,10,1,prefix,DeepDFA,8.156517815839118,win,0.15877205391583588,lose
+syn,delayF size=10 b=1,delayF,10,1,prefix,DFA,0.0002123722715499565,lose,0.0003243588730084952,lose
+syn,delayF size=10 b=1,delayF,10,1,prefix,DFA_batch,0.017393079345279314,lose,0.0003212752702414014,lose
+syn,delayF size=10 b=128,delayF,10,128,final,root_old,270.5885548840731,win,1.000404309664512,tie
+syn,delayF size=10 b=128,delayF,10,128,final,DeepDFA,51.26255461083917,win,0.15877205391583588,lose
+syn,delayF size=10 b=128,delayF,10,128,final,DFA,0.001381118439376724,lose,0.0003243588730084952,lose
+syn,delayF size=10 b=128,delayF,10,128,final,DFA_batch,0.006945972609359867,lose,0.0003212752702414014,lose
+syn,delayF size=10 b=128,delayF,10,128,prefix,root_old,280.8361221342282,win,1.000404309664512,tie
+syn,delayF size=10 b=128,delayF,10,128,prefix,DeepDFA,51.77365862400304,win,0.15877205391583588,lose
+syn,delayF size=10 b=128,delayF,10,128,prefix,DFA,0.0034642970754452285,lose,0.0003243588730084952,lose
+syn,delayF size=10 b=128,delayF,10,128,prefix,DFA_batch,0.006599728769328621,lose,0.0003212752702414014,lose
+syn,delayF size=10 b=16,delayF,10,16,final,root_old,193.2339096514812,win,1.000404309664512,tie
+syn,delayF size=10 b=16,delayF,10,16,final,DeepDFA,20.707421523049383,win,0.15877205391583588,lose
+syn,delayF size=10 b=16,delayF,10,16,final,DFA,0.0004978644481077766,lose,0.0003243588730084952,lose
+syn,delayF size=10 b=16,delayF,10,16,final,DFA_batch,0.015357003654021708,lose,0.0003212752702414014,lose
+syn,delayF size=10 b=16,delayF,10,16,prefix,root_old,192.3877584675935,win,1.000404309664512,tie
+syn,delayF size=10 b=16,delayF,10,16,prefix,DeepDFA,21.772421858244893,win,0.15877205391583588,lose
+syn,delayF size=10 b=16,delayF,10,16,prefix,DFA,0.0011827952558808336,lose,0.0003243588730084952,lose
+syn,delayF size=10 b=16,delayF,10,16,prefix,DFA_batch,0.01487441961685304,lose,0.0003212752702414014,lose
+syn,delayF size=11 b=1,delayF,11,1,final,root_old,268.72838716939094,win,0.9948643555151968,tie
+syn,delayF size=11 b=1,delayF,11,1,final,DeepDFA,30.39020431933016,win,0.27174109802053226,lose
+syn,delayF size=11 b=1,delayF,11,1,final,DFA,8.640595460470871e-05,lose,0.00020334522247868387,lose
+syn,delayF size=11 b=1,delayF,11,1,final,DFA_batch,0.012868285831023413,lose,0.00019519182986787618,lose
+syn,delayF size=11 b=1,delayF,11,1,prefix,root_old,267.0955841200986,win,0.9948643555151968,tie
+syn,delayF size=11 b=1,delayF,11,1,prefix,DeepDFA,30.50025942160213,win,0.27174109802053226,lose
+syn,delayF size=11 b=1,delayF,11,1,prefix,DFA,0.00016150565637518835,lose,0.00020334522247868387,lose
+syn,delayF size=11 b=1,delayF,11,1,prefix,DFA_batch,0.012709813102203413,lose,0.00019519182986787618,lose
+syn,delayF size=11 b=128,delayF,11,128,final,root_old,403.44011408339685,win,0.9948643555151968,tie
+syn,delayF size=11 b=128,delayF,11,128,final,DeepDFA,,comparator unavailable (ok),,
+syn,delayF size=11 b=128,delayF,11,128,final,DFA,0.0005136426018988863,lose,0.00020334522247868387,lose
+syn,delayF size=11 b=128,delayF,11,128,final,DFA_batch,0.0025991379328579437,lose,0.00019519182986787618,lose
+syn,delayF size=11 b=128,delayF,11,128,prefix,root_old,422.15324723191355,win,0.9948643555151968,tie
+syn,delayF size=11 b=128,delayF,11,128,prefix,DeepDFA,,comparator unavailable (ok),,
+syn,delayF size=11 b=128,delayF,11,128,prefix,DFA,0.0013304835602581373,lose,0.00020334522247868387,lose
+syn,delayF size=11 b=128,delayF,11,128,prefix,DFA_batch,0.0025753355255563985,lose,0.00019519182986787618,lose
+syn,delayF size=11 b=16,delayF,11,16,final,root_old,372.330385378631,win,0.9948643555151968,tie
+syn,delayF size=11 b=16,delayF,11,16,final,DeepDFA,62.51525045858676,win,0.27174109802053226,lose
+syn,delayF size=11 b=16,delayF,11,16,final,DFA,0.0003239904562217265,lose,0.00020334522247868387,lose
+syn,delayF size=11 b=16,delayF,11,16,final,DFA_batch,0.009780564604861933,lose,0.00019519182986787618,lose
+syn,delayF size=11 b=16,delayF,11,16,prefix,root_old,369.73784040136013,win,0.9948643555151968,tie
+syn,delayF size=11 b=16,delayF,11,16,prefix,DeepDFA,61.97001065788743,win,0.27174109802053226,lose
+syn,delayF size=11 b=16,delayF,11,16,prefix,DFA,0.0007519159923370805,lose,0.00020334522247868387,lose
+syn,delayF size=11 b=16,delayF,11,16,prefix,DFA_batch,0.009496681536296445,lose,0.00019519182986787618,lose
+syn,delayF size=12 b=1,delayF,12,1,final,root_old,,"comparator unavailable (cap:timeout: 1800 s;not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=12 b=1,delayF,12,1,final,DeepDFA,161.1100747709198,win,0.7464003891080436,lose
+syn,delayF size=12 b=1,delayF,12,1,final,DFA,9.890830195220437e-05,lose,0.0002634678853477009,lose
+syn,delayF size=12 b=1,delayF,12,1,final,DFA_batch,0.014894292820077013,lose,0.00023291048962130465,lose
+syn,delayF size=12 b=1,delayF,12,1,prefix,root_old,,"comparator unavailable (cap:timeout: 1800 s;not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=12 b=1,delayF,12,1,prefix,DeepDFA,162.72485186892806,win,0.7464003891080436,lose
+syn,delayF size=12 b=1,delayF,12,1,prefix,DFA,0.00016194237184265686,lose,0.0002634678853477009,lose
+syn,delayF size=12 b=1,delayF,12,1,prefix,DFA_batch,0.014761172236866738,lose,0.00023291048962130465,lose
+syn,delayF size=12 b=128,delayF,12,128,final,root_old,,"comparator unavailable (cap:timeout: 1800 s;not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=12 b=128,delayF,12,128,final,DeepDFA,,"comparator unavailable (not_run:not run: rep budget (rep 0 took 1198 s; protocol: 3 reps > 300 s, 1 rep > 1200 s;ok)",,
+syn,delayF size=12 b=128,delayF,12,128,final,DFA,0.00037241483214085525,lose,0.0002634678853477009,lose
+syn,delayF size=12 b=128,delayF,12,128,final,DFA_batch,0.001993363309710746,lose,0.00023291048962130465,lose
+syn,delayF size=12 b=128,delayF,12,128,prefix,root_old,,"comparator unavailable (cap:timeout: 1800 s;not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=12 b=128,delayF,12,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: rep budget (rep 0 took 1198 s; protocol: 3 reps > 300 s, 1 rep > 1200 s;ok)",,
+syn,delayF size=12 b=128,delayF,12,128,prefix,DFA,0.0009092802381734746,lose,0.0002634678853477009,lose
+syn,delayF size=12 b=128,delayF,12,128,prefix,DFA_batch,0.001856813127893165,lose,0.00023291048962130465,lose
+syn,delayF size=12 b=16,delayF,12,16,final,root_old,,"comparator unavailable (cap:timeout: 1800 s;not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=12 b=16,delayF,12,16,final,DeepDFA,297.0947298451044,win,0.7464003891080436,lose
+syn,delayF size=12 b=16,delayF,12,16,final,DFA,0.00030908086177223,lose,0.0002634678853477009,lose
+syn,delayF size=12 b=16,delayF,12,16,final,DFA_batch,0.009894614490502641,lose,0.00023291048962130465,lose
+syn,delayF size=12 b=16,delayF,12,16,prefix,root_old,,"comparator unavailable (cap:timeout: 1800 s;not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=12 b=16,delayF,12,16,prefix,DeepDFA,280.73461007551884,win,0.7464003891080436,lose
+syn,delayF size=12 b=16,delayF,12,16,prefix,DFA,0.0007255597431917563,lose,0.0002634678853477009,lose
+syn,delayF size=12 b=16,delayF,12,16,prefix,DFA_batch,0.009363206843103516,lose,0.00023291048962130465,lose
+syn,delayF size=13 b=1,delayF,13,1,final,root_old,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=13 b=1,delayF,13,1,final,DeepDFA,,"comparator unavailable (cap:TimeoutError: construction exceeded 900 s;not_run:not run: stop rule, rep 0 failed at size 13)",,
+syn,delayF size=13 b=1,delayF,13,1,final,DFA,6.051110665075332e-05,lose,0.00018426428097131613,lose
+syn,delayF size=13 b=1,delayF,13,1,final,DFA_batch,0.008980839601476156,lose,0.00018279135896364688,lose
+syn,delayF size=13 b=1,delayF,13,1,prefix,root_old,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=13 b=1,delayF,13,1,prefix,DeepDFA,,"comparator unavailable (cap:TimeoutError: construction exceeded 900 s;not_run:not run: stop rule, rep 0 failed at size 13)",,
+syn,delayF size=13 b=1,delayF,13,1,prefix,DFA,0.00010729719394425665,lose,0.00018426428097131613,lose
+syn,delayF size=13 b=1,delayF,13,1,prefix,DFA_batch,0.009058886361714397,lose,0.00018279135896364688,lose
+syn,delayF size=13 b=128,delayF,13,128,final,root_old,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=13 b=128,delayF,13,128,final,DeepDFA,,"comparator unavailable (cap:TimeoutError: construction exceeded 900 s;not_run:not run: stop rule, rep 0 failed at size 13)",,
+syn,delayF size=13 b=128,delayF,13,128,final,DFA,0.0001665275068336193,lose,0.00018426428097131613,lose
+syn,delayF size=13 b=128,delayF,13,128,final,DFA_batch,0.0008381647077716157,lose,0.00018279135896364688,lose
+syn,delayF size=13 b=128,delayF,13,128,prefix,root_old,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=13 b=128,delayF,13,128,prefix,DeepDFA,,"comparator unavailable (cap:TimeoutError: construction exceeded 900 s;not_run:not run: stop rule, rep 0 failed at size 13)",,
+syn,delayF size=13 b=128,delayF,13,128,prefix,DFA,0.00039313634386722087,lose,0.00018426428097131613,lose
+syn,delayF size=13 b=128,delayF,13,128,prefix,DFA_batch,0.0008001240356254643,lose,0.00018279135896364688,lose
+syn,delayF size=13 b=16,delayF,13,16,final,root_old,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=13 b=16,delayF,13,16,final,DeepDFA,,"comparator unavailable (cap:TimeoutError: construction exceeded 900 s;not_run:not run: stop rule, rep 0 failed at size 13)",,
+syn,delayF size=13 b=16,delayF,13,16,final,DFA,0.00016674699531739006,lose,0.00018426428097131613,lose
+syn,delayF size=13 b=16,delayF,13,16,final,DFA_batch,0.005216129810836169,lose,0.00018279135896364688,lose
+syn,delayF size=13 b=16,delayF,13,16,prefix,root_old,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 12)",,
+syn,delayF size=13 b=16,delayF,13,16,prefix,DeepDFA,,"comparator unavailable (cap:TimeoutError: construction exceeded 900 s;not_run:not run: stop rule, rep 0 failed at size 13)",,
+syn,delayF size=13 b=16,delayF,13,16,prefix,DFA,0.00036562897876152154,lose,0.00018426428097131613,lose
+syn,delayF size=13 b=16,delayF,13,16,prefix,DFA_batch,0.004802118385038519,lose,0.00018279135896364688,lose
+syn,delayF size=2 b=1,delayF,2,1,final,root_old,2.0217863977991666,win,1.0001877956553382,tie
+syn,delayF size=2 b=1,delayF,2,1,final,DeepDFA,0.14470331923317847,lose,0.8413726957792494,tie
+syn,delayF size=2 b=1,delayF,2,1,final,DFA,0.0003518311857379566,lose,0.7678643035709024,lose
+syn,delayF size=2 b=1,delayF,2,1,final,DFA_batch,0.054253197205800074,lose,0.7686531570453996,lose
+syn,delayF size=2 b=1,delayF,2,1,prefix,root_old,2.0743350062972437,win,1.0001877956553382,tie
+syn,delayF size=2 b=1,delayF,2,1,prefix,DeepDFA,0.14910214726245483,lose,0.8413726957792494,tie
+syn,delayF size=2 b=1,delayF,2,1,prefix,DFA,0.0006280633558908319,lose,0.7678643035709024,lose
+syn,delayF size=2 b=1,delayF,2,1,prefix,DFA_batch,0.05277736206724595,lose,0.7686531570453996,lose
+syn,delayF size=2 b=128,delayF,2,128,final,root_old,2.0934982504580106,win,1.0001877956553382,tie
+syn,delayF size=2 b=128,delayF,2,128,final,DeepDFA,0.1545329676052282,lose,0.8413726957792494,tie
+syn,delayF size=2 b=128,delayF,2,128,final,DFA,0.010512283025139327,lose,0.7678643035709024,lose
+syn,delayF size=2 b=128,delayF,2,128,final,DFA_batch,0.05547235615986543,lose,0.7686531570453996,lose
+syn,delayF size=2 b=128,delayF,2,128,prefix,root_old,2.1039371518243666,win,1.0001877956553382,tie
+syn,delayF size=2 b=128,delayF,2,128,prefix,DeepDFA,0.1546310105150883,lose,0.8413726957792494,tie
+syn,delayF size=2 b=128,delayF,2,128,prefix,DFA,0.026797031745594824,lose,0.7678643035709024,lose
+syn,delayF size=2 b=128,delayF,2,128,prefix,DFA_batch,0.05294486765512879,lose,0.7686531570453996,lose
+syn,delayF size=2 b=16,delayF,2,16,final,root_old,1.9489351469421154,win,1.0001877956553382,tie
+syn,delayF size=2 b=16,delayF,2,16,final,DeepDFA,0.14834258540037498,lose,0.8413726957792494,tie
+syn,delayF size=2 b=16,delayF,2,16,final,DFA,0.0015901927782450411,lose,0.7678643035709024,lose
+syn,delayF size=2 b=16,delayF,2,16,final,DFA_batch,0.05204078838380048,lose,0.7686531570453996,lose
+syn,delayF size=2 b=16,delayF,2,16,prefix,root_old,2.0132487324592865,win,1.0001877956553382,tie
+syn,delayF size=2 b=16,delayF,2,16,prefix,DeepDFA,0.14717048805796734,lose,0.8413726957792494,tie
+syn,delayF size=2 b=16,delayF,2,16,prefix,DFA,0.003868146736809119,lose,0.7678643035709024,lose
+syn,delayF size=2 b=16,delayF,2,16,prefix,DFA_batch,0.0502447596150628,lose,0.7686531570453996,lose
+syn,delayF size=4 b=1,delayF,4,1,final,root_old,3.949374254405228,win,0.9951438629457696,tie
+syn,delayF size=4 b=1,delayF,4,1,final,DeepDFA,0.1186241302122335,lose,0.40609564421330413,lose
+syn,delayF size=4 b=1,delayF,4,1,final,DFA,0.0002624588349770435,lose,0.2824961900945525,lose
+syn,delayF size=4 b=1,delayF,4,1,final,DFA_batch,0.03756761097404436,lose,0.272720888788312,lose
+syn,delayF size=4 b=1,delayF,4,1,prefix,root_old,3.9419916376965056,win,0.9951438629457696,tie
+syn,delayF size=4 b=1,delayF,4,1,prefix,DeepDFA,0.11605381829334238,lose,0.40609564421330413,lose
+syn,delayF size=4 b=1,delayF,4,1,prefix,DFA,0.00044157082213031534,lose,0.2824961900945525,lose
+syn,delayF size=4 b=1,delayF,4,1,prefix,DFA_batch,0.0359696180165893,lose,0.272720888788312,lose
+syn,delayF size=4 b=128,delayF,4,128,final,root_old,4.289905895873149,win,0.9951438629457696,tie
+syn,delayF size=4 b=128,delayF,4,128,final,DeepDFA,0.15841812795782279,lose,0.40609564421330413,lose
+syn,delayF size=4 b=128,delayF,4,128,final,DFA,0.007171185644108049,lose,0.2824961900945525,lose
+syn,delayF size=4 b=128,delayF,4,128,final,DFA_batch,0.03651041958910688,lose,0.272720888788312,lose
+syn,delayF size=4 b=128,delayF,4,128,prefix,root_old,4.334826488762509,win,0.9951438629457696,tie
+syn,delayF size=4 b=128,delayF,4,128,prefix,DeepDFA,0.16619500222956232,lose,0.40609564421330413,lose
+syn,delayF size=4 b=128,delayF,4,128,prefix,DFA,0.018028411927323018,lose,0.2824961900945525,lose
+syn,delayF size=4 b=128,delayF,4,128,prefix,DFA_batch,0.03536366790249554,lose,0.272720888788312,lose
+syn,delayF size=4 b=16,delayF,4,16,final,root_old,3.8439750605248744,win,0.9951438629457696,tie
+syn,delayF size=4 b=16,delayF,4,16,final,DeepDFA,0.1196277796985071,lose,0.40609564421330413,lose
+syn,delayF size=4 b=16,delayF,4,16,final,DFA,0.0011615888110056828,lose,0.2824961900945525,lose
+syn,delayF size=4 b=16,delayF,4,16,final,DFA_batch,0.035754012236861366,lose,0.272720888788312,lose
+syn,delayF size=4 b=16,delayF,4,16,prefix,root_old,4.013995075619768,win,0.9951438629457696,tie
+syn,delayF size=4 b=16,delayF,4,16,prefix,DeepDFA,0.12285261804443949,lose,0.40609564421330413,lose
+syn,delayF size=4 b=16,delayF,4,16,prefix,DFA,0.0027224598994849904,lose,0.2824961900945525,lose
+syn,delayF size=4 b=16,delayF,4,16,prefix,DFA_batch,0.03468390305767214,lose,0.272720888788312,lose
+syn,delayF size=6 b=1,delayF,6,1,final,root_old,11.262505382775448,win,0.9964037157106925,tie
+syn,delayF size=6 b=1,delayF,6,1,final,DeepDFA,0.13747325381576744,lose,0.08075734148515314,lose
+syn,delayF size=6 b=1,delayF,6,1,final,DFA,0.00019306687124231046,lose,0.018433828385595732,lose
+syn,delayF size=6 b=1,delayF,6,1,final,DFA_batch,0.028118239648977944,lose,0.018883422462010274,lose
+syn,delayF size=6 b=1,delayF,6,1,prefix,root_old,11.499879049510861,win,0.9964037157106925,tie
+syn,delayF size=6 b=1,delayF,6,1,prefix,DeepDFA,0.13923958745608123,lose,0.08075734148515314,lose
+syn,delayF size=6 b=1,delayF,6,1,prefix,DFA,0.00033718427109561067,lose,0.018433828385595732,lose
+syn,delayF size=6 b=1,delayF,6,1,prefix,DFA_batch,0.027298063426018936,lose,0.018883422462010274,lose
+syn,delayF size=6 b=128,delayF,6,128,final,root_old,13.247720038078354,win,0.9964037157106925,tie
+syn,delayF size=6 b=128,delayF,6,128,final,DeepDFA,0.3113039238844928,lose,0.08075734148515314,lose
+syn,delayF size=6 b=128,delayF,6,128,final,DFA,0.004673333062153959,lose,0.018433828385595732,lose
+syn,delayF size=6 b=128,delayF,6,128,final,DFA_batch,0.025155845243144192,lose,0.018883422462010274,lose
+syn,delayF size=6 b=128,delayF,6,128,prefix,root_old,13.23875894960167,win,0.9964037157106925,tie
+syn,delayF size=6 b=128,delayF,6,128,prefix,DeepDFA,0.32131049257892974,lose,0.08075734148515314,lose
+syn,delayF size=6 b=128,delayF,6,128,prefix,DFA,0.012236705971811921,lose,0.018433828385595732,lose
+syn,delayF size=6 b=128,delayF,6,128,prefix,DFA_batch,0.02412820051558034,lose,0.018883422462010274,lose
+syn,delayF size=6 b=16,delayF,6,16,final,root_old,11.350281267725894,win,0.9964037157106925,tie
+syn,delayF size=6 b=16,delayF,6,16,final,DeepDFA,0.1583959221915236,lose,0.08075734148515314,lose
+syn,delayF size=6 b=16,delayF,6,16,final,DFA,0.0008543686706288157,lose,0.018433828385595732,lose
+syn,delayF size=6 b=16,delayF,6,16,final,DFA_batch,0.026278425475044775,lose,0.018883422462010274,lose
+syn,delayF size=6 b=16,delayF,6,16,prefix,root_old,11.693759533613957,win,0.9964037157106925,tie
+syn,delayF size=6 b=16,delayF,6,16,prefix,DeepDFA,0.16060102926380987,lose,0.08075734148515314,lose
+syn,delayF size=6 b=16,delayF,6,16,prefix,DFA,0.002035454982907514,lose,0.018433828385595732,lose
+syn,delayF size=6 b=16,delayF,6,16,prefix,DFA_batch,0.02592060940519318,lose,0.018883422462010274,lose
+syn,delayF size=8 b=1,delayF,8,1,final,root_old,41.30345019196255,win,0.9950332896300416,tie
+syn,delayF size=8 b=1,delayF,8,1,final,DeepDFA,0.5596732900566915,lose,0.06730238754571628,lose
+syn,delayF size=8 b=1,delayF,8,1,final,DFA,0.000167232671543159,lose,0.001464895411753261,lose
+syn,delayF size=8 b=1,delayF,8,1,final,DFA_batch,0.023771346950065927,lose,0.0014788927558769395,lose
+syn,delayF size=8 b=1,delayF,8,1,prefix,root_old,41.163177268061496,win,0.9950332896300416,tie
+syn,delayF size=8 b=1,delayF,8,1,prefix,DeepDFA,0.5494566219507737,lose,0.06730238754571628,lose
+syn,delayF size=8 b=1,delayF,8,1,prefix,DFA,0.0002784586543066255,lose,0.001464895411753261,lose
+syn,delayF size=8 b=1,delayF,8,1,prefix,DFA_batch,0.022604877699675407,lose,0.0014788927558769395,lose
+syn,delayF size=8 b=128,delayF,8,128,final,root_old,54.05685904205968,win,0.9950332896300416,tie
+syn,delayF size=8 b=128,delayF,8,128,final,DeepDFA,6.1532091228218,win,0.06730238754571628,lose
+syn,delayF size=8 b=128,delayF,8,128,final,DFA,0.0031182147289192125,lose,0.001464895411753261,lose
+syn,delayF size=8 b=128,delayF,8,128,final,DFA_batch,0.015670708721059818,lose,0.0014788927558769395,lose
+syn,delayF size=8 b=128,delayF,8,128,prefix,root_old,56.342823148037,win,0.9950332896300416,tie
+syn,delayF size=8 b=128,delayF,8,128,prefix,DeepDFA,6.7541471058986895,win,0.06730238754571628,lose
+syn,delayF size=8 b=128,delayF,8,128,prefix,DFA,0.008135369734840959,lose,0.001464895411753261,lose
+syn,delayF size=8 b=128,delayF,8,128,prefix,DFA_batch,0.01587346642885111,lose,0.0014788927558769395,lose
+syn,delayF size=8 b=16,delayF,8,16,final,root_old,42.52653376434643,win,0.9950332896300416,tie
+syn,delayF size=8 b=16,delayF,8,16,final,DeepDFA,1.2734004240551235,win,0.06730238754571628,lose
+syn,delayF size=8 b=16,delayF,8,16,final,DFA,0.0007129597015199975,lose,0.001464895411753261,lose
+syn,delayF size=8 b=16,delayF,8,16,final,DFA_batch,0.02157926027454815,lose,0.0014788927558769395,lose
+syn,delayF size=8 b=16,delayF,8,16,prefix,root_old,42.53172445350213,win,0.9950332896300416,tie
+syn,delayF size=8 b=16,delayF,8,16,prefix,DeepDFA,1.2480420715938565,win,0.06730238754571628,lose
+syn,delayF size=8 b=16,delayF,8,16,prefix,DFA,0.001646535441506716,lose,0.001464895411753261,lose
+syn,delayF size=8 b=16,delayF,8,16,prefix,DFA_batch,0.020646738873272445,lose,0.0014788927558769395,lose
+syn,delayG size=1 b=1,delayG,1,1,final,root_old,2.0129943927891545,win,0.9520389062684331,tie
+syn,delayG size=1 b=1,delayG,1,1,final,DeepDFA,0.20116243596935046,lose,0.9321474679363428,tie
+syn,delayG size=1 b=1,delayG,1,1,final,DFA,0.0005053138923303844,lose,0.8550572375516077,lose
+syn,delayG size=1 b=1,delayG,1,1,final,DFA_batch,0.07666867251300488,lose,0.9001626030049648,tie
+syn,delayG size=1 b=1,delayG,1,1,prefix,root_old,2.0406014656591087,win,0.9520389062684331,tie
+syn,delayG size=1 b=1,delayG,1,1,prefix,DeepDFA,0.20314476803060494,lose,0.9321474679363428,tie
+syn,delayG size=1 b=1,delayG,1,1,prefix,DFA,0.0008624928304506435,lose,0.8550572375516077,lose
+syn,delayG size=1 b=1,delayG,1,1,prefix,DFA_batch,0.07202763171490696,lose,0.9001626030049648,tie
+syn,delayG size=1 b=128,delayG,1,128,final,root_old,2.0759323742283393,win,0.9520389062684331,tie
+syn,delayG size=1 b=128,delayG,1,128,final,DeepDFA,0.19951439639826704,lose,0.9321474679363428,tie
+syn,delayG size=1 b=128,delayG,1,128,final,DFA,0.013443346354426695,lose,0.8550572375516077,lose
+syn,delayG size=1 b=128,delayG,1,128,final,DFA_batch,0.07445773384284438,lose,0.9001626030049648,tie
+syn,delayG size=1 b=128,delayG,1,128,prefix,root_old,2.0867307878002723,win,0.9520389062684331,tie
+syn,delayG size=1 b=128,delayG,1,128,prefix,DeepDFA,0.20627514973948022,lose,0.9321474679363428,tie
+syn,delayG size=1 b=128,delayG,1,128,prefix,DFA,0.0359216407962894,lose,0.8550572375516077,lose
+syn,delayG size=1 b=128,delayG,1,128,prefix,DFA_batch,0.07130419998797617,lose,0.9001626030049648,tie
+syn,delayG size=1 b=16,delayG,1,16,final,root_old,2.0436912702883085,win,0.9520389062684331,tie
+syn,delayG size=1 b=16,delayG,1,16,final,DeepDFA,0.20554931981412283,lose,0.9321474679363428,tie
+syn,delayG size=1 b=16,delayG,1,16,final,DFA,0.002239125664946313,lose,0.8550572375516077,lose
+syn,delayG size=1 b=16,delayG,1,16,final,DFA_batch,0.07351253442693803,lose,0.9001626030049648,tie
+syn,delayG size=1 b=16,delayG,1,16,prefix,root_old,2.0113884640118935,win,0.9520389062684331,tie
+syn,delayG size=1 b=16,delayG,1,16,prefix,DeepDFA,0.2018997688193219,lose,0.9321474679363428,tie
+syn,delayG size=1 b=16,delayG,1,16,prefix,DFA,0.005261394312529081,lose,0.8550572375516077,lose
+syn,delayG size=1 b=16,delayG,1,16,prefix,DFA_batch,0.06940290061176775,lose,0.9001626030049648,tie
+syn,delayG size=12 b=1,delayG,12,1,final,root_old,5.401299971813334,win,1.0059735027039471,tie
+syn,delayG size=12 b=1,delayG,12,1,final,DeepDFA,731.8891633044026,win,8718.666651849697,win
+syn,delayG size=12 b=1,delayG,12,1,final,DFA,0.0005179096402101996,lose,2.7399707819802623,win
+syn,delayG size=12 b=1,delayG,12,1,final,DFA_batch,0.07535002933946117,lose,2.6983211882116405,win
+syn,delayG size=12 b=1,delayG,12,1,prefix,root_old,5.283719231204869,win,1.0059735027039471,tie
+syn,delayG size=12 b=1,delayG,12,1,prefix,DeepDFA,744.9451889490018,win,8718.666651849697,win
+syn,delayG size=12 b=1,delayG,12,1,prefix,DFA,0.0008702974695767628,lose,2.7399707819802623,win
+syn,delayG size=12 b=1,delayG,12,1,prefix,DFA_batch,0.07298023855553731,lose,2.6983211882116405,win
+syn,delayG size=12 b=128,delayG,12,128,final,root_old,5.192186221619635,win,1.0059735027039471,tie
+syn,delayG size=12 b=128,delayG,12,128,final,DeepDFA,,"comparator unavailable (not_run:not run: rep budget (rep 0 took 974 s; protocol: 3 reps > 300 s, 1 rep > 1200 s);ok)",,
+syn,delayG size=12 b=128,delayG,12,128,final,DFA,0.013509819539306906,lose,2.7399707819802623,win
+syn,delayG size=12 b=128,delayG,12,128,final,DFA_batch,0.06856364444013281,lose,2.6983211882116405,win
+syn,delayG size=12 b=128,delayG,12,128,prefix,root_old,5.407413516137158,win,1.0059735027039471,tie
+syn,delayG size=12 b=128,delayG,12,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: rep budget (rep 0 took 974 s; protocol: 3 reps > 300 s, 1 rep > 1200 s);ok)",,
+syn,delayG size=12 b=128,delayG,12,128,prefix,DFA,0.03324501584608046,lose,2.7399707819802623,win
+syn,delayG size=12 b=128,delayG,12,128,prefix,DFA_batch,0.06504873047032786,lose,2.6983211882116405,win
+syn,delayG size=12 b=16,delayG,12,16,final,root_old,5.2420137094119275,win,1.0059735027039471,tie
+syn,delayG size=12 b=16,delayG,12,16,final,DeepDFA,1839.7987092309413,win,8718.666651849697,win
+syn,delayG size=12 b=16,delayG,12,16,final,DFA,0.0024376933233809413,lose,2.7399707819802623,win
+syn,delayG size=12 b=16,delayG,12,16,final,DFA_batch,0.07165201967501862,lose,2.6983211882116405,win
+syn,delayG size=12 b=16,delayG,12,16,prefix,root_old,5.288988514233226,win,1.0059735027039471,tie
+syn,delayG size=12 b=16,delayG,12,16,prefix,DeepDFA,1898.7286581753424,win,8718.666651849697,win
+syn,delayG size=12 b=16,delayG,12,16,prefix,DFA,0.00533430697650884,lose,2.7399707819802623,win
+syn,delayG size=12 b=16,delayG,12,16,prefix,DFA_batch,0.06854377859086801,lose,2.6983211882116405,win
+syn,delayG size=16 b=1,delayG,16,1,final,root_old,6.887406188746115,win,1.0262223037389098,tie
+syn,delayG size=16 b=1,delayG,16,1,final,DeepDFA,,"comparator unavailable (error:RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator:;not_run:not run: stop rule, rep 0 failed at size ",,
+syn,delayG size=16 b=1,delayG,16,1,final,DFA,0.0005168628525583814,lose,45.78483843695003,win
+syn,delayG size=16 b=1,delayG,16,1,final,DFA_batch,0.07233740709604546,lose,44.154727853252574,win
+syn,delayG size=16 b=1,delayG,16,1,prefix,root_old,7.1602072622466695,win,1.0262223037389098,tie
+syn,delayG size=16 b=1,delayG,16,1,prefix,DeepDFA,,"comparator unavailable (error:RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator:;not_run:not run: stop rule, rep 0 failed at size ",,
+syn,delayG size=16 b=1,delayG,16,1,prefix,DFA,0.0008897807332669586,lose,45.78483843695003,win
+syn,delayG size=16 b=1,delayG,16,1,prefix,DFA_batch,0.07397472382891915,lose,44.154727853252574,win
+syn,delayG size=16 b=128,delayG,16,128,final,root_old,6.772378460460586,win,1.0262223037389098,tie
+syn,delayG size=16 b=128,delayG,16,128,final,DeepDFA,,"comparator unavailable (error:RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator:;not_run:not run: stop rule, rep 0 failed at size ",,
+syn,delayG size=16 b=128,delayG,16,128,final,DFA,0.015151178394907372,lose,45.78483843695003,win
+syn,delayG size=16 b=128,delayG,16,128,final,DFA_batch,0.06699139522236286,lose,44.154727853252574,win
+syn,delayG size=16 b=128,delayG,16,128,prefix,root_old,6.83900734752942,win,1.0262223037389098,tie
+syn,delayG size=16 b=128,delayG,16,128,prefix,DeepDFA,,"comparator unavailable (error:RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator:;not_run:not run: stop rule, rep 0 failed at size ",,
+syn,delayG size=16 b=128,delayG,16,128,prefix,DFA,0.034952562488396,lose,45.78483843695003,win
+syn,delayG size=16 b=128,delayG,16,128,prefix,DFA_batch,0.06613272833108295,lose,44.154727853252574,win
+syn,delayG size=16 b=16,delayG,16,16,final,root_old,6.719382713308356,win,1.0262223037389098,tie
+syn,delayG size=16 b=16,delayG,16,16,final,DeepDFA,,"comparator unavailable (error:RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator:;not_run:not run: stop rule, rep 0 failed at size ",,
+syn,delayG size=16 b=16,delayG,16,16,final,DFA,0.0024856010012786916,lose,45.78483843695003,win
+syn,delayG size=16 b=16,delayG,16,16,final,DFA_batch,0.07196826393267625,lose,44.154727853252574,win
+syn,delayG size=16 b=16,delayG,16,16,prefix,root_old,7.086741490994549,win,1.0262223037389098,tie
+syn,delayG size=16 b=16,delayG,16,16,prefix,DeepDFA,,"comparator unavailable (error:RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator:;not_run:not run: stop rule, rep 0 failed at size ",,
+syn,delayG size=16 b=16,delayG,16,16,prefix,DFA,0.005491072777518348,lose,45.78483843695003,win
+syn,delayG size=16 b=16,delayG,16,16,prefix,DFA_batch,0.0700888049909858,lose,44.154727853252574,win
+syn,delayG size=20 b=1,delayG,20,1,final,root_old,8.218154883698872,win,0.8990978517961333,lose
+syn,delayG size=20 b=1,delayG,20,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=20 b=1,delayG,20,1,final,DFA,0.0005189082902474208,lose,977.8464885868864,win
+syn,delayG size=20 b=1,delayG,20,1,final,DFA_batch,0.07335825285763199,lose,964.8216649993404,win
+syn,delayG size=20 b=1,delayG,20,1,prefix,root_old,8.188165446452256,win,0.8990978517961333,lose
+syn,delayG size=20 b=1,delayG,20,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=20 b=1,delayG,20,1,prefix,DFA,0.0008608218664961399,lose,977.8464885868864,win
+syn,delayG size=20 b=1,delayG,20,1,prefix,DFA_batch,0.07413104433907387,lose,964.8216649993404,win
+syn,delayG size=20 b=128,delayG,20,128,final,root_old,7.9786279687611525,win,0.8990978517961333,lose
+syn,delayG size=20 b=128,delayG,20,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=20 b=128,delayG,20,128,final,DFA,0.024308152631821137,lose,977.8464885868864,win
+syn,delayG size=20 b=128,delayG,20,128,final,DFA_batch,0.06375194578022989,lose,964.8216649993404,win
+syn,delayG size=20 b=128,delayG,20,128,prefix,root_old,8.106686992653586,win,0.8990978517961333,lose
+syn,delayG size=20 b=128,delayG,20,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=20 b=128,delayG,20,128,prefix,DFA,0.04609443681082531,lose,977.8464885868864,win
+syn,delayG size=20 b=128,delayG,20,128,prefix,DFA_batch,0.06308330510716476,lose,964.8216649993404,win
+syn,delayG size=20 b=16,delayG,20,16,final,root_old,7.852276796652235,win,0.8990978517961333,lose
+syn,delayG size=20 b=16,delayG,20,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=20 b=16,delayG,20,16,final,DFA,0.0026783293492262153,lose,977.8464885868864,win
+syn,delayG size=20 b=16,delayG,20,16,final,DFA_batch,0.07068635412691335,lose,964.8216649993404,win
+syn,delayG size=20 b=16,delayG,20,16,prefix,root_old,8.135102384496983,win,0.8990978517961333,lose
+syn,delayG size=20 b=16,delayG,20,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=20 b=16,delayG,20,16,prefix,DFA,0.005546741112892398,lose,977.8464885868864,win
+syn,delayG size=20 b=16,delayG,20,16,prefix,DFA_batch,0.0690137385402863,lose,964.8216649993404,win
+syn,delayG size=21 b=1,delayG,21,1,final,root_old,8.597277092100883,win,0.9034489586313915,tie
+syn,delayG size=21 b=1,delayG,21,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=21 b=1,delayG,21,1,final,DFA,0.0005343882313157247,lose,2128.978782025392,win
+syn,delayG size=21 b=1,delayG,21,1,final,DFA_batch,0.07118227837319048,lose,2086.101171651423,win
+syn,delayG size=21 b=1,delayG,21,1,prefix,root_old,8.654169206526893,win,0.9034489586313915,tie
+syn,delayG size=21 b=1,delayG,21,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=21 b=1,delayG,21,1,prefix,DFA,0.0009194952341992013,lose,2128.978782025392,win
+syn,delayG size=21 b=1,delayG,21,1,prefix,DFA_batch,0.07356251795974121,lose,2086.101171651423,win
+syn,delayG size=21 b=128,delayG,21,128,final,root_old,7.935140435005259,win,0.9034489586313915,tie
+syn,delayG size=21 b=128,delayG,21,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=21 b=128,delayG,21,128,final,DFA,0.028908602099195466,lose,2128.978782025392,win
+syn,delayG size=21 b=128,delayG,21,128,final,DFA_batch,0.0628175891880742,lose,2086.101171651423,win
+syn,delayG size=21 b=128,delayG,21,128,prefix,root_old,8.216895175110215,win,0.9034489586313915,tie
+syn,delayG size=21 b=128,delayG,21,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=21 b=128,delayG,21,128,prefix,DFA,0.049740191039821025,lose,2128.978782025392,win
+syn,delayG size=21 b=128,delayG,21,128,prefix,DFA_batch,0.0631289604919262,lose,2086.101171651423,win
+syn,delayG size=21 b=16,delayG,21,16,final,root_old,8.080635434188883,win,0.9034489586313915,tie
+syn,delayG size=21 b=16,delayG,21,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=21 b=16,delayG,21,16,final,DFA,0.0025704390421251726,lose,2128.978782025392,win
+syn,delayG size=21 b=16,delayG,21,16,final,DFA_batch,0.06941671564287777,lose,2086.101171651423,win
+syn,delayG size=21 b=16,delayG,21,16,prefix,root_old,8.186551139383562,win,0.9034489586313915,tie
+syn,delayG size=21 b=16,delayG,21,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=21 b=16,delayG,21,16,prefix,DFA,0.005434152620147182,lose,2128.978782025392,win
+syn,delayG size=21 b=16,delayG,21,16,prefix,DFA_batch,0.0666479045650306,lose,2086.101171651423,win
+syn,delayG size=24 b=1,delayG,24,1,final,root_old,9.945014105041537,win,0.8980189861443818,tie
+syn,delayG size=24 b=1,delayG,24,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=24 b=1,delayG,24,1,final,DFA,,"comparator unavailable (cap:memory cap: process tree RSS 2703323136 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=1,delayG,24,1,final,DFA_batch,,"comparator unavailable (cap:memory cap: process tree RSS 2706571264 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=1,delayG,24,1,prefix,root_old,10.015998217956351,win,0.8980189861443818,tie
+syn,delayG size=24 b=1,delayG,24,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=24 b=1,delayG,24,1,prefix,DFA,,"comparator unavailable (cap:memory cap: process tree RSS 2703323136 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=1,delayG,24,1,prefix,DFA_batch,,"comparator unavailable (cap:memory cap: process tree RSS 2706571264 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=128,delayG,24,128,final,root_old,9.123780788577328,win,0.8980189861443818,tie
+syn,delayG size=24 b=128,delayG,24,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=24 b=128,delayG,24,128,final,DFA,,"comparator unavailable (cap:memory cap: process tree RSS 2703323136 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=128,delayG,24,128,final,DFA_batch,,"comparator unavailable (cap:memory cap: process tree RSS 2706571264 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=128,delayG,24,128,prefix,root_old,9.505172102515797,win,0.8980189861443818,tie
+syn,delayG size=24 b=128,delayG,24,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=24 b=128,delayG,24,128,prefix,DFA,,"comparator unavailable (cap:memory cap: process tree RSS 2703323136 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=128,delayG,24,128,prefix,DFA_batch,,"comparator unavailable (cap:memory cap: process tree RSS 2706571264 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=16,delayG,24,16,final,root_old,9.64841989354616,win,0.8980189861443818,tie
+syn,delayG size=24 b=16,delayG,24,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=24 b=16,delayG,24,16,final,DFA,,"comparator unavailable (cap:memory cap: process tree RSS 2703323136 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=16,delayG,24,16,final,DFA_batch,,"comparator unavailable (cap:memory cap: process tree RSS 2706571264 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=16,delayG,24,16,prefix,root_old,9.825626922599056,win,0.8980189861443818,tie
+syn,delayG size=24 b=16,delayG,24,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=24 b=16,delayG,24,16,prefix,DFA,,"comparator unavailable (cap:memory cap: process tree RSS 2703323136 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=24 b=16,delayG,24,16,prefix,DFA_batch,,"comparator unavailable (cap:memory cap: process tree RSS 2706571264 > 2684354560 B;not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=1,delayG,28,1,final,root_old,11.220603574537993,win,0.8942001512681667,lose
+syn,delayG size=28 b=1,delayG,28,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=28 b=1,delayG,28,1,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=1,delayG,28,1,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=1,delayG,28,1,prefix,root_old,11.381990362843906,win,0.8942001512681667,lose
+syn,delayG size=28 b=1,delayG,28,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=28 b=1,delayG,28,1,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=1,delayG,28,1,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=128,delayG,28,128,final,root_old,10.683420271099257,win,0.8942001512681667,lose
+syn,delayG size=28 b=128,delayG,28,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=28 b=128,delayG,28,128,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=128,delayG,28,128,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=128,delayG,28,128,prefix,root_old,10.700343215670058,win,0.8942001512681667,lose
+syn,delayG size=28 b=128,delayG,28,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=28 b=128,delayG,28,128,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=128,delayG,28,128,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=16,delayG,28,16,final,root_old,10.991511093778522,win,0.8942001512681667,lose
+syn,delayG size=28 b=16,delayG,28,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=28 b=16,delayG,28,16,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=16,delayG,28,16,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=16,delayG,28,16,prefix,root_old,10.950851072849266,win,0.8942001512681667,lose
+syn,delayG size=28 b=16,delayG,28,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=28 b=16,delayG,28,16,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=28 b=16,delayG,28,16,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=1,delayG,32,1,final,root_old,12.967180870290049,win,0.8365703567104343,lose
+syn,delayG size=32 b=1,delayG,32,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=32 b=1,delayG,32,1,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=1,delayG,32,1,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=1,delayG,32,1,prefix,root_old,13.43403276294328,win,0.8365703567104343,lose
+syn,delayG size=32 b=1,delayG,32,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=32 b=1,delayG,32,1,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=1,delayG,32,1,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=128,delayG,32,128,final,root_old,12.457935158628958,win,0.8365703567104343,lose
+syn,delayG size=32 b=128,delayG,32,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=32 b=128,delayG,32,128,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=128,delayG,32,128,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=128,delayG,32,128,prefix,root_old,12.379228915032524,win,0.8365703567104343,lose
+syn,delayG size=32 b=128,delayG,32,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=32 b=128,delayG,32,128,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=128,delayG,32,128,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=16,delayG,32,16,final,root_old,13.237105461071419,win,0.8365703567104343,lose
+syn,delayG size=32 b=16,delayG,32,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=32 b=16,delayG,32,16,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=16,delayG,32,16,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=16,delayG,32,16,prefix,root_old,13.16692336530103,win,0.8365703567104343,lose
+syn,delayG size=32 b=16,delayG,32,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,delayG size=32 b=16,delayG,32,16,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=32 b=16,delayG,32,16,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 24)",,
+syn,delayG size=4 b=1,delayG,4,1,final,root_old,2.82641090871779,win,1.0401866744754493,tie
+syn,delayG size=4 b=1,delayG,4,1,final,DeepDFA,0.22793532607075886,lose,1.1487454926877403,win
+syn,delayG size=4 b=1,delayG,4,1,final,DFA,0.0005169486098279911,lose,0.9059391159754889,tie
+syn,delayG size=4 b=1,delayG,4,1,final,DFA_batch,0.07616225002857974,lose,0.9816454216303282,tie
+syn,delayG size=4 b=1,delayG,4,1,prefix,root_old,2.8973825552107364,win,1.0401866744754493,tie
+syn,delayG size=4 b=1,delayG,4,1,prefix,DeepDFA,0.23256146178008644,lose,1.1487454926877403,win
+syn,delayG size=4 b=1,delayG,4,1,prefix,DFA,0.0008510999925769627,lose,0.9059391159754889,tie
+syn,delayG size=4 b=1,delayG,4,1,prefix,DFA_batch,0.07182431498675346,lose,0.9816454216303282,tie
+syn,delayG size=4 b=128,delayG,4,128,final,root_old,2.8366383432998203,win,1.0401866744754493,tie
+syn,delayG size=4 b=128,delayG,4,128,final,DeepDFA,0.3298258111902603,lose,1.1487454926877403,win
+syn,delayG size=4 b=128,delayG,4,128,final,DFA,0.012726649126711141,lose,0.9059391159754889,tie
+syn,delayG size=4 b=128,delayG,4,128,final,DFA_batch,0.071501267145806,lose,0.9816454216303282,tie
+syn,delayG size=4 b=128,delayG,4,128,prefix,root_old,3.1036746951615464,win,1.0401866744754493,tie
+syn,delayG size=4 b=128,delayG,4,128,prefix,DeepDFA,0.3462912497303385,lose,1.1487454926877403,win
+syn,delayG size=4 b=128,delayG,4,128,prefix,DFA,0.03501960173636423,lose,0.9059391159754889,tie
+syn,delayG size=4 b=128,delayG,4,128,prefix,DFA_batch,0.07092604881490999,lose,0.9816454216303282,tie
+syn,delayG size=4 b=16,delayG,4,16,final,root_old,2.787500577715331,win,1.0401866744754493,tie
+syn,delayG size=4 b=16,delayG,4,16,final,DeepDFA,0.2442918281446569,lose,1.1487454926877403,win
+syn,delayG size=4 b=16,delayG,4,16,final,DFA,0.002139226481024782,lose,0.9059391159754889,tie
+syn,delayG size=4 b=16,delayG,4,16,final,DFA_batch,0.07178588589115292,lose,0.9816454216303282,tie
+syn,delayG size=4 b=16,delayG,4,16,prefix,root_old,2.8670547990062336,win,1.0401866744754493,tie
+syn,delayG size=4 b=16,delayG,4,16,prefix,DeepDFA,0.2500286746875199,lose,1.1487454926877403,win
+syn,delayG size=4 b=16,delayG,4,16,prefix,DFA,0.005259138875133664,lose,0.9059391159754889,tie
+syn,delayG size=4 b=16,delayG,4,16,prefix,DFA_batch,0.07033371599741078,lose,0.9816454216303282,tie
+syn,delayG size=8 b=1,delayG,8,1,final,root_old,4.186444842366641,win,1.0079823052663788,tie
+syn,delayG size=8 b=1,delayG,8,1,final,DeepDFA,1.76017524242709,win,40.04649105649781,win
+syn,delayG size=8 b=1,delayG,8,1,final,DFA,0.0005146822527390748,lose,0.8822587476702346,lose
+syn,delayG size=8 b=1,delayG,8,1,final,DFA_batch,0.07790485498208619,lose,0.8941777090312893,tie
+syn,delayG size=8 b=1,delayG,8,1,prefix,root_old,4.203965638242125,win,1.0079823052663788,tie
+syn,delayG size=8 b=1,delayG,8,1,prefix,DeepDFA,1.801594779524727,win,40.04649105649781,win
+syn,delayG size=8 b=1,delayG,8,1,prefix,DFA,0.0008753227414716894,lose,0.8822587476702346,lose
+syn,delayG size=8 b=1,delayG,8,1,prefix,DFA_batch,0.07484204055127157,lose,0.8941777090312893,tie
+syn,delayG size=8 b=128,delayG,8,128,final,root_old,4.037316083914744,win,1.0079823052663788,tie
+syn,delayG size=8 b=128,delayG,8,128,final,DeepDFA,28.48397553329056,win,40.04649105649781,win
+syn,delayG size=8 b=128,delayG,8,128,final,DFA,0.012940607145289796,lose,0.8822587476702346,lose
+syn,delayG size=8 b=128,delayG,8,128,final,DFA_batch,0.0711606625568158,lose,0.8941777090312893,tie
+syn,delayG size=8 b=128,delayG,8,128,prefix,root_old,4.143297255074853,win,1.0079823052663788,tie
+syn,delayG size=8 b=128,delayG,8,128,prefix,DeepDFA,28.650442771550193,win,40.04649105649781,win
+syn,delayG size=8 b=128,delayG,8,128,prefix,DFA,0.033133777911731735,lose,0.8822587476702346,lose
+syn,delayG size=8 b=128,delayG,8,128,prefix,DFA_batch,0.06883997438589987,lose,0.8941777090312893,tie
+syn,delayG size=8 b=16,delayG,8,16,final,root_old,4.075225046606504,win,1.0079823052663788,tie
+syn,delayG size=8 b=16,delayG,8,16,final,DeepDFA,4.0399198887368115,win,40.04649105649781,win
+syn,delayG size=8 b=16,delayG,8,16,final,DFA,0.0022772878678874084,lose,0.8822587476702346,lose
+syn,delayG size=8 b=16,delayG,8,16,final,DFA_batch,0.0734912684343979,lose,0.8941777090312893,tie
+syn,delayG size=8 b=16,delayG,8,16,prefix,root_old,4.098868738217874,win,1.0079823052663788,tie
+syn,delayG size=8 b=16,delayG,8,16,prefix,DeepDFA,4.096919291759197,win,40.04649105649781,win
+syn,delayG size=8 b=16,delayG,8,16,prefix,DFA,0.0053986425115844505,lose,0.8822587476702346,lose
+syn,delayG size=8 b=16,delayG,8,16,prefix,DFA_batch,0.07110444919851061,lose,0.8941777090312893,tie
+syn,resp size=10 b=1,resp,10,1,final,root_old,12.711701218876248,win,1.0964537836242123,win
+syn,resp size=10 b=1,resp,10,1,final,DeepDFA,249.77428737390397,win,2322.235375346539,win
+syn,resp size=10 b=1,resp,10,1,final,DFA,0.0007779488236150204,lose,1990.215876625611,win
+syn,resp size=10 b=1,resp,10,1,final,DFA_batch,0.08353605885698295,lose,1834.7430376397474,win
+syn,resp size=10 b=1,resp,10,1,prefix,root_old,12.884110416679784,win,1.0964537836242123,win
+syn,resp size=10 b=1,resp,10,1,prefix,DeepDFA,259.34342384752074,win,2322.235375346539,win
+syn,resp size=10 b=1,resp,10,1,prefix,DFA,0.0011835352827598996,lose,1990.215876625611,win
+syn,resp size=10 b=1,resp,10,1,prefix,DFA_batch,0.08306088080288208,lose,1834.7430376397474,win
+syn,resp size=10 b=128,resp,10,128,final,root_old,12.895294790241582,win,1.0964537836242123,win
+syn,resp size=10 b=128,resp,10,128,final,DeepDFA,678.6592142994316,win,2322.235375346539,win
+syn,resp size=10 b=128,resp,10,128,final,DFA,0.031412654607611126,lose,1990.215876625611,win
+syn,resp size=10 b=128,resp,10,128,final,DFA_batch,0.08609238160664995,lose,1834.7430376397474,win
+syn,resp size=10 b=128,resp,10,128,prefix,root_old,12.971585936473621,win,1.0964537836242123,win
+syn,resp size=10 b=128,resp,10,128,prefix,DeepDFA,688.4570357196055,win,2322.235375346539,win
+syn,resp size=10 b=128,resp,10,128,prefix,DFA,0.0523817491975072,lose,1990.215876625611,win
+syn,resp size=10 b=128,resp,10,128,prefix,DFA_batch,0.08557421696287607,lose,1834.7430376397474,win
+syn,resp size=10 b=16,resp,10,16,final,root_old,12.31242509177959,win,1.0964537836242123,win
+syn,resp size=10 b=16,resp,10,16,final,DeepDFA,293.9427192593804,win,2322.235375346539,win
+syn,resp size=10 b=16,resp,10,16,final,DFA,0.004741026424941889,lose,1990.215876625611,win
+syn,resp size=10 b=16,resp,10,16,final,DFA_batch,0.08382317638546463,lose,1834.7430376397474,win
+syn,resp size=10 b=16,resp,10,16,prefix,root_old,12.52941874978842,win,1.0964537836242123,win
+syn,resp size=10 b=16,resp,10,16,prefix,DeepDFA,306.88172629102115,win,2322.235375346539,win
+syn,resp size=10 b=16,resp,10,16,prefix,DFA,0.00813734695391071,lose,1990.215876625611,win
+syn,resp size=10 b=16,resp,10,16,prefix,DFA_batch,0.07941627824053678,lose,1834.7430376397474,win
+syn,resp size=16 b=1,resp,16,1,final,root_old,19.925668284747914,win,1.0139104013475866,tie
+syn,resp size=16 b=1,resp,16,1,final,DeepDFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=1,resp,16,1,final,DFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=1,resp,16,1,final,DFA_batch,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=1,resp,16,1,prefix,root_old,19.990210796471747,win,1.0139104013475866,tie
+syn,resp size=16 b=1,resp,16,1,prefix,DeepDFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=1,resp,16,1,prefix,DFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=1,resp,16,1,prefix,DFA_batch,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=128,resp,16,128,final,root_old,20.42972982610906,win,1.0139104013475866,tie
+syn,resp size=16 b=128,resp,16,128,final,DeepDFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=128,resp,16,128,final,DFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=128,resp,16,128,final,DFA_batch,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=128,resp,16,128,prefix,root_old,20.76204987520628,win,1.0139104013475866,tie
+syn,resp size=16 b=128,resp,16,128,prefix,DeepDFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=128,resp,16,128,prefix,DFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=128,resp,16,128,prefix,DFA_batch,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=16,resp,16,16,final,root_old,19.07504087754296,win,1.0139104013475866,tie
+syn,resp size=16 b=16,resp,16,16,final,DeepDFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=16,resp,16,16,final,DFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=16,resp,16,16,final,DFA_batch,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=16,resp,16,16,prefix,root_old,19.518876826820932,win,1.0139104013475866,tie
+syn,resp size=16 b=16,resp,16,16,prefix,DeepDFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=16,resp,16,16,prefix,DFA,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=16 b=16,resp,16,16,prefix,DFA_batch,,"comparator unavailable (cap:SpotFailure: rc=2: /home/matteo/nesy_runtime_monitoring/data/spot-2.16.3/bin/ltl;not_run:not run: stop rule, rep 0 failed at size 16",,
+syn,resp size=2 b=1,resp,2,1,final,root_old,2.9471821104883906,win,0.96454907462502,tie
+syn,resp size=2 b=1,resp,2,1,final,DeepDFA,0.25423079341685745,lose,1.0277246459269656,tie
+syn,resp size=2 b=1,resp,2,1,final,DFA,0.0007176264280573138,lose,0.5940182726499816,tie
+syn,resp size=2 b=1,resp,2,1,final,DFA_batch,0.08987728546680566,lose,1.0683662810157424,tie
+syn,resp size=2 b=1,resp,2,1,prefix,root_old,2.796157031999799,win,0.96454907462502,tie
+syn,resp size=2 b=1,resp,2,1,prefix,DeepDFA,0.24768641163550453,lose,1.0277246459269656,tie
+syn,resp size=2 b=1,resp,2,1,prefix,DFA,0.001075089660591583,lose,0.5940182726499816,tie
+syn,resp size=2 b=1,resp,2,1,prefix,DFA_batch,0.0817929488419909,lose,1.0683662810157424,tie
+syn,resp size=2 b=128,resp,2,128,final,root_old,2.879601188787292,win,0.96454907462502,tie
+syn,resp size=2 b=128,resp,2,128,final,DeepDFA,0.2601275470226252,lose,1.0277246459269656,tie
+syn,resp size=2 b=128,resp,2,128,final,DFA,0.029640497754867677,lose,0.5940182726499816,tie
+syn,resp size=2 b=128,resp,2,128,final,DFA_batch,0.10065298770024357,lose,1.0683662810157424,tie
+syn,resp size=2 b=128,resp,2,128,prefix,root_old,2.907191383935855,win,0.96454907462502,tie
+syn,resp size=2 b=128,resp,2,128,prefix,DeepDFA,0.2627363259611715,lose,1.0277246459269656,tie
+syn,resp size=2 b=128,resp,2,128,prefix,DFA,0.05517116343152233,lose,0.5940182726499816,tie
+syn,resp size=2 b=128,resp,2,128,prefix,DFA_batch,0.09839510592798002,lose,1.0683662810157424,tie
+syn,resp size=2 b=16,resp,2,16,final,root_old,2.8380911435710554,win,0.96454907462502,tie
+syn,resp size=2 b=16,resp,2,16,final,DeepDFA,0.25144372683336513,lose,1.0277246459269656,tie
+syn,resp size=2 b=16,resp,2,16,final,DFA,0.004028499110526036,lose,0.5940182726499816,tie
+syn,resp size=2 b=16,resp,2,16,final,DFA_batch,0.08544761022703563,lose,1.0683662810157424,tie
+syn,resp size=2 b=16,resp,2,16,prefix,root_old,2.9258580685901148,win,0.96454907462502,tie
+syn,resp size=2 b=16,resp,2,16,prefix,DeepDFA,0.250303327732854,lose,1.0277246459269656,tie
+syn,resp size=2 b=16,resp,2,16,prefix,DFA,0.007539027911013377,lose,0.5940182726499816,tie
+syn,resp size=2 b=16,resp,2,16,prefix,DFA_batch,0.08409914781769594,lose,1.0683662810157424,tie
+syn,resp size=24 b=1,resp,24,1,final,root_old,28.7080296109365,win,0.9847058750209614,tie
+syn,resp size=24 b=1,resp,24,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=1,resp,24,1,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=1,resp,24,1,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=1,resp,24,1,prefix,root_old,29.658660775336436,win,0.9847058750209614,tie
+syn,resp size=24 b=1,resp,24,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=1,resp,24,1,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=1,resp,24,1,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=128,resp,24,128,final,root_old,31.489652728504126,win,0.9847058750209614,tie
+syn,resp size=24 b=128,resp,24,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=128,resp,24,128,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=128,resp,24,128,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=128,resp,24,128,prefix,root_old,31.421553321752075,win,0.9847058750209614,tie
+syn,resp size=24 b=128,resp,24,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=128,resp,24,128,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=128,resp,24,128,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=16,resp,24,16,final,root_old,28.663136087925686,win,0.9847058750209614,tie
+syn,resp size=24 b=16,resp,24,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=16,resp,24,16,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=16,resp,24,16,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=16,resp,24,16,prefix,root_old,29.30617647331594,win,0.9847058750209614,tie
+syn,resp size=24 b=16,resp,24,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=16,resp,24,16,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=24 b=16,resp,24,16,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=1,resp,32,1,final,root_old,38.22881771411848,win,1.0086368064196454,tie
+syn,resp size=32 b=1,resp,32,1,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=1,resp,32,1,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=1,resp,32,1,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=1,resp,32,1,prefix,root_old,38.98311449818326,win,1.0086368064196454,tie
+syn,resp size=32 b=1,resp,32,1,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=1,resp,32,1,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=1,resp,32,1,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=128,resp,32,128,final,root_old,44.06116669575563,win,1.0086368064196454,tie
+syn,resp size=32 b=128,resp,32,128,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=128,resp,32,128,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=128,resp,32,128,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=128,resp,32,128,prefix,root_old,44.32503032635224,win,1.0086368064196454,tie
+syn,resp size=32 b=128,resp,32,128,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=128,resp,32,128,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=128,resp,32,128,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=16,resp,32,16,final,root_old,37.331457167038266,win,1.0086368064196454,tie
+syn,resp size=32 b=16,resp,32,16,final,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=16,resp,32,16,final,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=16,resp,32,16,final,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=16,resp,32,16,prefix,root_old,39.01893240335283,win,1.0086368064196454,tie
+syn,resp size=32 b=16,resp,32,16,prefix,DeepDFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=16,resp,32,16,prefix,DFA,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=32 b=16,resp,32,16,prefix,DFA_batch,,"comparator unavailable (not_run:not run: stop rule, rep 0 failed at size 16)",,
+syn,resp size=4 b=1,resp,4,1,final,root_old,5.297083561900102,win,0.9787691032819226,tie
+syn,resp size=4 b=1,resp,4,1,final,DeepDFA,0.31211394214731997,lose,0.6996614102005932,lose
+syn,resp size=4 b=1,resp,4,1,final,DFA,0.0007403268169438919,lose,0.5829613594882642,lose
+syn,resp size=4 b=1,resp,4,1,final,DFA_batch,0.08953641313526749,lose,0.7151429092318503,lose
+syn,resp size=4 b=1,resp,4,1,prefix,root_old,5.219728725706342,win,0.9787691032819226,tie
+syn,resp size=4 b=1,resp,4,1,prefix,DeepDFA,0.3146775396281584,lose,0.6996614102005932,lose
+syn,resp size=4 b=1,resp,4,1,prefix,DFA,0.0011132446039100483,lose,0.5829613594882642,lose
+syn,resp size=4 b=1,resp,4,1,prefix,DFA_batch,0.0835782471869985,lose,0.7151429092318503,lose
+syn,resp size=4 b=128,resp,4,128,final,root_old,5.1673909674417,win,0.9787691032819226,tie
+syn,resp size=4 b=128,resp,4,128,final,DeepDFA,0.4019765996517359,lose,0.6996614102005932,lose
+syn,resp size=4 b=128,resp,4,128,final,DFA,0.029578130001170613,lose,0.5829613594882642,lose
+syn,resp size=4 b=128,resp,4,128,final,DFA_batch,0.09819792934688307,lose,0.7151429092318503,lose
+syn,resp size=4 b=128,resp,4,128,prefix,root_old,5.321455540786672,win,0.9787691032819226,tie
+syn,resp size=4 b=128,resp,4,128,prefix,DeepDFA,0.3973124399140965,lose,0.6996614102005932,lose
+syn,resp size=4 b=128,resp,4,128,prefix,DFA,0.05255481030863194,lose,0.5829613594882642,lose
+syn,resp size=4 b=128,resp,4,128,prefix,DFA_batch,0.09358845137188064,lose,0.7151429092318503,lose
+syn,resp size=4 b=16,resp,4,16,final,root_old,5.133196969103172,win,0.9787691032819226,tie
+syn,resp size=4 b=16,resp,4,16,final,DeepDFA,0.31976169921618036,lose,0.6996614102005932,lose
+syn,resp size=4 b=16,resp,4,16,final,DFA,0.00397334048755804,lose,0.5829613594882642,lose
+syn,resp size=4 b=16,resp,4,16,final,DFA_batch,0.08368401041885253,lose,0.7151429092318503,lose
+syn,resp size=4 b=16,resp,4,16,prefix,root_old,5.1852122139070955,win,0.9787691032819226,tie
+syn,resp size=4 b=16,resp,4,16,prefix,DeepDFA,0.32929165008828654,lose,0.6996614102005932,lose
+syn,resp size=4 b=16,resp,4,16,prefix,DFA,0.00752123428128146,lose,0.5829613594882642,lose
+syn,resp size=4 b=16,resp,4,16,prefix,DFA_batch,0.08318427162695124,lose,0.7151429092318503,lose
+syn,resp size=6 b=1,resp,6,1,final,root_old,7.8572540055535605,win,0.969084015101277,tie
+syn,resp size=6 b=1,resp,6,1,final,DeepDFA,0.854610946905388,lose,6.782137133637454,win
+syn,resp size=6 b=1,resp,6,1,final,DFA,0.000706191167371768,lose,4.309297293386429,win
+syn,resp size=6 b=1,resp,6,1,final,DFA_batch,0.08827053572922859,lose,4.394249457374571,win
+syn,resp size=6 b=1,resp,6,1,prefix,root_old,7.653038334969621,win,0.969084015101277,tie
+syn,resp size=6 b=1,resp,6,1,prefix,DeepDFA,0.8438324805542955,lose,6.782137133637454,win
+syn,resp size=6 b=1,resp,6,1,prefix,DFA,0.001116719619246291,lose,4.309297293386429,win
+syn,resp size=6 b=1,resp,6,1,prefix,DFA_batch,0.08379191511377937,lose,4.394249457374571,win
+syn,resp size=6 b=128,resp,6,128,final,root_old,7.741288959186589,win,0.969084015101277,tie
+syn,resp size=6 b=128,resp,6,128,final,DeepDFA,1.2910847046136442,win,6.782137133637454,win
+syn,resp size=6 b=128,resp,6,128,final,DFA,0.02939174496379003,lose,4.309297293386429,win
+syn,resp size=6 b=128,resp,6,128,final,DFA_batch,0.09238840901939505,lose,4.394249457374571,win
+syn,resp size=6 b=128,resp,6,128,prefix,root_old,8.043921077937414,win,0.969084015101277,tie
+syn,resp size=6 b=128,resp,6,128,prefix,DeepDFA,1.2926892428468537,win,6.782137133637454,win
+syn,resp size=6 b=128,resp,6,128,prefix,DFA,0.05063484387522902,lose,4.309297293386429,win
+syn,resp size=6 b=128,resp,6,128,prefix,DFA_batch,0.09026584306893845,lose,4.394249457374571,win
+syn,resp size=6 b=16,resp,6,16,final,root_old,7.354447278304053,win,0.969084015101277,tie
+syn,resp size=6 b=16,resp,6,16,final,DeepDFA,0.8598110769207356,lose,6.782137133637454,win
+syn,resp size=6 b=16,resp,6,16,final,DFA,0.003885353139959568,lose,4.309297293386429,win
+syn,resp size=6 b=16,resp,6,16,final,DFA_batch,0.0827064450861648,lose,4.394249457374571,win
+syn,resp size=6 b=16,resp,6,16,prefix,root_old,7.79887726616285,win,0.969084015101277,tie
+syn,resp size=6 b=16,resp,6,16,prefix,DeepDFA,0.9061561057765571,lose,6.782137133637454,win
+syn,resp size=6 b=16,resp,6,16,prefix,DFA,0.007502680901086015,lose,4.309297293386429,win
+syn,resp size=6 b=16,resp,6,16,prefix,DFA_batch,0.08234314547889059,lose,4.394249457374571,win
+syn,resp size=8 b=1,resp,8,1,final,root_old,9.3767333077497,win,0.9992346894461643,tie
+syn,resp size=8 b=1,resp,8,1,final,DeepDFA,8.483924465815454,win,109.52554329572888,win
+syn,resp size=8 b=1,resp,8,1,final,DFA,0.0007783533548917509,lose,77.33316059641498,win
+syn,resp size=8 b=1,resp,8,1,final,DFA_batch,0.08999191216500911,lose,79.34219070133112,win
+syn,resp size=8 b=1,resp,8,1,prefix,root_old,10.503599251723452,win,0.9992346894461643,tie
+syn,resp size=8 b=1,resp,8,1,prefix,DeepDFA,10.589559527354165,win,109.52554329572888,win
+syn,resp size=8 b=1,resp,8,1,prefix,DFA,0.001270662301168739,lose,77.33316059641498,win
+syn,resp size=8 b=1,resp,8,1,prefix,DFA_batch,0.09666742812594807,lose,79.34219070133112,win
+syn,resp size=8 b=128,resp,8,128,final,root_old,9.849850522326392,win,0.9992346894461643,tie
+syn,resp size=8 b=128,resp,8,128,final,DeepDFA,39.99456569881751,win,109.52554329572888,win
+syn,resp size=8 b=128,resp,8,128,final,DFA,0.03397515846758543,lose,77.33316059641498,win
+syn,resp size=8 b=128,resp,8,128,final,DFA_batch,0.10352482431274768,lose,79.34219070133112,win
+syn,resp size=8 b=128,resp,8,128,prefix,root_old,10.01016228020132,win,0.9992346894461643,tie
+syn,resp size=8 b=128,resp,8,128,prefix,DeepDFA,40.9476610246781,win,109.52554329572888,win
+syn,resp size=8 b=128,resp,8,128,prefix,DFA,0.05580736749507037,lose,77.33316059641498,win
+syn,resp size=8 b=128,resp,8,128,prefix,DFA_batch,0.10075222617478974,lose,79.34219070133112,win
+syn,resp size=8 b=16,resp,8,16,final,root_old,10.341860131144468,win,0.9992346894461643,tie
+syn,resp size=8 b=16,resp,8,16,final,DeepDFA,12.45945765910251,win,109.52554329572888,win
+syn,resp size=8 b=16,resp,8,16,final,DFA,0.0046591323741238515,lose,77.33316059641498,win
+syn,resp size=8 b=16,resp,8,16,final,DFA_batch,0.09017173029587773,lose,79.34219070133112,win
+syn,resp size=8 b=16,resp,8,16,prefix,root_old,10.012389082074929,win,0.9992346894461643,tie
+syn,resp size=8 b=16,resp,8,16,prefix,DeepDFA,11.672097952590573,win,109.52554329572888,win
+syn,resp size=8 b=16,resp,8,16,prefix,DFA,0.008197280856996541,lose,77.33316059641498,win
+syn,resp size=8 b=16,resp,8,16,prefix,DFA_batch,0.09098536577657944,lose,79.34219070133112,win

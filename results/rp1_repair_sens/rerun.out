@@ -1,0 +1,12 @@
+rerun 9 [('r=1|9', 'A3', 'S-AT'), ('r=3|2', 'A3', 'S-AT'), ('r=3|6', 'A3', 'S-AT'), ('r=4|9', 'A3', 'S-AT'), ('r=5|6', 'A3', 'S-AT'), ('m=4|4', 'A3', 'S-AT'), ('nu=0.05|6', 'A3', 'S-AT'), ('nu=0.05|9', 'A2', 'S-AT'), ('nu=0.1|9', 'A3', 'S-AT')]
+2026-12-10 21:37:06 sens start sens_hash=78b1f98b7d3fd835 main_code_hash=02f3ef4459467c69 todo=9 cpus=(2,)
+2026-12-10 21:37:22 [1] r=1|9 A3 S-AT -> found (16.1s, eq=different)
+2026-12-10 21:37:38 [2] r=3|2 A3 S-AT -> found (16.1s, eq=different)
+2026-12-10 21:37:55 [3] r=3|6 A3 S-AT -> found (17.6s, eq=different)
+2026-12-10 21:38:11 [4] r=4|9 A3 S-AT -> found (15.6s, eq=different)
+2026-12-10 21:38:28 [5] r=5|6 A3 S-AT -> found (17.1s, eq=different)
+2026-12-10 21:38:43 [6] m=4|4 A3 S-AT -> cap (15.2s, eq=None)
+2026-12-10 21:39:00 [7] nu=0.05|6 A3 S-AT -> found (17.1s, eq=different)
+2026-12-10 21:40:01 [8] nu=0.05|9 A2 S-AT -> budget (60.9s, eq=None)
+2026-12-10 21:40:21 [9] nu=0.1|9 A3 S-AT -> found (20.1s, eq=different)
+2026-12-10 21:40:21 ALL_DONE

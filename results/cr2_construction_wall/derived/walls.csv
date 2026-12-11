@@ -1,0 +1,39 @@
+family,method,largest_built,construction_at_largest_s,first_failing_size,failure,grid_max
+declare_mix,root_vec,64,1.10692,,,64
+declare_mix,DFA,48,0.29353,64,memory cap: process tree RSS 2715324416 > 2684354560 B,64
+declare_mix,DFA_batch,48,0.293742,64,memory cap: process tree RSS 2715324416 > 2684354560 B,64
+declare_mix,DeepDFA,48,0.243299,64,memory cap: process tree RSS 2704371712 > 2684354560 B,64
+declare_mix,local,64,0.903999,,,64
+declare_mix,local_batch,64,0.904243,,,64
+declare_mix,lydia,48,0.329379,64,memory cap: process tree RSS 2740322304 > 2684354560 B,64
+delayF,root_vec,13,805.722,,,13
+delayF,DFA,13,0.146458,,,13
+delayF,DFA_batch,13,0.145159,,,13
+delayF,DeepDFA,12,246.488,13,TimeoutError: construction exceeded 900 s,13
+delayF,local,13,0.148622,,,13
+delayF,local_batch,13,0.147491,,,13
+delayF,lydia,13,0.0555869,,,13
+delayF,buffer,13,8.095e-06,,,13
+delayG,root_vec,64,0.146225,,,64
+delayG,DFA,21,78.2389,22,memory cap: process tree RSS 2707750912 > 2684354560 B,64
+delayG,DFA_batch,21,77.063,22,memory cap: process tree RSS 2707750912 > 2684354560 B,64
+delayG,DeepDFA,12,247.862,16,RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 68723671104 bytes. Error code 12 (,64
+delayG,local,21,78.0717,22,memory cap: process tree RSS 2688643072 > 2684354560 B,64
+delayG,local_batch,21,76.84,22,memory cap: process tree RSS 2688643072 > 2684354560 B,64
+delayG,lydia,20,24.4437,21,memory cap: process tree RSS 2685571072 > 2684354560 B,64
+delayG,buffer,64,9.516e-06,,,64
+nestedG,root_vec,64,0.194183,,,64
+nestedG,DFA,18,107.457,19,memory cap: process tree RSS 2700120064 > 2684354560 B,64
+nestedG,DFA_batch,18,105.832,19,memory cap: process tree RSS 2700120064 > 2684354560 B,64
+nestedG,DeepDFA,8,120.461,12,RuntimeError: [enforce fail at alloc_cpu.cpp:118] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 34363932800 bytes. Error code 12 (,64
+nestedG,local,18,103.655,19,memory cap: process tree RSS 2685292544 > 2684354560 B,64
+nestedG,local_batch,18,102.135,19,memory cap: process tree RSS 2685292544 > 2684354560 B,64
+nestedG,lydia,17,30.425,18,memory cap: process tree RSS 2713088000 > 2684354560 B,64
+nestedG,buffer,64,8.332e-06,,,64
+resp,root_vec,64,0.870542,,,64
+resp,DFA,10,313.402,11,memory cap: process tree RSS 2700701696 > 2684354560 B,64
+resp,DFA_batch,10,313.402,11,memory cap: process tree RSS 2700701696 > 2684354560 B,64
+resp,DeepDFA,10,391.057,11,memory cap: process tree RSS 2740002816 > 2684354560 B,64
+resp,local,64,0.777194,,,64
+resp,local_batch,64,0.777414,,,64
+resp,lydia,16,0.269594,24,memory cap: process tree RSS 2773729280 > 2684354560 B,64

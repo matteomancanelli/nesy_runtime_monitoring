@@ -1,0 +1,16 @@
+2026-12-09 03:05:14 chain: waiting for the CR1 driver (pid 103048)
+2026-12-09 10:58:03 chain: re-armed after reboot
+2026-12-09 10:58:03 chain: waiting for the CR1 driver (pid 3582)
+2026-12-09 12:19:04 chain: CR1 ALL_DONE; deriving CR1 tables
+{
+ "units": 71,
+ "by_status": {
+  "ok": 71
+ },
+ "lockstep_cells": 1086336,
+ "lockstep_mismatch_cells": 0,
+ "ref_mismatch": 0,
+ "prefixes_vs_reference": 3043868
+}
+bpic comparisons: 126, syn comparisons: 648
+2026-12-09 12:19:35 chain: starting the CR2 driver
